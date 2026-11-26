@@ -179,9 +179,20 @@ def rms(s):
 
 def main():
     forcar = "--provisorio" in sys.argv
+    # Arquivos já gerados pelo plugin do ElevenLabs (voz + efeitos + tempo de cada palavra)
+    mp3_plugin = os.path.join(ENTREGA, "locucao-davi-andrei.mp3")
+    pal_plugin = os.path.join(AUDIO, "palavras-elevenlabs.json")
     try:
         if forcar: raise RuntimeError("provisório pedido")
-        mp3, palavras, sfx, prov = elevenlabs()
+        if os.path.exists(mp3_plugin) and os.path.exists(pal_plugin):
+            ws = [w for w in json.load(open(pal_plugin))["words"] if w.get("type", "word") == "word"]
+            palavras = [(w["text"], w["start"], w["end"]) for w in ws]
+            assert [norm(p[0]) for p in palavras] == [norm(w) for w in PALAVRAS], "transcrição não bate com o texto"
+            sfx = {k: os.path.join(ENTREGA, k + ".mp3") for k in ("sfx-trinca-osso", "sfx-passos-corrida", "sfx-transicao-suave")}
+            mp3, prov = mp3_plugin, False
+            print("usando arquivos do plugin ElevenLabs")
+        else:
+            mp3, palavras, sfx, prov = elevenlabs()
     except (urllib.error.HTTPError, urllib.error.URLError, RuntimeError, KeyError) as e:
         msg = e.read().decode()[:300] if isinstance(e, urllib.error.HTTPError) else str(e)
         print("ElevenLabs indisponível:", msg)
@@ -217,7 +228,9 @@ def main():
     por(voz, INICIO_VOZ, 1.0)
     db = lambda x: 10 ** (x / 20)
     tri, pas, who = (ler(sfx[k]) for k in ("sfx-trinca-osso", "sfx-passos-corrida", "sfx-transicao-suave"))
-    norm_pk = lambda s: s / max(1e-6, np.max(np.abs(s)))
+    def norm_pk(s):  # normaliza o pico e corta o silêncio do começo do efeito
+        s = s / max(1e-6, np.max(np.abs(s)))
+        k = int(np.argmax(np.abs(s) > 0.08)); return s[max(0, k - int(0.005 * SR)):]
     por(norm_pk(tri), t_trincou + 0.05, 0.42 * db(0))
     por(norm_pk(tri), t_trinca + 0.05, 0.42 * db(-8))
     por(norm_pk(pas), t_corrida - 0.1, 0.30 * db(-6))
