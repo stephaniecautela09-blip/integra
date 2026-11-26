@@ -34,6 +34,7 @@ const FPS = 30;
   await page.screenshot({ path: path.join(ENTREGA, "integra-fratura-por-estresse-capa.png") });
   await page.evaluate(() => { window.SEM_LEGENDA = false; });
 
+  if (!fs.existsSync(path.join(AQUI, "audio", "mix.wav"))) { console.error("Falta audio/mix.wav: rode antes python3 gerar_audio.py"); process.exit(1); }
   const total = Math.ceil(TL.duracao * FPS);
   const saida = path.join(ENTREGA, "integra-fratura-por-estresse-reels.mp4");
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-",
