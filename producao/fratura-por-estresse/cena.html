@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Íntegra · Fratura por estresse</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+:root { --pet:#12403C; --osso:#F3EEE5; --arg:#B8734F; --areia:#DCCDB6; --graf:#1D2321; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.palco { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.cena { position:absolute; inset:0; opacity:0; background:var(--pet); }
+.claro { background:var(--osso); }
+.f { font-family:"Fraunces", serif; font-optical-sizing:auto; color:var(--osso); letter-spacing:-0.01em; }
+.i { font-family:"Inter", sans-serif; color:var(--osso); }
+.c { position:absolute; left:0; right:0; text-align:center; }
+.arg { color:var(--arg); }
+.ar { color:var(--areia); }
+.rot { text-transform:uppercase; letter-spacing:0.22em; font-weight:500; }
+svg { overflow:visible; }
+.linha { fill:none; stroke:var(--osso); stroke-width:6; stroke-linecap:round; stroke-linejoin:round; }
+.trinca { fill:none; stroke:var(--arg); stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
+/* legenda */
+#legenda { position:absolute; left:90px; right:90px; bottom:262px; display:flex; justify-content:center; }
+#legenda span.caixa { display:inline-block; max-width:900px; text-align:center; font-family:"Inter"; font-weight:600;
+  font-size:50px; line-height:1.24; color:var(--osso); background:rgba(18,64,60,0.88); padding:16px 30px 18px;
+  border-radius:18px; box-shadow: 0 0 0 2px rgba(243,238,229,0.10); }
+#legenda b { font-weight:600; color:#C98763; }
+</style>
+</head>
+<body>
+<div class="palco" id="palco">
+
+  <!-- 1 · capa -->
+  <section class="cena" id="s0">
+    <div class="c f" id="s0a" style="top:640px;font-size:150px;font-weight:450;">Não foi</div>
+    <div class="c f arg" id="s0b" style="top:800px;font-size:250px;font-weight:620;letter-spacing:0.01em;">QUEDA.</div>
+    <div id="s0l" style="position:absolute;left:390px;width:300px;top:1140px;height:3px;background:var(--areia);opacity:.6"></div>
+  </section>
+
+  <!-- 2 · pancada + osso trincando -->
+  <section class="cena" id="s1">
+    <div class="c f" id="s1a" style="top:380px;font-size:120px;font-weight:450;">Não foi pancada.</div>
+    <svg id="s1osso" width="760" height="200" viewBox="0 0 600 120" style="position:absolute;left:160px;top:820px;transform:rotate(-16deg)">
+      <path class="linha" style="stroke-width:5" d="M68.3,45 L531.7,45 A32,32 0 1 1 571.1,60 A32,32 0 1 1 531.7,75 L68.3,75 A32,32 0 1 1 28.9,60 A32,32 0 1 1 68.3,45 Z"/>
+      <path class="trinca" id="s1tr" pathLength="1" style="stroke-width:5" d="M312,32 L295,50 L314,61 L296,73 L307,90"/>
+    </svg>
+  </section>
+
+  <!-- 3 · fratura por estresse -->
+  <section class="cena" id="s2">
+    <div class="c i ar rot" id="s2a" style="top:470px;font-size:40px;">Isso tem nome</div>
+    <div class="c f" id="s2b" style="top:560px;font-size:150px;font-weight:500;line-height:1.02;">Fratura por<br>estresse</div>
+    <svg id="s2osso" width="520" height="140" viewBox="0 0 600 120" style="position:absolute;left:280px;top:1020px;transform:rotate(-12deg)">
+      <path class="linha" style="stroke-width:6" d="M68.3,45 L531.7,45 A32,32 0 1 1 571.1,60 A32,32 0 1 1 531.7,75 L68.3,75 A32,32 0 1 1 28.9,60 A32,32 0 1 1 68.3,45 Z"/>
+      <path class="trinca" style="stroke-width:6" d="M312,32 L295,50 L314,61 L296,73 L307,90"/>
+    </svg>
+  </section>
+
+  <!-- 4 · repetição -->
+  <section class="cena" id="s3">
+    <div class="c f ar" id="s3a" style="top:360px;font-size:76px;font-weight:400;">Não vem de um acidente.</div>
+    <div id="s3risco" style="position:absolute;left:150px;top:418px;height:4px;width:780px;background:var(--areia);transform-origin:left;"></div>
+    <div class="c f" id="s3b" style="top:520px;font-size:120px;font-weight:450;line-height:1.05;">Vem da<br><span class="arg" style="font-weight:600">repetição.</span></div>
+    <svg id="s3marcas" width="840" height="400" style="position:absolute;left:120px;top:900px"></svg>
+  </section>
+
+  <!-- 5 · três causas -->
+  <section class="cena" id="s4">
+    <div class="c f" id="s4t" style="top:330px;font-size:92px;font-weight:450;line-height:1.08;">Impacto pequeno,<br>todo dia.</div>
+    <div id="s4r0" style="position:absolute;left:110px;top:640px;display:flex;align-items:center;gap:44px;">
+      <svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="72" fill="none" stroke="var(--areia)" stroke-width="3" opacity=".7"/>
+        <g transform="translate(15,18)"><path class="linha" style="stroke-width:5" d="M14 80 C14 71 18 64 27 62 L44 58 L52 42 C54 37 59 36 62 40 L67 46 C73 52 83 57 97 61 C105 63 108 70 108 78 L108 84 L14 84 Z"/><path class="linha" style="stroke-width:5" d="M14 94 L108 94 M57 52 L66 47 M62 60 L72 55"/></g></svg>
+      <div class="i" style="font-size:52px;font-weight:600;line-height:1.15;">Corrida que<br>aumentou de repente</div>
+    </div>
+    <div id="s4r1" style="position:absolute;left:110px;top:860px;display:flex;align-items:center;gap:44px;">
+      <svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="72" fill="none" stroke="var(--areia)" stroke-width="3" opacity=".7"/>
+        <g transform="translate(15,15)"><path class="linha" style="stroke-width:5" d="M34 60 L86 60"/><rect class="linha" style="stroke-width:5" x="24" y="36" width="12" height="48" rx="4"/><rect class="linha" style="stroke-width:5" x="84" y="36" width="12" height="48" rx="4"/><rect class="linha" style="stroke-width:5" x="12" y="45" width="12" height="30" rx="4"/><rect class="linha" style="stroke-width:5" x="96" y="45" width="12" height="30" rx="4"/></g></svg>
+      <div class="i" style="font-size:52px;font-weight:600;line-height:1.15;">Treino sem<br>descanso</div>
+    </div>
+    <div id="s4r2" style="position:absolute;left:110px;top:1080px;display:flex;align-items:center;gap:44px;">
+      <svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="72" fill="none" stroke="var(--areia)" stroke-width="3" opacity=".7"/>
+        <g transform="translate(15,15)"><circle class="linha" style="stroke-width:5" cx="60" cy="60" r="38"/><path class="linha" style="stroke-width:5" d="M60 60 L60 37 M60 60 L77 70"/></g></svg>
+      <div class="i" style="font-size:52px;font-weight:600;line-height:1.15;">Muitas horas<br>em pé</div>
+    </div>
+    <div id="s4mk" style="position:absolute;left:88px;width:8px;height:110px;border-radius:4px;background:var(--arg);top:660px;"></div>
+  </section>
+
+  <!-- 6 · balança -->
+  <section class="cena" id="s5">
+    <div class="c f" id="s5t" style="top:330px;font-size:84px;font-weight:450;line-height:1.1;">O osso se renova<br>o tempo todo.</div>
+    <svg id="s5bal" width="1080" height="760" viewBox="0 0 1080 760" style="position:absolute;left:0;top:620px">
+      <path class="linha" d="M540 190 L470 640 L610 640 Z" style="stroke-width:5"/>
+      <path class="linha" d="M420 640 L660 640" style="stroke-width:5"/>
+      <circle cx="540" cy="190" r="12" fill="var(--osso)"/>
+      <line id="bviga" class="linha" x1="170" y1="190" x2="910" y2="190" style="stroke-width:6"/>
+      <g id="bpE">
+        <path class="linha" style="stroke-width:3" d="M0 0 L-110 200 M0 0 L110 200"/>
+        <path class="linha" style="stroke-width:5" d="M-140 200 L140 200 Q140 250 0 250 Q-140 250 -140 200 Z"/>
+        <g id="bpesos"><rect x="-90" y="140" width="80" height="58" rx="6" fill="var(--osso)"/><rect x="10" y="140" width="80" height="58" rx="6" fill="var(--osso)"/><rect x="-40" y="80" width="80" height="58" rx="6" fill="var(--osso)"/></g>
+        <text x="0" y="320" text-anchor="middle" font-family="Inter" font-weight="600" font-size="44" letter-spacing="6" fill="var(--osso)">CARGA</text>
+      </g>
+      <g id="bpD">
+        <path class="linha" style="stroke-width:3" d="M0 0 L-110 200 M0 0 L110 200"/>
+        <path class="linha" style="stroke-width:5" d="M-140 200 L140 200 Q140 250 0 250 Q-140 250 -140 200 Z"/>
+        <g transform="translate(-105,150) scale(0.35)">
+          <path class="linha" style="stroke-width:12" d="M68.3,45 L531.7,45 A32,32 0 1 1 571.1,60 A32,32 0 1 1 531.7,75 L68.3,75 A32,32 0 1 1 28.9,60 A32,32 0 1 1 68.3,45 Z"/>
+          <path class="trinca" id="s5tr" pathLength="1" style="stroke-width:13" d="M312,32 L295,50 L314,61 L296,73 L307,90"/>
+        </g>
+        <text x="0" y="310" text-anchor="middle" font-family="Inter" font-weight="600" font-size="36" letter-spacing="5" fill="var(--osso)">RENOVAÇÃO</text>
+        <text x="0" y="356" text-anchor="middle" font-family="Inter" font-weight="600" font-size="36" letter-spacing="5" fill="var(--osso)">DO OSSO</text>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 7 · gráfico da dor -->
+  <section class="cena" id="s6">
+    <div class="c f" id="s6t" style="top:310px;font-size:84px;font-weight:450;line-height:1.1;">Dói no esforço.<br>Melhora no repouso.</div>
+    <svg id="s6g" width="840" height="640" viewBox="0 0 840 640" style="position:absolute;left:120px;top:640px">
+      <rect id="zEsf" x="250" y="40" width="200" height="520" fill="var(--osso)" opacity=".07"/>
+      <text id="lEsf" x="350" y="604" text-anchor="middle" font-family="Inter" font-weight="600" font-size="30" letter-spacing="4" fill="var(--areia)">ESFORÇO</text>
+      <text id="lRep" x="580" y="604" text-anchor="middle" font-family="Inter" font-weight="600" font-size="30" letter-spacing="4" fill="var(--areia)">REPOUSO</text>
+      <path class="linha" style="stroke-width:4;stroke:var(--areia)" d="M20 30 L20 560 L830 560"/>
+      <text x="20" y="10" font-family="Inter" font-weight="600" font-size="30" letter-spacing="4" fill="var(--areia)">DOR</text>
+      <path id="curva1" class="linha" pathLength="1" style="stroke-width:7" d="M20 520 L250 520 C320 520 330 150 400 150 L450 150 C520 150 540 520 620 520 L830 520"/>
+      <path id="curva2" class="trinca" pathLength="1" style="stroke-width:7" d="M20 520 L90 520 C160 520 170 120 240 120 L450 120 C520 120 540 520 620 520 L830 520"/>
+      <g id="seta" opacity="0">
+        <path class="trinca" style="stroke-width:5" d="M300 70 L150 70 M172 52 L150 70 L172 88"/>
+        <text x="320" y="82" font-family="Inter" font-weight="600" font-size="34" fill="var(--arg)">começa mais cedo</text>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 8 · raio-X -->
+  <section class="cena" id="s7">
+    <div class="c i ar rot" id="s7a" style="top:300px;font-size:40px;">E tem um detalhe</div>
+    <svg id="s7rx" width="700" height="700" viewBox="0 0 700 700" style="position:absolute;left:190px;top:400px">
+      <defs><filter id="desf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter></defs>
+      <rect x="0" y="0" width="700" height="700" rx="26" fill="var(--graf)"/>
+      <g filter="url(#desf)" opacity=".5">
+        <ellipse cx="300" cy="330" rx="70" ry="260" fill="#9aa39f" transform="rotate(-14 300 330)"/>
+        <ellipse cx="430" cy="380" rx="45" ry="230" fill="#7f8985" transform="rotate(-8 430 380)"/>
+      </g>
+      <rect x="1.5" y="1.5" width="697" height="697" rx="26" fill="none" stroke="var(--areia)" stroke-width="3" opacity=".7"/>
+      <path class="linha" style="stroke:var(--areia);stroke-width:4;opacity:.8" d="M40 100 L40 40 L100 40 M600 40 L660 40 L660 100 M660 600 L660 660 L600 660 M100 660 L40 660 L40 600"/>
+    </svg>
+    <div id="s7c" style="position:absolute;left:190px;top:640px;width:700px;display:flex;justify-content:center;">
+      <div class="i" style="border:6px solid var(--arg);color:var(--arg);font-weight:700;font-size:52px;line-height:1.1;letter-spacing:0.06em;text-align:center;padding:20px 34px;border-radius:12px;background:rgba(29,35,33,.82);">PODE VIR NORMAL<br>NO COMEÇO</div>
+    </div>
+    <div class="c f" id="s7b" style="top:1160px;font-size:66px;font-weight:450;line-height:1.12;">Dor que volta no mesmo ponto<br>merece avaliação.</div>
+  </section>
+
+  <!-- 9 · fundo osso -->
+  <section class="cena claro" id="s8">
+    <div class="c f" id="s8a" style="top:430px;font-size:112px;font-weight:500;line-height:1.08;color:var(--pet)">Dor no osso<br>que não passa</div>
+    <div class="c f" id="s8b" style="top:720px;font-size:112px;font-weight:500;line-height:1.08;color:var(--pet)">não é para<br>aguentar <span class="arg" style="font-weight:600">calado.</span></div>
+    <div id="s8l" style="position:absolute;left:470px;width:140px;top:1050px;height:4px;background:var(--pet);opacity:.5"></div>
+  </section>
+
+  <!-- 10 · final -->
+  <section class="cena" id="s9">
+    <div class="c f" id="s9a" style="top:330px;font-size:112px;font-weight:450;line-height:1.05;">Quanto antes,<br>mais caminho.</div>
+    <img id="s9logo" src="img/integra-logo-negativo-transparente.png" style="position:absolute;left:180px;top:690px;width:720px;height:auto;">
+    <div class="c i ar" id="s9tag" style="top:1030px;font-size:27px;font-weight:500;letter-spacing:0.26em;">RECONSTRUÇÃO E SALVAMENTO DE MEMBRO</div>
+    <div id="s9l" style="position:absolute;left:390px;width:300px;top:1110px;height:2px;background:var(--areia);opacity:.45"></div>
+    <div class="c i" id="s9cta" style="top:1150px;font-size:46px;font-weight:600;">Mande para quem corre.</div>
+    <div class="c i ar" id="s9rod" style="top:1265px;font-size:32px;font-weight:400;line-height:1.4;">Dr. Gustavo Leão · Médico ortopedista<br>CRM-GO 21577 · RQE 15981</div>
+  </section>
+
+  <div id="legenda"></div>
+</div>
+
+<script>
+const TL = window.TL;
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);              // desacelera
+const eio = x => { x = cl(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const prog = (t, t0, d) => cl((t - t0) / d);
+const B = k => TL.blocos[k].ini;                          // início do bloco de legenda k
+const ent = (el, t, t0, d = 0.6, dy = 34) => {            // entrada suave
+  const p = eo(prog(t, t0, d)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`;
+};
+
+// marcas de contagem (cena 4)
+(function () {
+  const svg = $("s3marcas"); let h = "";
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) {
+    const x = c * 140 + 10, y = r * 100;
+    h += `<g class="m" opacity="0" transform="translate(${x},${y})"><path class="linha" style="stroke-width:5;opacity:.85" d="M10 10 L10 78 M32 10 L32 78 M54 10 L54 78 M76 10 L76 78 M-4 66 L92 22"/></g>`;
+  }
+  svg.innerHTML = h;
+})();
+const marcas = [...document.querySelectorAll("#s3marcas .m")];
+
+function legenda(t) {
+  const L = $("legenda"); let txt = null, a = 0;
+  TL.blocos.forEach((b, k) => {
+    const prox = TL.blocos[k + 1];
+    const fim = prox ? Math.min(prox.ini - 0.02, b.fim + 0.9) : b.fim + 0.8;
+    if (t >= b.ini - 0.06 && t < fim) { txt = b.texto; a = Math.min(prog(t, b.ini - 0.06, 0.1), 1 - prog(t, fim - 0.12, 0.12)); }
+  });
+  if (window.SEM_LEGENDA || !txt) { L.innerHTML = ""; return; }
+  L.innerHTML = `<span class="caixa">${txt.replace(/\*(.+?)\*/g, "<b>$1</b>")}</span>`;
+  L.style.opacity = a;
+}
+
+function render(t) {
+  const C = TL.cenas, X = 0.35;
+  C.forEach((c0, k) => {
+    const c1 = C[k + 1] ?? 1e9;
+    const op = k === 0 ? 1 - prog(t, c1, X) : Math.min(prog(t, c0, X), 1 - prog(t, c1, X));
+    const el = $("s" + k); el.style.opacity = op; el.style.visibility = op > 0 ? "visible" : "hidden";
+  });
+  const E = TL.eventos;
+  // 1
+  { const s = 1 + 0.03 * eio(t / 1.6); $("s0a").style.transform = `scale(${s})`; $("s0b").style.transform = `scale(${s})`;
+    $("s0l").style.transform = `scaleX(${0.4 + 0.6 * eo(t / 0.8)})`; }
+  // 2
+  ent($("s1a"), t, C[1], 0.5);
+  { const p = eo(prog(t, C[1] + 0.1, 0.7)); $("s1osso").style.opacity = p;
+    $("s1tr").style.strokeDasharray = 1; $("s1tr").style.strokeDashoffset = 1 - eo(prog(t, E.trincou, 0.3));
+    const tremor = t > E.trincou && t < E.trincou + 0.18 ? Math.sin(t * 160) * 3 : 0;
+    $("s1osso").style.transform = `rotate(-16deg) translateX(${tremor}px)`; }
+  // 3
+  ent($("s2a"), t, C[2], 0.5); ent($("s2b"), t, C[2] + 0.15, 0.7, 40); ent($("s2osso"), t, C[2] + 0.45, 0.7, 20);
+  $("s2osso").style.transform += " rotate(-12deg)";
+  // 4
+  ent($("s3a"), t, C[3], 0.5);
+  $("s3risco").style.transform = `scaleX(${eo(prog(t, B(4) + 0.9, 0.5))})`; $("s3risco").style.opacity = .85;
+  ent($("s3b"), t, B(5) - 0.05, 0.6);
+  marcas.forEach((m, i) => m.setAttribute("opacity", eo(prog(t, B(5) + i * 0.12, 0.25))));
+  // 5
+  ent($("s4t"), t, C[4], 0.6);
+  [7, 8, 9].forEach((b, i) => ent($("s4r" + i), t, B(b) - 0.05, 0.55, 0));
+  [7, 8, 9].forEach((b, i) => { const r = $("s4r" + i); const p = eo(prog(t, B(b) - 0.05, 0.55)); r.style.transform = `translateX(${(1 - p) * 60}px)`; });
+  { let y = 660; if (t >= B(8)) y = 660 + 220 * eio(prog(t, B(8), 0.35)); if (t >= B(9)) y = 880 + 220 * eio(prog(t, B(9), 0.35));
+    $("s4mk").style.top = y + "px"; $("s4mk").style.opacity = prog(t, B(7), 0.3); }
+  // 6
+  ent($("s5t"), t, C[5], 0.6); ent($("s5bal"), t, C[5] + 0.3, 0.7, 30);
+  { const ang = -11 * eio(prog(t, B(11) + 0.2, 1.4)) * Math.PI / 180;
+    const cx = 540, cy = 190, L = 370, dx = Math.cos(ang) * L, dy = Math.sin(ang) * L;
+    const v = $("bviga"); v.setAttribute("x1", cx - dx); v.setAttribute("y1", cy - dy); v.setAttribute("x2", cx + dx); v.setAttribute("y2", cy + dy);
+    $("bpE").setAttribute("transform", `translate(${cx - dx},${cy - dy})`);
+    $("bpD").setAttribute("transform", `translate(${cx + dx},${cy + dy})`);
+    $("bpesos").style.opacity = 0.35 + 0.65 * eo(prog(t, B(11), 0.5));
+    $("s5tr").style.strokeDasharray = 1; $("s5tr").style.strokeDashoffset = 1 - eo(prog(t, E.trinca, 0.35)); }
+  // 7
+  ent($("s6t"), t, C[6], 0.6); ent($("s6g"), t, C[6] + 0.25, 0.6, 20);
+  { const b15 = TL.blocos[15], b16 = TL.blocos[16];
+    const p1 = t < b16.ini ? 0.5 * eio(prog(t, b15.ini, b15.fim - b15.ini + 0.2)) : 0.5 + 0.5 * eio(prog(t, b16.ini, b16.fim - b16.ini + 0.3));
+    $("curva1").style.strokeDasharray = 1; $("curva1").style.strokeDashoffset = 1 - p1;
+    $("zEsf").setAttribute("opacity", 0.08 * eo(prog(t, b15.ini, 0.5)));
+    $("lEsf").setAttribute("opacity", eo(prog(t, b15.ini, 0.5))); $("lRep").setAttribute("opacity", eo(prog(t, b16.ini, 0.5)));
+    const b17 = TL.blocos[17];
+    $("curva2").style.strokeDasharray = 1; $("curva2").style.strokeDashoffset = 1 - eio(prog(t, b17.ini, b17.fim - b17.ini));
+    $("curva1").style.opacity = 1 - 0.55 * prog(t, b17.ini, 0.6);
+    $("seta").setAttribute("opacity", eo(prog(t, b17.fim - 0.6, 0.5))); }
+  // 8
+  ent($("s7a"), t, C[7], 0.5); ent($("s7rx"), t, C[7] + 0.15, 0.7, 30);
+  { const p = eo(prog(t, B(19) + 0.5, 0.35)); const c = $("s7c"); c.style.opacity = p; c.style.transform = `rotate(-8deg) scale(${1.25 - 0.25 * p})`; }
+  ent($("s7b"), t, B(20), 0.6);
+  // 9
+  ent($("s8a"), t, C[8] + 0.05, 0.6); ent($("s8b"), t, B(23) - 0.05, 0.6); $("s8l").style.transform = `scaleX(${eo(prog(t, B(23) + 0.4, 0.6))})`;
+  // 10
+  ent($("s9a"), t, C[9] + 0.05, 0.7); ent($("s9logo"), t, C[9] + 0.45, 0.8, 20); ent($("s9tag"), t, C[9] + 0.7, 0.7, 16);
+  $("s9l").style.transform = `scaleX(${eo(prog(t, C[9] + 0.9, 0.6))})`;
+  ent($("s9cta"), t, C[9] + 1.2, 0.6); ent($("s9rod"), t, C[9] + 1.45, 0.6, 12);
+  legenda(t);
+}
+window.render = render;
+</script>
+</body>
+</html>
