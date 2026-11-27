@@ -177,6 +177,40 @@ def trilha(dur):
 def rms(s):
     s = s[np.abs(s) > 0.02]; return float(np.sqrt(np.mean(s ** 2))) if len(s) else 1e-6
 
+# ---------------------------------------------------------------- Pausas naturais
+# Respiro total entre palavras (segundos), conforme a pontuação. Fim de linha do texto = troca de assunto.
+PAUSA = {".": 0.52, ":": 0.42, ",": 0.26}
+PAUSA_FIM_DE_LINHA = 0.78
+
+def espacar(mp3_entrega, palavras):
+    """Abre pausas na gravação original nos pontos, vírgulas e dois-pontos, e ajusta o tempo das palavras."""
+    original = os.path.join(AUDIO, "locucao-davi-andrei-original.mp3")
+    if not os.path.exists(original):
+        import shutil; shutil.copy(mp3_entrega, original)
+    voz = ler(original)
+    fins_de_linha, k = set(), -1
+    for linha in TEXTO.split("\n"):
+        k += len(linha.split()); fins_de_linha.add(k)
+    pedacos, novas, inicio, desloc = [], [], 0, 0.0
+    fade = int(0.008 * SR)
+    for i, (w, s, e) in enumerate(palavras):
+        novas.append((w, s + desloc, e + desloc))
+        if i == len(palavras) - 1: break
+        alvo = PAUSA_FIM_DE_LINHA if i in fins_de_linha else PAUSA.get(w[-1], 0)
+        prox = palavras[i + 1][1]; gap = prox - e
+        extra = alvo - gap
+        if extra <= 0.02: continue
+        corte = int((e + min(gap / 2, 0.06)) * SR)
+        trecho = voz[inicio:corte].copy(); trecho[-fade:] *= np.linspace(1, 0, fade)
+        pedacos += [trecho, np.zeros(int(extra * SR), np.float32)]
+        inicio = corte; desloc += extra
+        voz[corte:corte + fade] *= np.linspace(0, 1, fade)
+    pedacos.append(voz[inicio:])
+    nova = np.concatenate(pedacos)
+    gravar_mp3(nova, mp3_entrega)
+    print(f"pausas: voz de {len(voz)/SR:.1f}s -> {len(nova)/SR:.1f}s")
+    return mp3_entrega, novas
+
 def main():
     forcar = "--provisorio" in sys.argv
     # Arquivos já gerados pelo plugin do ElevenLabs (voz + efeitos + tempo de cada palavra)
@@ -189,7 +223,8 @@ def main():
             palavras = [(w["text"], w["start"], w["end"]) for w in ws]
             assert [norm(p[0]) for p in palavras] == [norm(w) for w in PALAVRAS], "transcrição não bate com o texto"
             sfx = {k: os.path.join(ENTREGA, k + ".mp3") for k in ("sfx-trinca-osso", "sfx-passos-corrida", "sfx-transicao-suave")}
-            mp3, prov = mp3_plugin, False
+            mp3, palavras = espacar(mp3_plugin, palavras)
+            prov = False
             print("usando arquivos do plugin ElevenLabs")
         else:
             mp3, palavras, sfx, prov = elevenlabs()
@@ -202,8 +237,8 @@ def main():
     # blocos de legenda com tempo
     blocos, i = [], 0
     for leg in LEGENDAS:
-        n = len(leg.split()); ws = palavras[i:i + n]; i += n
-        blocos.append({"texto": leg, "ini": ws[0][1], "fim": ws[-1][2]})
+        n = len(leg.split()); ws = palavras[i:i + n]
+        blocos.append({"texto": leg, "ini": ws[0][1], "fim": ws[-1][2], "i0": i, "n": n}); i += n
     def tempo_palavra(alvo, depois=0):
         for k, (w, s, e) in enumerate(palavras):
             if k >= depois and norm(w) == alvo: return s, k
@@ -235,6 +270,8 @@ def main():
     por(norm_pk(tri), t_trinca + 0.05, 0.42 * db(-8))
     por(norm_pk(pas), t_corrida - 0.1, 0.30 * db(-6))
     por(norm_pk(who), t_whoosh, 0.30)
+    for tc in tl["cenas"][1:-1]:               # transição leve em cada troca de cena
+        por(norm_pk(who), tc - 0.18, 0.30 * db(-13))
     m = trilha(n / SR); m = m / rms(m) * 0.12 * db(-22)
     mix += m
     mix = mix / max(1.0, np.max(np.abs(mix)) / 0.95)

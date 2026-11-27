@@ -29,10 +29,14 @@ const FPS = 30;
     await browser.close(); return;
   }
 
-  // capa (cena 1, sem legenda)
-  await page.evaluate(() => { window.SEM_LEGENDA = true; render(1.0); });
-  await page.screenshot({ path: path.join(ENTREGA, "integra-fratura-por-estresse-capa.png") });
-  await page.evaluate(() => { window.SEM_LEGENDA = false; });
+  // capa (arte própria em capa.html)
+  const capa = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  await capa.goto("file://" + path.join(AQUI, "capa.html"));
+  await capa.evaluate(() => document.fonts.ready);
+  await capa.evaluate(() => Promise.all([...document.images].map(i => i.decode())));
+  await capa.screenshot({ path: path.join(ENTREGA, "integra-fratura-por-estresse-capa.png") });
+  await capa.close();
+  if (args[0] === "capa") { await browser.close(); return; }
 
   if (!fs.existsSync(path.join(AQUI, "audio", "mix.wav"))) { console.error("Falta audio/mix.wav: rode antes python3 gerar_audio.py"); process.exit(1); }
   const total = Math.ceil(TL.duracao * FPS);

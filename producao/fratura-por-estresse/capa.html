@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Íntegra · Capa fratura por estresse</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+:root { --pet:#12403C; --osso:#F3EEE5; --arg:#B8734F; --areia:#DCCDB6; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:var(--areia); }
+.c { position:absolute; left:0; right:0; text-align:center; }
+.f { font-family:"Fraunces", serif; font-optical-sizing:auto; color:var(--pet); letter-spacing:-0.015em; }
+.i { font-family:"Inter", sans-serif; color:var(--pet); }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+</style>
+</head>
+<body>
+<svg id="arte" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div class="c i" style="top:318px;font-size:32px;font-weight:600;letter-spacing:0.32em;opacity:.75">FRATURA POR ESTRESSE</div>
+<div class="c f" style="top:380px;font-size:158px;font-weight:500;line-height:1">Não foi<br>queda.</div>
+<div class="c f" style="top:1090px;font-size:136px;font-weight:500;line-height:1"><span style="font-style:italic;font-weight:400">Foi</span>&nbsp;repetição.</div>
+<img src="img/integra-icone-osso.png" style="position:absolute;left:870px;top:1700px;width:110px;height:110px;">
+<script>
+const SOLA = "M30 4 C48 4 56 22 56 48 C56 70 49 84 46 96 C43 110 49 122 46 136 C43 146 37 150 30 150 C23 150 17 146 14 136 C11 122 17 110 14 96 C11 84 4 70 4 48 C4 22 12 4 30 4 Z M15 40 L45 40 M13 58 L47 58 M19 120 L41 120";
+const OSSO = "M150,50 C250,56 380,56 455,52 C485,50 500,32 528,30 C556,28 578,44 580,62 C582,72 578,80 572,84 C578,92 576,106 562,108 C548,110 536,100 526,96 C505,90 485,88 455,86 C380,82 250,82 150,88 C120,92 108,118 74,120 C46,122 26,110 24,94 C23,86 28,78 32,72 C28,66 23,58 24,50 C26,32 46,18 74,18 C108,18 120,46 150,50 Z";
+let h = "";
+// trilha de pegadas em curva: sobe do canto de baixo e chega ao osso, cada passo mais forte
+const pts = [];
+for (let i = 0; i < 15; i++) {
+  const f = i / 14;
+  const x = 170 + 370 * f + 150 * Math.sin(f * Math.PI * 1.2);
+  const y = 1940 - 640 * f;
+  pts.push([x, y]);
+}
+pts.forEach(([x, y], i) => {
+  const [xa, ya] = pts[Math.max(0, i - 1)], [xb, yb] = pts[Math.min(14, i + 1)];
+  const ang = Math.atan2(yb - ya, xb - xa), rot = ang * 180 / Math.PI + 90, lado = i % 2 ? 1 : -1;
+  const px = x - Math.sin(ang) * 26 * lado, py = y + Math.cos(ang) * 26 * lado;
+  const op = 0.16 + 0.62 * (i / 14);
+  h += `<g opacity="${op}" transform="translate(${px},${py}) rotate(${rot}) scale(${lado * 0.62},0.62) translate(-30,-77)"><path d="${SOLA}" fill="none" stroke="#12403C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+});
+// osso grande atravessando a tela, com a trinca
+h += `<g transform="translate(110,800) rotate(-9) scale(1.45)">
+  <path d="${OSSO}" fill="#F3EEE5" stroke="#12403C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M175,62 C260,66 370,66 440,62 M175,76 C260,73 370,73 440,76" fill="none" stroke="#12403C" stroke-width="1.8" opacity=".4" stroke-linecap="round"/>
+  <path d="M314,46 L301,61 L317,70 L302,80 L311,94" fill="none" stroke="#B8734F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M311,30 L311,18 M333,36 L343,27 M289,36 L279,27" fill="none" stroke="#B8734F" stroke-width="3" stroke-linecap="round"/>
+</g>`;
+document.getElementById("arte").innerHTML = h;
+</script>
+</body>
+</html>
