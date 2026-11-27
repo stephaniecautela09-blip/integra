@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Íntegra · Opções de capa</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+:root { --pet:#12403C; --osso:#F3EEE5; --arg:#B8734F; --areia:#DCCDB6; --graf:#1D2321; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; }
+.capa { position:absolute; inset:0; display:none; overflow:hidden; }
+.c { position:absolute; left:0; right:0; text-align:center; }
+.f { font-family:"Fraunces", serif; font-optical-sizing:auto; letter-spacing:-0.015em; }
+.i { font-family:"Inter", sans-serif; }
+svg { position:absolute; left:0; top:0; overflow:visible; }
+.parte { position:absolute; inset:0; }
+</style>
+</head>
+<body>
+
+<!-- 1 · RAIO-X: fundo grafite, osso "iluminado" como numa chapa -->
+<section class="capa" id="c1" style="background:var(--graf)">
+  <svg id="c1arte" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <div class="c f" style="top:1300px;font-size:150px;font-weight:500;line-height:1;color:var(--osso)">Não foi queda.</div>
+  <div class="c i" style="top:1480px;font-size:42px;font-weight:500;color:var(--areia)">E o osso trincou mesmo assim.</div>
+</section>
+
+<!-- 2 · TIPOGRAFIA TRINCADA: fundo areia, a própria palavra racha -->
+<section class="capa" id="c2" style="background:var(--areia)">
+  <div class="c i" style="top:420px;font-size:36px;font-weight:600;letter-spacing:0.3em;color:var(--pet);opacity:.8">SEM QUEDA. SEM PANCADA.</div>
+  <svg width="1080" height="1920"><polygon id="c2fenda" fill="#B8734F"/></svg>
+  <div class="parte" id="c2a"></div>
+  <div class="parte" id="c2b"></div>
+  <div class="c f" style="top:1250px;font-size:100px;font-weight:400;font-style:italic;color:var(--pet)">Fratura por estresse</div>
+  <img src="img/integra-icone-osso.png" style="position:absolute;left:485px;top:1520px;width:110px;height:110px;">
+</section>
+
+<!-- 3 · PERGUNTA: fundo grafite, a pergunta que a pessoa se faz -->
+<section class="capa" id="c3" style="background:var(--graf)">
+  <div class="c i" style="top:330px;font-size:34px;font-weight:600;letter-spacing:0.3em;color:var(--areia)">VOCÊ CORRE?</div>
+  <div class="c f" style="top:420px;font-size:132px;font-weight:500;line-height:1.04;color:var(--osso)">Dói quando<br>você corre<br>e melhora<br>quando <span style="color:var(--arg);font-style:italic">para?</span></div>
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+    <path d="M140 1380 L360 1380 C430 1380 440 1120 520 1120 L580 1120 C660 1120 680 1380 760 1380 L940 1380" fill="none" stroke="#F3EEE5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 1420 L940 1420" stroke="#DCCDB6" stroke-width="3" opacity=".5"/>
+    <circle cx="550" cy="1120" r="16" fill="#B8734F"/>
+    <text x="440" y="1470" text-anchor="middle" font-family="Inter" font-weight="600" font-size="28" letter-spacing="5" fill="#DCCDB6">CORRE</text>
+    <text x="700" y="1470" text-anchor="middle" font-family="Inter" font-weight="600" font-size="28" letter-spacing="5" fill="#DCCDB6">PARA</text>
+  </svg>
+  <div class="c i" style="top:1560px;font-size:44px;font-weight:600;color:var(--osso)">Isso tem nome.</div>
+</section>
+
+<script>
+const OSSO = "M150,50 C250,56 380,56 455,52 C485,50 500,32 528,30 C556,28 578,44 580,62 C582,72 578,80 572,84 C578,92 576,106 562,108 C548,110 536,100 526,96 C505,90 485,88 455,86 C380,82 250,82 150,88 C120,92 108,118 74,120 C46,122 26,110 24,94 C23,86 28,78 32,72 C28,66 23,58 24,50 C26,32 46,18 74,18 C108,18 120,46 150,50 Z";
+const CANAL = "M175,62 C260,66 370,66 440,62 M175,76 C260,73 370,73 440,76";
+const TRINCA = "M314,46 L301,61 L317,70 L302,80 L311,94";
+
+// 1 · chapa de raio-X estilizada (abstrata, sem imagem real)
+{ let h = `<defs><filter id="brilho" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <radialGradient id="luz" cx="50%" cy="38%" r="60%"><stop offset="0" stop-color="#F3EEE5" stop-opacity=".10"/><stop offset="1" stop-color="#F3EEE5" stop-opacity="0"/></radialGradient></defs>
+  <rect x="0" y="0" width="1080" height="1920" fill="url(#luz)"/>
+  <rect x="70" y="230" width="940" height="1000" rx="22" fill="none" stroke="#DCCDB6" stroke-width="2.5" opacity=".35"/>
+  <path d="M110 300 L110 260 L150 260 M930 260 L970 260 L970 300 M970 1160 L970 1200 L930 1200 M150 1200 L110 1200 L110 1160" fill="none" stroke="#DCCDB6" stroke-width="4" opacity=".8"/>
+  <rect x="130" y="290" width="58" height="58" rx="6" fill="none" stroke="#DCCDB6" stroke-width="3" opacity=".8"/>
+  <text x="159" y="332" text-anchor="middle" font-family="Inter" font-weight="700" font-size="34" fill="#DCCDB6" opacity=".9">R</text>`;
+  for (let i = 0; i < 18; i++) h += `<path d="M1000 ${300 + i * 50} L${i % 5 ? 1012 : 1024} ${300 + i * 50}" stroke="#DCCDB6" stroke-width="2" opacity=".5"/>`;
+  const g = `translate(250,1180) rotate(-62) scale(1.75)`;
+  h += `<g transform="${g}" filter="url(#brilho)" opacity=".55"><path d="${OSSO}" fill="#F3EEE5" fill-opacity=".25" stroke="#F3EEE5" stroke-width="10"/></g>
+  <g transform="${g}"><path d="${OSSO}" fill="#F3EEE5" fill-opacity=".07" stroke="#F3EEE5" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="${CANAL}" fill="none" stroke="#F3EEE5" stroke-width="1.6" opacity=".5" stroke-linecap="round"/>
+    <path d="${TRINCA}" fill="none" stroke="#B8734F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#brilho)" opacity=".8"/>
+    <path d="${TRINCA}" fill="none" stroke="#B8734F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M311,30 L311,16 M333,36 L344,26 M289,36 L278,26 M311,110 L311,124" fill="none" stroke="#B8734F" stroke-width="3" stroke-linecap="round"/></g>`;
+  document.getElementById("c1arte").innerHTML = h; }
+
+// 2 · palavra rachada: o mesmo texto em duas metades, separadas por uma trinca
+{ const P = [[0,820],[170,860],[260,826],[380,930],[470,885],[600,975],[700,940],[830,1020],[1080,985]];
+  const texto = `<div class="c f" style="top:560px;font-size:200px;font-weight:500;line-height:1;color:#12403C">o osso</div>
+                 <div class="c f" style="top:770px;font-size:268px;font-weight:600;line-height:1;color:#12403C">trincou.</div>`;
+  const a = document.getElementById("c2a"), b = document.getElementById("c2b");
+  a.innerHTML = texto; b.innerHTML = texto;
+  const pts = P.map(p => p.join("px ") + "px").join(", ");
+  a.style.clipPath = `polygon(0px 0px, 1080px 0px, ${[...P].reverse().map(p => p.join("px ") + "px").join(", ")})`;
+  b.style.clipPath = `polygon(${pts}, 1080px 1920px, 0px 1920px)`;
+  const dx = 20, dy = 30; b.style.transform = `translate(${dx}px, ${dy}px)`;
+  document.getElementById("c2fenda").setAttribute("points", [...P.map(([x, y]) => `${x},${y}`), ...[...P].reverse().map(([x, y]) => `${x + dx},${y + dy}`)].join(" ")); }
+
+const v = (location.hash || "#c1").slice(1);
+document.getElementById(v).style.display = "block";
+</script>
+</body>
+</html>

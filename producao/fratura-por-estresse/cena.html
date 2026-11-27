@@ -195,7 +195,6 @@ svg { overflow:visible; }
     <div class="c i ar" id="s9tag" style="top:1030px;font-size:27px;font-weight:500;letter-spacing:0.26em;">RECONSTRUÇÃO E SALVAMENTO DE MEMBRO</div>
     <div class="c" id="s9cta" style="top:1120px;"><span class="chip" style="font-size:44px;border-color:rgba(243,238,229,.8)">
       <svg id="s9aviao" width="46" height="46" viewBox="0 0 48 48"><path class="linha" style="stroke-width:3.5" d="M5 22 L43 6 L33 42 L22 28 Z M22 28 L43 6"/></svg>Mande para quem corre</span></div>
-    <div class="c i ar" id="s9rod" style="top:1270px;font-size:32px;font-weight:400;line-height:1.4;">Dr. Gustavo Leão · Médico ortopedista<br>CRM-GO 21577 · RQE 15981</div>
   </section>
 
   <div id="legenda"></div>
@@ -350,7 +349,7 @@ function render(t) {
       s.style.opacity = 0.14 + 0.86 * eo(p); s.style.transform = `translateY(${(1 - eo(p)) * 14}px)`; }); }
   // 10 · final
   ent($("s9a"), t, C[9] + 0.05, 0.7); ent($("s9logo"), t, C[9] + 0.45, 0.8, 20); ent($("s9tag"), t, C[9] + 0.7, 0.7, 16);
-  pop($("s9cta"), t, C[9] + 1.2, 0.55, 0.7); ent($("s9rod"), t, C[9] + 1.5, 0.6, 12);
+  pop($("s9cta"), t, C[9] + 1.2, 0.55, 0.7);
   { const f = (t * 0.9) % 1; $("s9aviao").style.transform = `translate(${8 * Math.sin(f * Math.PI * 2)}px, ${-5 * Math.sin(f * Math.PI * 2)}px)`; }
   legenda(t);
 }
