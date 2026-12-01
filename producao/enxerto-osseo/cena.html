@@ -56,19 +56,13 @@ svg { overflow:visible; }
     <div id="s2marca" style="position:absolute;left:50%;top:56%;width:120px;height:150px;margin-left:-60px;margin-top:-75px;border:5px dashed var(--arg);border-radius:20px;opacity:0"></div>
   </section>
 
-  <!-- 3 · M1: as duas pontas tentam se aproximar e param -->
+  <!-- 3 · R1 em outro ângulo: as duas pontas tentam se aproximar e param -->
   <section class="cena" id="s3">
-    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">
-      <defs>
-        <clipPath id="cE"><rect x="0" y="0" width="282" height="140"/></clipPath>
-        <clipPath id="cD"><rect x="338" y="0" width="300" height="140"/></clipPath>
-      </defs>
-      <g transform="translate(120,980) scale(1.4)">
-        <g id="m1E" clip-path="url(#cE)"><path class="linha" style="stroke-width:4" d="M150,50 C250,56 380,56 455,52 C485,50 500,32 528,30 C556,28 578,44 580,62 C582,72 578,80 572,84 C578,92 576,106 562,108 C548,110 536,100 526,96 C505,90 485,88 455,86 C380,82 250,82 150,88 C120,92 108,118 74,120 C46,122 26,110 24,94 C23,86 28,78 32,72 C28,66 23,58 24,50 C26,32 46,18 74,18 C108,18 120,46 150,50 Z"/><path class="linha" style="stroke-width:4" d="M281,54 L281,85"/></g>
-        <g id="m1D" clip-path="url(#cD)"><path class="linha" style="stroke-width:4" d="M150,50 C250,56 380,56 455,52 C485,50 500,32 528,30 C556,28 578,44 580,62 C582,72 578,80 572,84 C578,92 576,106 562,108 C548,110 536,100 526,96 C505,90 485,88 455,86 C380,82 250,82 150,88 C120,92 108,118 74,120 C46,122 26,110 24,94 C23,86 28,78 32,72 C28,66 23,58 24,50 C26,32 46,18 74,18 C108,18 120,46 150,50 Z"/><path class="linha" style="stroke-width:4" d="M339,54 L339,85"/></g>
-        <g id="m1pont" opacity="0"><path d="M296 70 L324 70" stroke="var(--arg)" stroke-width="4" stroke-dasharray="4 7" stroke-linecap="round"/></g>
-      </g>
-    </svg>
+    <div id="s3cam" style="position:absolute;inset:0;transform-origin:50% 56%">
+      <img id="m1E" src="renders/R1-ponta-esquerda.png" style="position:absolute;left:-127px;top:709px;width:667px;height:720px">
+      <img id="m1D" src="renders/R1-ponta-direita.png" style="position:absolute;left:540px;top:709px;width:613px;height:720px">
+      <div id="m1luz" style="position:absolute;left:50%;top:56%;width:260px;height:360px;margin-left:-130px;margin-top:-180px;background:radial-gradient(ellipse at center, rgba(243,238,229,.2), rgba(243,238,229,0) 62%);opacity:0"></div>
+    </div>
   </section>
 
   <!-- 4 · R2: enxerto encaixando -->
@@ -115,20 +109,15 @@ svg { overflow:visible; }
     <img class="render" id="r3c" src="renders/R3-osso-inteiro.png" style="width:1280px;margin-left:-640px;margin-top:-360px;top:56%;opacity:0">
   </section>
 
-  <!-- 10 · M3: cada caso pede avaliação -->
+  <!-- 10 · R5: três casos diferentes, um de cada vez -->
   <section class="cena" id="s10">
-    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">
-      <g id="caso0" transform="translate(170,690) scale(1.25)" opacity=".9">
-        <path class="linha" style="stroke-width:4" d="M150,50 C250,56 380,56 455,52 C485,50 500,32 528,30 C556,28 578,44 580,62 C582,72 578,80 572,84 C578,92 576,106 562,108 C548,110 536,100 526,96 C505,90 485,88 455,86 C380,82 250,82 150,88 C120,92 108,118 74,120 C46,122 26,110 24,94 C23,86 28,78 32,72 C28,66 23,58 24,50 C26,32 46,18 74,18 C108,18 120,46 150,50 Z"/>
-        <path d="M300 48 L300 90" stroke="var(--pet)" stroke-width="16"/></g>
-      <g id="caso1" transform="translate(170,900) scale(1.25)" opacity=".9">
-        <path class="linha" style="stroke-width:4" d="M150,50 C250,56 380,56 455,52 C485,50 500,32 528,30 C556,28 578,44 580,62 C582,72 578,80 572,84 C578,92 576,106 562,108 C548,110 536,100 526,96 C505,90 485,88 455,86 C380,82 250,82 150,88 C120,92 108,118 74,120 C46,122 26,110 24,94 C23,86 28,78 32,72 C28,66 23,58 24,50 C26,32 46,18 74,18 C108,18 120,46 150,50 Z"/>
-        <path d="M262 46 L262 92" stroke="var(--pet)" stroke-width="44"/></g>
-      <g id="caso2" transform="translate(170,1110) scale(1.25)" opacity=".9">
-        <path class="linha" style="stroke-width:4" d="M150,50 C250,56 380,56 455,52 C485,50 500,32 528,30 C556,28 578,44 580,62 C582,72 578,80 572,84 C578,92 576,106 562,108 C548,110 536,100 526,96 C505,90 485,88 455,86 C380,82 250,82 150,88 C120,92 108,118 74,120 C46,122 26,110 24,94 C23,86 28,78 32,72 C28,66 23,58 24,50 C26,32 46,18 74,18 C108,18 120,46 150,50 Z"/>
-        <path class="linha" style="stroke-width:3;opacity:.6" d="M200 62 C260 66 330 66 400 62 M200 76 C260 73 330 73 400 76"/></g>
-      <g id="lupa"><circle class="linha" style="stroke-width:7" cx="0" cy="0" r="78"/><path class="linha" style="stroke-width:10" d="M56 56 L112 112"/><circle cx="0" cy="0" r="74" fill="rgba(243,238,229,.06)"/></g>
-    </svg>
+    <div id="s10cam" style="position:absolute;inset:0;transform-origin:50% 50%">
+      <img class="caso" id="caso0" src="renders/R5-caso-1.png" style="position:absolute;left:-50px;top:640px;width:1180px">
+      <img class="caso" id="caso1" src="renders/R5-caso-2.png" style="position:absolute;left:-50px;top:870px;width:1180px">
+      <img class="caso" id="caso2" src="renders/R5-caso-3.png" style="position:absolute;left:-50px;top:1100px;width:1180px">
+      <div id="varre" style="position:absolute;top:560px;height:860px;width:520px;left:0;opacity:0;mix-blend-mode:screen;
+        background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(243,238,229,.17) 0%, rgba(243,238,229,.07) 45%, rgba(243,238,229,0) 72%)"></div>
+    </div>
   </section>
 
   <!-- 11 · tela final -->
@@ -233,11 +222,13 @@ function render(t) {
   { const p = eio(prog(t, C[2], 2.4)); $("r1b").style.transform = `scale(${1.05 + 1.15 * p})`;
     const m = $("s2marca"); m.style.opacity = eo(prog(t, E.vao - 0.15, 0.3)) * 0.9; m.style.transform = `scale(${(1 + 1.15 * p) / 2.2 * 2.2 * (0.9 + 0.1 * Math.sin(t * 6))})`; }
   titulo($("t2"), t, E.vao - 0.2, C[3] + 0.05); pop($("t2b"), t, E.vao - 0.1, 0.45, 0.5);
-  // 3 · M1: pontas se aproximam e param
-  { const p = eo(prog(t, C[3] + 0.1, 1.6)); const tenta = Math.sin(prog(t, C[3] + 1.8, 1.6) * Math.PI * 3) * 6 * (1 - prog(t, C[3] + 1.8, 1.6));
-    $("m1E").setAttribute("transform", `translate(${-140 * (1 - p) + tenta},0)`);
-    $("m1D").setAttribute("transform", `translate(${140 * (1 - p) - tenta},0)`);
-    $("m1pont").setAttribute("opacity", eo(prog(t, C[3] + 1.7, 0.4)) * (0.55 + 0.45 * Math.sin(t * 7))); }
+  // 3 · as duas pontas se aproximam devagar, tentam duas vezes e param com o vão
+  { const T = C[3], p = eo(prog(t, T + 0.05, 1.7));
+    const n = 16 * Math.sin(Math.PI * prog(t, T + 1.85, 0.4)) + 10 * Math.sin(Math.PI * prog(t, T + 2.5, 0.4));
+    const off = 150 * (1 - p) - n;
+    $("m1E").style.transform = `translateX(${-off}px)`; $("m1D").style.transform = `translateX(${off}px)`;
+    $("s3cam").style.transform = `scale(${1.16 + 0.24 * eio(prog(t, T, 3.4))})`;
+    $("m1luz").style.opacity = eo(prog(t, T + 1.7, 0.6)) * (0.65 + 0.35 * Math.sin((t - T) * 4.5)); }
   titulo($("t3"), t, C[3] + 0.1, C[4] + 0.05); pop($("t3b"), t, C[3] + 0.3, 0.45, 0.5);
   // 4 · R2 com zoom e tranco do encaixe
   { const p = eio(prog(t, C[4], C[5] - C[4])); const z = 1.0 + 0.55 * p + 0.06 * eo(prog(t, E.colocado, 0.1)) * (1 - prog(t, E.colocado + 0.1, 0.5));
@@ -257,12 +248,17 @@ function render(t) {
   { const p = eio(prog(t, C[9] + 0.3, 2.2)); $("r3c").style.opacity = p; const z = 1.12 - 0.08 * prog(t, C[9], 3);
     $("r3b").style.transform = `scale(${z})`; $("r3c").style.transform = `scale(${z})`; }
   titulo($("t6"), t, C[7] + 0.1, C[10] + 0.05); pop($("t6b"), t, E.novo - 0.35, 0.5, 0.5);
-  // 10 · lupa passa pelos três casos
-  { const T = C[10], pts = [[400, 770], [560, 980], [720, 1190], [560, 980]];
-    const u = cl((t - T) / 4.6) * 3, k = Math.min(2, Math.floor(u)), f = eio(u - k);
-    const a = pts[k], b = pts[k + 1]; $("lupa").setAttribute("transform", `translate(${a[0] + (b[0] - a[0]) * f},${a[1] + (b[1] - a[1]) * f + 6 * Math.sin(t * 3)})`);
-    $("lupa").setAttribute("opacity", eo(prog(t, T + 0.1, 0.4)));
-    [0, 1, 2].forEach(i => { const ativo = Math.abs(u - i) < 0.6; $("caso" + i).setAttribute("opacity", ativo ? 1 : 0.45); }); }
+  // 10 · três casos entram; depois um de cada vez fica em destaque; na "avaliação", todos acendem
+  { const T = C[10], q0 = B(17), q1 = B(18), dq = q1 - q0;
+    const h = prog(t, q0 - 0.1, 0.25) * (1 - prog(t, q1 - 0.05, 0.3));
+    [0, 1, 2].forEach(i => { const el = $("caso" + i), p = eo(prog(t, T + 0.05 + i * 0.22, 0.7));
+      const c = q0 + (i + 0.5) * dq / 3, w = Math.exp(-Math.pow((t - c) / (dq / 3 * 0.6), 2));
+      const luz = 1 - h * (1 - (0.4 + 0.6 * w));
+      el.style.opacity = p * luz;
+      el.style.transform = `translateX(${(1 - p) * (i % 2 ? 90 : -90)}px) translateY(${4 * Math.sin(t * 1.4 + i * 2)}px) scale(${1 + 0.04 * h * w})`; });
+    $("s10cam").style.transform = `scale(${1 + 0.05 * prog(t, T, C[11] - T)})`;
+    const v = prog(t, E.avaliacao - 0.15, 1.1); $("varre").style.opacity = Math.sin(Math.PI * v);
+    $("varre").style.transform = `translateX(${-520 + 1600 * eio(v)}px)`; }
   titulo($("t7"), t, C[10] + 0.1, C[11] + 0.05); pop($("t7b"), t, E.avaliacao - 0.1, 0.5, 0.5);
   // 11 · final (marca só com fade, sem efeito)
   { const T = C[11];
