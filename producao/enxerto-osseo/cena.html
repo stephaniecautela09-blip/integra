@@ -113,10 +113,10 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--pet)
   <!-- textos da tela -->
   <div class="tit" id="t1">Faltou um <b id="t1b">PEDAÇO</b><br>do osso.</div>
   <div class="tit" id="t2">fica um <b id="t2b">VÃO</b></div>
-  <div class="tit" id="t3">nem sempre <b id="t3b">FECHA</b><br>sozinho</div>
+  <div class="tit" id="t3"><span id="t3a">nem sempre</span> <b id="t3b">FECHA</b><br><span id="t3c">sozinho</span></div>
   <div class="tit" id="t4" style="font-size:100px"><b id="t4a">ENXERTO ÓSSEO:</b><br><span id="t4c">uma <b id="t4b">PONTE</b></span></div>
-  <div class="tit" id="t6" style="font-size:100px">o corpo troca por<br><b id="t6b">OSSO NOVO</b></div>
-  <div class="tit" id="t7" style="font-size:100px">cada caso pede<br><b id="t7b">AVALIAÇÃO</b></div>
+  <div class="tit" id="t6" style="font-size:100px"><span id="t6a">o corpo</span> <span id="t6c">troca por</span><br><b id="t6b">OSSO NOVO</b></div>
+  <div class="tit" id="t7" style="font-size:100px"><span id="t7a">cada caso</span> <span id="t7c">pede</span><br><b id="t7b">AVALIAÇÃO</b></div>
  </div>
 
  <div id="vinheta"></div>
@@ -137,6 +137,10 @@ const prog = (t, t0, d) => cl((t - t0) / d);
 const C = TL.cenas, E = TL.eventos;
 const B = k => TL.blocos[k].ini;
 const show = (el, v) => { el.style.display = v ? "block" : "none"; };
+const nz = p => p.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+// início da palavra "alvo" a partir do bloco k0 da legenda
+const W = (alvo, k0 = 0) => { for (let i = TL.blocos[k0].i0; i < TL.palavras.length; i++) if (nz(TL.palavras[i].p) === alvo) return TL.palavras[i].i; return 1e9; };
+const vis = (el, v) => { el.style.opacity = v ? 1 : 0; };
 // palavra-chave entra seca, com um leve assentamento (sem quique)
 const bate = (el, t, t0) => { const p = prog(t, t0, 0.22); el.style.opacity = t >= t0 ? 1 : 0; el.style.transform = `scale(${1.1 - 0.1 * ex(p)})`; };
 // enquadramentos com corte seco: [[tempo, escala, x, y], ...]
@@ -154,8 +158,8 @@ let blocoAtual = -1;
 function legenda(t, claro) {
   const L = $("legenda"); let k = -1;
   TL.blocos.forEach((b, j) => { const prox = TL.blocos[j + 1];
-    const fim = prox ? Math.min(prox.ini - 0.03, b.fim + 0.7) : b.fim + 1.0;
-    const ini = j === 0 ? -1 : b.ini - 0.05;
+    const fim = prox ? Math.min(prox.ini - 0.08, b.fim + 0.6) : b.fim + 1.0;
+    const ini = j === 0 ? -1 : b.ini - 0.08;
     if (t >= ini && t < fim) k = j; });
   L.classList.toggle("claro", !!claro);
   if (k < 0) { L.innerHTML = ""; blocoAtual = -1; return; }
@@ -180,14 +184,14 @@ function render(t) {
   // 0 · gancho
   $("r1a").style.transform = `perspective(1600px) rotateY(${-12 + t * 5}deg) rotateZ(${-4 + t * 1.5}deg) scale(${1.04 + t * 0.03})`;
   { const k = enq(t, [[0, 1], [E.pedaco1 - 0.02, 1.14]]); sc("q0", k[1] + 0.01 * (t - k[0])); }
-  titulo($("t1"), t, -1, C[1]); bate($("t1b"), t, E.pedaco1 - 0.04);
+  titulo($("t1"), t, -1, C[1]); $("t1b").style.opacity = 1; $("t1b").style.transform = `scale(${1.08 - 0.08 * ex(prog(t, E.pedaco1 - 0.04, 0.25))})`;
 
   // 1 · estrada à noite
   { const p = t - C[1]; $("estrada").style.transform = `translateX(${-50 - 6 * p}%) scale(${1.06 + 0.02 * p})`; sc("q1", 1); }
 
   // 2 · cortes até o vão
   { const k = enq(t, [[C[2], 1.05], [E.pedaco2 - 0.02, 1.5], [E.vao - 0.03, 2.25]]); sc("q2", k[1] + 0.012 * (t - k[0])); }
-  titulo($("t2"), t, E.vao - 0.03, C[3]); bate($("t2b"), t, E.vao - 0.03);
+  titulo($("t2"), t, W("fica", 4) - 0.06, C[3]); bate($("t2b"), t, E.vao - 0.04);
 
   // 3 · pontas se aproximam devagar, tentam e param
   { const T = C[3], p = eo(prog(t, T, 1.9));
@@ -195,7 +199,7 @@ function render(t) {
     const off = 140 * (1 - p) - n;
     $("m1E").style.transform = `translateX(${-off}px)`; $("m1D").style.transform = `translateX(${off}px)`;
     const k = enq(t, [[T, 1.2], [E.sozinho - 0.02, 1.42]]); sc("q3", k[1] + 0.01 * (t - k[0])); }
-  titulo($("t3"), t, C[3], C[4]); bate($("t3b"), t, C[3] + 0.35);
+  titulo($("t3"), t, W("nem", 5) - 0.06, C[4]); bate($("t3b"), t, W("atravessar", 6) - 0.04); vis($("t3c"), t >= W("sozinho", 6) - 0.04);
 
   // 4 · R2: aberto, corta no "enxerto", aperta no "colocado" com o encaixe
   { const k = enq(t, [[C[4], 1.0], [E.enxerto - 0.02, 1.28], [E.colocado - 0.02, 1.7]]);
@@ -207,7 +211,7 @@ function render(t) {
   show($("t4c"), t >= E.ponte - 0.05); bate($("t4b"), t, E.ponte - 0.05);
 
   // 6 · de onde vem: R2 aberto e três batidas de texto
-  { const ts = [E.proprio - 0.15, E.banco - 0.05, E.material - 0.05];
+  { const ts = [E.proprio - 0.06, E.banco - 0.06, E.material - 0.06];
     sc("q6", 1.0 + 0.01 * (t - C[6]));
     ts.forEach((t0, i) => { const fim = ts[i + 1] ?? 1e9; const el = $("b" + i); show(el, t >= t0 && t < fim);
       const p = t - t0; el.firstElementChild.style.transform = `translateX(${-14 * p}px) scale(${1.0 + 0.012 * p})`; }); }
@@ -217,7 +221,7 @@ function render(t) {
   sc("q8", 1.0 + 0.08 * (t - C[8]), 10 * (t - C[8]), 0);
   { const p = eio(prog(t, C[9] + 0.2, 2.0)); $("r3c").style.opacity = p;
     const k = enq(t, [[C[9], 1.12], [E.novo - 0.02, 1.0]]); sc("q9", k[1] + 0.012 * (t - k[0])); }
-  titulo($("t6"), t, C[7], C[10]); show($("t6b"), t >= E.novo - 0.3); bate($("t6b"), t, E.novo - 0.3);
+  titulo($("t6"), t, W("corpo", 12) - 0.06, C[10]); vis($("t6c"), t >= W("troca", 14) - 0.05); bate($("t6b"), t, W("osso", 14) - 0.04);
 
   // 10 · três casos: entram, um de cada vez em destaque, todos na "avaliação"
   { const T = C[10], q0 = B(17), q1 = B(18), dq = q1 - q0;
@@ -226,7 +230,7 @@ function render(t) {
       el.style.opacity = p * (ativo < 0 || ativo === i ? 1 : 0.32);
       el.style.transform = `translateX(${(1 - p) * (i % 2 ? 70 : -70)}px)`; });
     const k = enq(t, [[T, 1.0], [q1 - 0.02, 1.08]]); sc("q10", k[1] + 0.01 * (t - k[0])); }
-  titulo($("t7"), t, C[10], C[11]); show($("t7b"), t >= E.avaliacao - 0.05); bate($("t7b"), t, E.avaliacao - 0.05);
+  titulo($("t7"), t, W("cada", 17) - 0.06, C[11]); vis($("t7c"), t >= E.avaliacao - 0.04); bate($("t7b"), t, E.avaliacao - 0.04);
 
   // 11 · final: entra no ritmo da fala, sem efeito na marca
   { const T = C[11]; sc("q11", 1.0 + 0.008 * (t - T));
@@ -235,7 +239,7 @@ function render(t) {
     $("fimB").style.opacity = t >= E.fim_fala + 0.55 ? 1 : 0;
     $("fimC").style.opacity = t >= E.fim_fala + 0.95 ? 1 : 0; }
 
-  const claro = [0, 2].some(i => { const ts = [E.proprio - 0.15, E.banco - 0.05, E.material - 0.05, C[7]]; return t >= ts[i] && t < ts[i + 1]; });
+  const claro = [0, 2].some(i => { const ts = [E.proprio - 0.06, E.banco - 0.06, E.material - 0.06, C[7]]; return t >= ts[i] && t < ts[i + 1]; });
   legenda(t, claro);
   grao(f);
 }

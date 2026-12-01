@@ -4,19 +4,19 @@ Não consegui baixar daqui: o Pexels, o Pixabay e o Coverr estão bloqueados na 
 
 Regras para qualquer clipe: sem hospital genérico, sem rosto em destaque, sem acidente, sem ferida, sem cirurgia e sem pessoa gerada por IA. Prefira clipe vertical, ou um que aguente o corte 9:16.
 
-## V1 · estrada à noite, luzes desfocadas (bloco 2: de 2,5 s a 5,1 s)
+## V1 · estrada à noite, luzes desfocadas (bloco 2: de 1,8 s a 4,5 s)
 Entra no lugar da foto da estrada. Procure luzes de carro bem desfocadas (bokeh), em movimento lento, sem carro batido e sem pessoas.
 1. "night road bokeh": [Pexels](https://www.pexels.com/search/videos/night%20road%20bokeh/) · [Pixabay](https://pixabay.com/videos/search/night%20road%20bokeh/) · [Coverr](https://coverr.co/s?q=night%20road)
 2. "car lights blurred night": [Pexels](https://www.pexels.com/search/videos/car%20lights%20blurred/) · [Pixabay](https://pixabay.com/videos/search/car%20lights%20blurred/) · [Coverr](https://coverr.co/s?q=traffic%20night)
 3. "highway night defocused": [Pexels](https://www.pexels.com/search/videos/highway%20night%20defocused/) · [Pixabay](https://pixabay.com/videos/search/highway%20night/) · [Coverr](https://coverr.co/s?q=highway%20night)
 
-## V2 · ponte ou passarela sendo montada (bloco 4: de 15,0 s a 16,4 s, corte rápido)
+## V2 · ponte ou passarela sendo montada (bloco 4: de 14,5 s a 15,9 s, corte rápido)
 Entra no lugar do close do enxerto. Procure madeira sendo colocada peça por peça, ou uma passarela de madeira vista de cima. Mãos podem aparecer, rosto não.
 1. "wooden bridge construction": [Pexels](https://www.pexels.com/search/videos/wooden%20bridge%20construction/) · [Pixabay](https://pixabay.com/videos/search/wooden%20bridge/) · [Coverr](https://coverr.co/s?q=bridge%20construction)
 2. "laying wooden planks": [Pexels](https://www.pexels.com/search/videos/laying%20wooden%20planks/) · [Pixabay](https://pixabay.com/videos/search/wooden%20planks/) · [Coverr](https://coverr.co/s?q=wood%20planks)
 3. "footbridge wood": [Pexels](https://www.pexels.com/search/videos/footbridge/) · [Pixabay](https://pixabay.com/videos/search/footbridge/) · [Coverr](https://coverr.co/s?q=footbridge)
 
-## V3 · consultório calmo, sem pessoa (bloco 7: de 27,2 s a cerca de 29,5 s)
+## V3 · consultório calmo, sem pessoa (bloco 7: de 26,7 s a cerca de 28,9 s)
 Pode entrar antes dos três ossos, em "O enxerto não é a única técnica." Procure madeira, luz de janela, espaço vazio e luz quente (direção de imagem do manual). Nada com cara de hospital.
 1. "empty office window light wood": [Pexels](https://www.pexels.com/search/videos/empty%20office%20window%20light/) · [Pixabay](https://pixabay.com/videos/search/empty%20office/) · [Coverr](https://coverr.co/s?q=empty%20office)
 2. "calm interior sunlight wood": [Pexels](https://www.pexels.com/search/videos/interior%20sunlight%20wood/) · [Pixabay](https://pixabay.com/videos/search/interior%20sunlight/) · [Coverr](https://coverr.co/s?q=sunlight%20interior)

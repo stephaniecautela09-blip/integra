@@ -1,0 +1,658 @@
+{
+"words": [
+{
+"text": "Faltou",
+"type": "word",
+"start": 0.2,
+"end": 0.46
+},
+{
+"text": "um",
+"type": "word",
+"start": 0.5,
+"end": 0.56
+},
+{
+"text": "pedaço",
+"type": "word",
+"start": 0.6,
+"end": 1.0
+},
+{
+"text": "do",
+"type": "word",
+"start": 1.04,
+"end": 1.14
+},
+{
+"text": "osso.",
+"type": "word",
+"start": 1.2,
+"end": 1.44
+},
+{
+"text": "Depois",
+"type": "word",
+"start": 1.92,
+"end": 2.18
+},
+{
+"text": "de",
+"type": "word",
+"start": 2.22,
+"end": 2.26
+},
+{
+"text": "um",
+"type": "word",
+"start": 2.28,
+"end": 2.34
+},
+{
+"text": "acidente",
+"type": "word",
+"start": 2.36,
+"end": 2.76
+},
+{
+"text": "grave",
+"type": "word",
+"start": 2.86,
+"end": 3.34
+},
+{
+"text": "ou",
+"type": "word",
+"start": 3.4,
+"end": 3.48
+},
+{
+"text": "de",
+"type": "word",
+"start": 3.52,
+"end": 3.56
+},
+{
+"text": "uma",
+"type": "word",
+"start": 3.6,
+"end": 3.68
+},
+{
+"text": "infecção,",
+"type": "word",
+"start": 3.7,
+"end": 4.3
+},
+{
+"text": "o",
+"type": "word",
+"start": 4.64,
+"end": 4.7
+},
+{
+"text": "osso",
+"type": "word",
+"start": 4.78,
+"end": 5.0
+},
+{
+"text": "pode",
+"type": "word",
+"start": 5.04,
+"end": 5.24
+},
+{
+"text": "perder",
+"type": "word",
+"start": 5.28,
+"end": 5.54
+},
+{
+"text": "um",
+"type": "word",
+"start": 5.56,
+"end": 5.62
+},
+{
+"text": "pedaço.",
+"type": "word",
+"start": 5.66,
+"end": 6.14
+},
+{
+"text": "E",
+"type": "word",
+"start": 6.56,
+"end": 6.6
+},
+{
+"text": "fica",
+"type": "word",
+"start": 6.68,
+"end": 6.84
+},
+{
+"text": "um",
+"type": "word",
+"start": 6.88,
+"end": 6.98
+},
+{
+"text": "vão.",
+"type": "word",
+"start": 7.02,
+"end": 7.22
+},
+{
+"text": "E",
+"type": "word",
+"start": 7.7,
+"end": 7.78
+},
+{
+"text": "nem",
+"type": "word",
+"start": 7.82,
+"end": 8.04
+},
+{
+"text": "sempre",
+"type": "word",
+"start": 8.12,
+"end": 8.42
+},
+{
+"text": "o",
+"type": "word",
+"start": 8.48,
+"end": 8.52
+},
+{
+"text": "osso",
+"type": "word",
+"start": 8.56,
+"end": 8.74
+},
+{
+"text": "consegue",
+"type": "word",
+"start": 8.78,
+"end": 9.08
+},
+{
+"text": "atravessar",
+"type": "word",
+"start": 9.12,
+"end": 9.58
+},
+{
+"text": "esse",
+"type": "word",
+"start": 9.6,
+"end": 9.8
+},
+{
+"text": "vão",
+"type": "word",
+"start": 9.84,
+"end": 9.96
+},
+{
+"text": "sozinho.",
+"type": "word",
+"start": 10.02,
+"end": 10.48
+},
+{
+"text": "É",
+"type": "word",
+"start": 10.94,
+"end": 11.0
+},
+{
+"text": "aí",
+"type": "word",
+"start": 11.06,
+"end": 11.24
+},
+{
+"text": "que",
+"type": "word",
+"start": 11.28,
+"end": 11.4
+},
+{
+"text": "pode",
+"type": "word",
+"start": 11.44,
+"end": 11.6
+},
+{
+"text": "entrar",
+"type": "word",
+"start": 11.64,
+"end": 11.92
+},
+{
+"text": "o",
+"type": "word",
+"start": 11.96,
+"end": 11.98
+},
+{
+"text": "enxerto",
+"type": "word",
+"start": 12.02,
+"end": 12.52
+},
+{
+"text": "ósseo:",
+"type": "word",
+"start": 12.62,
+"end": 12.9
+},
+{
+"text": "osso",
+"type": "word",
+"start": 13.34,
+"end": 13.52
+},
+{
+"text": "colocado",
+"type": "word",
+"start": 13.58,
+"end": 14.02
+},
+{
+"text": "no",
+"type": "word",
+"start": 14.06,
+"end": 14.14
+},
+{
+"text": "vão",
+"type": "word",
+"start": 14.22,
+"end": 14.5
+},
+{
+"text": "para",
+"type": "word",
+"start": 14.54,
+"end": 14.66
+},
+{
+"text": "servir",
+"type": "word",
+"start": 14.74,
+"end": 15.0
+},
+{
+"text": "de",
+"type": "word",
+"start": 15.04,
+"end": 15.1
+},
+{
+"text": "ponte.",
+"type": "word",
+"start": 15.24,
+"end": 15.58
+},
+{
+"text": "Esse",
+"type": "word",
+"start": 16.04,
+"end": 16.24
+},
+{
+"text": "osso",
+"type": "word",
+"start": 16.32,
+"end": 16.52
+},
+{
+"text": "pode",
+"type": "word",
+"start": 16.56,
+"end": 16.76
+},
+{
+"text": "vir",
+"type": "word",
+"start": 16.8,
+"end": 16.9
+},
+{
+"text": "do",
+"type": "word",
+"start": 16.94,
+"end": 17.0
+},
+{
+"text": "próprio",
+"type": "word",
+"start": 17.1,
+"end": 17.36
+},
+{
+"text": "paciente,",
+"type": "word",
+"start": 17.4,
+"end": 18.0
+},
+{
+"text": "de",
+"type": "word",
+"start": 18.24,
+"end": 18.28
+},
+{
+"text": "um",
+"type": "word",
+"start": 18.32,
+"end": 18.44
+},
+{
+"text": "banco",
+"type": "word",
+"start": 18.48,
+"end": 18.7
+},
+{
+"text": "de",
+"type": "word",
+"start": 18.76,
+"end": 18.84
+},
+{
+"text": "ossos",
+"type": "word",
+"start": 18.96,
+"end": 19.3
+},
+{
+"text": "ou",
+"type": "word",
+"start": 19.5,
+"end": 19.6
+},
+{
+"text": "de",
+"type": "word",
+"start": 19.66,
+"end": 19.7
+},
+{
+"text": "um",
+"type": "word",
+"start": 19.74,
+"end": 19.78
+},
+{
+"text": "material",
+"type": "word",
+"start": 19.82,
+"end": 20.3
+},
+{
+"text": "que",
+"type": "word",
+"start": 20.34,
+"end": 20.42
+},
+{
+"text": "imita",
+"type": "word",
+"start": 20.46,
+"end": 20.82
+},
+{
+"text": "o",
+"type": "word",
+"start": 20.88,
+"end": 20.92
+},
+{
+"text": "osso.",
+"type": "word",
+"start": 21.0,
+"end": 21.22
+},
+{
+"text": "Com",
+"type": "word",
+"start": 21.66,
+"end": 21.76
+},
+{
+"text": "o",
+"type": "word",
+"start": 21.78,
+"end": 21.82
+},
+{
+"text": "tempo,",
+"type": "word",
+"start": 21.9,
+"end": 22.24
+},
+{
+"text": "o",
+"type": "word",
+"start": 22.42,
+"end": 22.46
+},
+{
+"text": "corpo",
+"type": "word",
+"start": 22.54,
+"end": 22.82
+},
+{
+"text": "usa",
+"type": "word",
+"start": 22.9,
+"end": 23.02
+},
+{
+"text": "essa",
+"type": "word",
+"start": 23.06,
+"end": 23.2
+},
+{
+"text": "ponte",
+"type": "word",
+"start": 23.32,
+"end": 23.54
+},
+{
+"text": "como",
+"type": "word",
+"start": 23.6,
+"end": 23.76
+},
+{
+"text": "guia",
+"type": "word",
+"start": 23.88,
+"end": 24.14
+},
+{
+"text": "e",
+"type": "word",
+"start": 24.28,
+"end": 24.32
+},
+{
+"text": "troca",
+"type": "word",
+"start": 24.42,
+"end": 24.66
+},
+{
+"text": "por",
+"type": "word",
+"start": 24.74,
+"end": 24.84
+},
+{
+"text": "osso",
+"type": "word",
+"start": 24.88,
+"end": 25.06
+},
+{
+"text": "novo,",
+"type": "word",
+"start": 25.12,
+"end": 25.42
+},
+{
+"text": "do",
+"type": "word",
+"start": 25.62,
+"end": 25.68
+},
+{
+"text": "próprio",
+"type": "word",
+"start": 25.78,
+"end": 26.06
+},
+{
+"text": "corpo.",
+"type": "word",
+"start": 26.12,
+"end": 26.44
+},
+{
+"text": "O",
+"type": "word",
+"start": 26.8,
+"end": 26.84
+},
+{
+"text": "enxerto",
+"type": "word",
+"start": 26.88,
+"end": 27.38
+},
+{
+"text": "não",
+"type": "word",
+"start": 27.44,
+"end": 27.6
+},
+{
+"text": "é",
+"type": "word",
+"start": 27.68,
+"end": 27.7
+},
+{
+"text": "a",
+"type": "word",
+"start": 27.74,
+"end": 27.78
+},
+{
+"text": "única",
+"type": "word",
+"start": 27.84,
+"end": 28.08
+},
+{
+"text": "técnica.",
+"type": "word",
+"start": 28.18,
+"end": 28.62
+},
+{
+"text": "Qual",
+"type": "word",
+"start": 28.96,
+"end": 29.12
+},
+{
+"text": "serve",
+"type": "word",
+"start": 29.22,
+"end": 29.48
+},
+{
+"text": "para",
+"type": "word",
+"start": 29.52,
+"end": 29.68
+},
+{
+"text": "cada",
+"type": "word",
+"start": 29.72,
+"end": 29.88
+},
+{
+"text": "caso,",
+"type": "word",
+"start": 30.0,
+"end": 30.34
+},
+{
+"text": "só",
+"type": "word",
+"start": 30.62,
+"end": 30.72
+},
+{
+"text": "a",
+"type": "word",
+"start": 30.76,
+"end": 30.76
+},
+{
+"text": "avaliação",
+"type": "word",
+"start": 30.82,
+"end": 31.34
+},
+{
+"text": "diz.",
+"type": "word",
+"start": 31.4,
+"end": 31.68
+},
+{
+"text": "Antes",
+"type": "word",
+"start": 32.34,
+"end": 32.58
+},
+{
+"text": "de",
+"type": "word",
+"start": 32.62,
+"end": 32.68
+},
+{
+"text": "desistir,",
+"type": "word",
+"start": 32.74,
+"end": 33.26
+},
+{
+"text": "avalie",
+"type": "word",
+"start": 33.68,
+"end": 34.2
+},
+{
+"text": "reconstruir.",
+"type": "word",
+"start": 34.28,
+"end": 35.0
+}
+]
+}

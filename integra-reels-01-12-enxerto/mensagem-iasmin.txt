@@ -1,7 +1,7 @@
 Iasmin, o Reels da Íntegra de hoje (01/12, 19h) está pronto para agendar.
 
 Já está pronto:
-- integra-reels-01-12-enxerto.mp4: vídeo final, 9:16, cerca de 39 s, com legenda queimada, locução (voz Davi Andrei), efeitos e trilha
+- integra-reels-01-12-enxerto.mp4: vídeo final, 9:16, cerca de 38,6 s, com legenda queimada, locução (voz Davi Andrei), efeitos e trilha
 - integra-reels-01-12-capa.png: capa
 - legenda-instagram.txt: legenda do post, pronta para colar
 - integra-reels-01-12-legenda.srt, integra-reels-01-12-locucao.mp3 e integra-reels-01-12-trilha.mp3: separados, se precisar

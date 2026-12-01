@@ -8,9 +8,11 @@ Trilha: ElevenLabs Music (eleven_music_v2), fluxo "Integra · 01-12 · Trilha", 
 Estrada à noite: foto gerada no ElevenLabs (renders/V1-estrada-noite.png), sem pessoas.
 Edição: cortes secos, câmera na mão, grão de filme e legenda por frase (cena.html).
 
+Abertura: "Faltou um pedaço do osso." vem de uma tomada curta da mesma voz (audio/abertura-v4.mp3), gerada depois de duas frases de aquecimento para ficar no mesmo tom do meio do vídeo. O `montar_voz.py` junta essa abertura com o resto da tomada principal e usa o tempo real de cada palavra (transcrição do áudio no ElevenLabs Scribe: audio/stt-*.json).
+
 Como refazer:
 1. `python3 preparar_renders.py`
-2. `python3 gerar_audio.py` (pausas, mixagem, linha do tempo e legenda .srt)
+2. `python3 montar_voz.py` e depois `python3 gerar_audio.py` (pausas, mixagem, linha do tempo e legenda .srt)
 3. `node renderizar.js` (vídeo e capa na pasta `integra-reels-01-12-enxerto`)
 
 Se o Dr. Gustavo mudar alguma frase: gerar a locução de novo no fluxo, transcrever, trocar `audio/texto.txt`, a lista LEGENDAS do `gerar_audio.py` e os textos da tela em `cena.html`.
