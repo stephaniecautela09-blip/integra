@@ -1,0 +1,13 @@
+Iasmin, o Reels da Íntegra de hoje (01/12, 19h) está pronto para agendar.
+
+Já está pronto:
+- integra-reels-01-12-enxerto.mp4: vídeo final, 9:16, cerca de 38 s, com legenda queimada, locução (voz Davi Andrei), efeitos e trilha
+- integra-reels-01-12-capa.png: capa
+- legenda-instagram.txt: legenda do post, pronta para colar
+- integra-reels-01-12-legenda.srt e integra-reels-01-12-locucao.mp3: separados, se precisar
+- renders/ e efeitos-sonoros/: as peças soltas
+
+O que falta você fazer:
+1. Agendar para hoje às 19h, com a capa e a legenda do arquivo legenda-instagram.txt.
+2. Antes de agendar, confirmar com o João que o Dr. Gustavo aprovou o texto. Se ele mudar alguma frase, avise que eu refaço a locução e a legenda.
+3. Opcional, só se der tempo: os vídeos de banco (estrada à noite, ponte, consultório) não puderam ser baixados. No vídeo, esses trechos foram feitos em motion. A lista com os links e o segundo exato de cada troca está em lista-videos-de-banco.md.

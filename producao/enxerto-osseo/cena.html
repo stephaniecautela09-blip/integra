@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Íntegra · Enxerto ósseo</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+:root { --pet:#12403C; --osso:#F3EEE5; --arg:#B8734F; --areia:#DCCDB6; --graf:#1D2321; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.palco { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.cena { position:absolute; inset:0; opacity:0; background:var(--pet); transform-origin:50% 48%; overflow:hidden; }
+.render { position:absolute; left:50%; top:50%; transform-origin:50% 50%; }
+.f { font-family:"Fraunces", serif; font-optical-sizing:auto; color:var(--osso); letter-spacing:-0.01em; }
+.i { font-family:"Inter", sans-serif; color:var(--osso); }
+.c { position:absolute; left:0; right:0; text-align:center; }
+.arg { color:var(--arg); }
+svg { overflow:visible; }
+.linha { fill:none; stroke:var(--osso); stroke-width:6; stroke-linecap:round; stroke-linejoin:round; }
+.pw { display:inline-block; transform-origin:50% 70%; }
+/* títulos (textos da tela) */
+.tit { position:absolute; left:70px; right:70px; top:330px; text-align:center; font-family:"Fraunces"; font-weight:480; font-size:104px; line-height:1.04; color:var(--osso); opacity:0;
+  text-shadow: 0 4px 24px rgba(13,35,33,.55); }
+.tit b { font-weight:640; color:var(--arg); }
+/* legenda queimada */
+#legenda { position:absolute; left:90px; right:190px; bottom:430px; display:flex; justify-content:center; align-items:flex-end; height:150px; }
+#legenda .caixa { display:inline-block; text-align:center; font-family:"Inter"; font-weight:700; font-size:50px; line-height:1.22; color:var(--osso);
+  text-shadow: 0 0 2px rgba(13,35,33,.95), 2px 0 2px rgba(13,35,33,.8), -2px 0 2px rgba(13,35,33,.8), 0 2px 2px rgba(13,35,33,.8), 0 -2px 2px rgba(13,35,33,.8), 0 4px 18px rgba(13,35,33,.75); }
+#legenda .w { display:inline-block; transform-origin:50% 80%; }
+#legenda .k { color:var(--arg); }
+#icone { position:absolute; right:64px; top:190px; width:84px; height:84px; opacity:.95; }
+.card { position:absolute; left:110px; width:860px; height:190px; border:3px solid rgba(243,238,229,.6); border-radius:28px; display:flex; align-items:center; gap:40px; padding:0 44px; background:rgba(29,35,33,.35); }
+.card .tx { font-family:"Inter"; font-weight:600; font-size:50px; line-height:1.12; color:var(--osso); }
+.chip { display:inline-flex; align-items:center; gap:18px; font-family:"Inter"; font-weight:600; font-size:38px; color:var(--osso); border:3px solid rgba(243,238,229,.75); border-radius:60px; padding:18px 34px; }
+.luz { position:absolute; border-radius:50%; filter:blur(14px); }
+</style>
+</head>
+<body>
+<div class="palco" id="palco">
+
+  <!-- 0 · gancho: R1 girando devagar -->
+  <section class="cena" id="s0">
+    <img class="render" id="r1a" src="renders/R1-osso-com-vao.png" style="width:1280px;margin-left:-640px;margin-top:-360px;top:56%">
+  </section>
+
+  <!-- 1 · V1 (provisório em motion): estrada à noite, luzes desfocadas -->
+  <section class="cena" id="s1" style="background:var(--graf)">
+    <div id="luzes" style="position:absolute;inset:0"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(18,64,60,.55), rgba(29,35,33,0) 40%, rgba(29,35,33,0) 60%, rgba(18,64,60,.6))"></div>
+  </section>
+
+  <!-- 2 · R1 com zoom no vão -->
+  <section class="cena" id="s2">
+    <img class="render" id="r1b" src="renders/R1-osso-com-vao.png" style="width:1280px;margin-left:-652px;margin-top:-362px;top:56%">
+    <div id="s2marca" style="position:absolute;left:50%;top:56%;width:120px;height:150px;margin-left:-60px;margin-top:-75px;border:5px dashed var(--arg);border-radius:20px;opacity:0"></div>
+  </section>
+
+  <!-- 3 · M1: as duas pontas tentam se aproximar e param -->
+  <section class="cena" id="s3">
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">
+      <defs>
+        <clipPath id="cE"><rect x="0" y="0" width="282" height="140"/></clipPath>
+        <clipPath id="cD"><rect x="338" y="0" width="300" height="140"/></clipPath>
+      </defs>
+      <g transform="translate(120,980) scale(1.4)">
+        <g id="m1E" clip-path="url(#cE)"><path class="linha" style="stroke-width:4" d="M150,50 C250,56 380,56 455,52 C485,50 500,32 528,30 C556,28 578,44 580,62 C582,72 578,80 572,84 C578,92 576,106 562,108 C548,110 536,100 526,96 C505,90 485,88 455,86 C380,82 250,82 150,88 C120,92 108,118 74,120 C46,122 26,110 24,94 C23,86 28,78 32,72 C28,66 23,58 24,50 C26,32 46,18 74,18 C108,18 120,46 150,50 Z"/><path class="linha" style="stroke-width:4" d="M281,54 L281,85"/></g>
+        <g id="m1D" clip-path="url(#cD)"><path class="linha" style="stroke-width:4" d="M150,50 C250,56 380,56 455,52 C485,50 500,32 528,30 C556,28 578,44 580,62 C582,72 578,80 572,84 C578,92 576,106 562,108 C548,110 536,100 526,96 C505,90 485,88 455,86 C380,82 250,82 150,88 C120,92 108,118 74,120 C46,122 26,110 24,94 C23,86 28,78 32,72 C28,66 23,58 24,50 C26,32 46,18 74,18 C108,18 120,46 150,50 Z"/><path class="linha" style="stroke-width:4" d="M339,54 L339,85"/></g>
+        <g id="m1pont" opacity="0"><path d="M296 70 L324 70" stroke="var(--arg)" stroke-width="4" stroke-dasharray="4 7" stroke-linecap="round"/></g>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 4 · R2: enxerto encaixando -->
+  <section class="cena" id="s4">
+    <img class="render" id="r2" src="renders/R2-enxerto-encaixando.png" style="width:1280px;margin-left:-640px;margin-top:-360px;top:56%">
+  </section>
+
+  <!-- 5 · V2 (provisório em motion): ponte sendo montada -->
+  <section class="cena" id="s5">
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">
+      <path class="linha" style="stroke-width:5" d="M60 1100 L250 1100 L250 1300 M1020 1100 L830 1100 L830 1300"/>
+      <g id="tabuas"></g>
+      <path id="corda" class="linha" style="stroke-width:3;opacity:0" d="M250 1040 Q540 1120 830 1040"/>
+    </svg>
+  </section>
+
+  <!-- 6 · M2: três cartões -->
+  <section class="cena" id="s6">
+    <div class="card" id="cd0" style="top:640px">
+      <svg width="110" height="110" viewBox="0 0 110 110"><circle class="linha" style="stroke-width:5" cx="55" cy="36" r="18"/><path class="linha" style="stroke-width:5" d="M20 96 C22 72 36 62 55 62 C74 62 88 72 90 96"/></svg>
+      <div class="tx">Do próprio<br>paciente</div></div>
+    <div class="card" id="cd1" style="top:860px">
+      <svg width="110" height="110" viewBox="0 0 110 110"><rect class="linha" style="stroke-width:5" x="18" y="14" width="74" height="84" rx="8"/><path class="linha" style="stroke-width:5" d="M18 42 L92 42 M18 70 L92 70 M46 28 L64 28 M46 56 L64 56 M46 84 L64 84"/></svg>
+      <div class="tx">Banco de<br>ossos</div></div>
+    <div class="card" id="cd2" style="top:1080px">
+      <svg width="110" height="110" viewBox="0 0 110 110"><path class="linha" style="stroke-width:5" d="M35 20 L52 30 L52 50 L35 60 L18 50 L18 30 Z M75 20 L92 30 L92 50 L75 60 L58 50 L58 30 Z M55 58 L72 68 L72 88 L55 98 L38 88 L38 68 Z"/></svg>
+      <div class="tx">Material que<br>imita o osso</div></div>
+  </section>
+
+  <!-- 7 · R3 (enxerto cor de areia) -->
+  <section class="cena" id="s7">
+    <img class="render" id="r3a" src="renders/R3-enxerto-cor-areia.png" style="width:1280px;margin-left:-640px;margin-top:-360px;top:56%">
+  </section>
+
+  <!-- 8 · R4 textura porosa -->
+  <section class="cena" id="s8">
+    <img class="render" id="r4" src="renders/R4-textura-porosa.png" style="width:3414px;margin-left:-1707px;margin-top:-960px">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(18,64,60,.92) 0%, rgba(18,64,60,.55) 26%, rgba(18,64,60,0) 42%, rgba(18,64,60,0) 62%, rgba(18,64,60,.7) 82%)"></div>
+  </section>
+
+  <!-- 9 · R3: areia vira cor de osso -->
+  <section class="cena" id="s9">
+    <img class="render" id="r3b" src="renders/R3-enxerto-cor-areia.png" style="width:1280px;margin-left:-640px;margin-top:-360px;top:56%">
+    <img class="render" id="r3c" src="renders/R3-osso-inteiro.png" style="width:1280px;margin-left:-640px;margin-top:-360px;top:56%;opacity:0">
+  </section>
+
+  <!-- 10 · M3: cada caso pede avaliação -->
+  <section class="cena" id="s10">
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">
+      <g id="caso0" transform="translate(170,690) scale(1.25)" opacity=".9">
+        <path class="linha" style="stroke-width:4" d="M150,50 C250,56 380,56 455,52 C485,50 500,32 528,30 C556,28 578,44 580,62 C582,72 578,80 572,84 C578,92 576,106 562,108 C548,110 536,100 526,96 C505,90 485,88 455,86 C380,82 250,82 150,88 C120,92 108,118 74,120 C46,122 26,110 24,94 C23,86 28,78 32,72 C28,66 23,58 24,50 C26,32 46,18 74,18 C108,18 120,46 150,50 Z"/>
+        <path d="M300 48 L300 90" stroke="var(--pet)" stroke-width="16"/></g>
+      <g id="caso1" transform="translate(170,900) scale(1.25)" opacity=".9">
+        <path class="linha" style="stroke-width:4" d="M150,50 C250,56 380,56 455,52 C485,50 500,32 528,30 C556,28 578,44 580,62 C582,72 578,80 572,84 C578,92 576,106 562,108 C548,110 536,100 526,96 C505,90 485,88 455,86 C380,82 250,82 150,88 C120,92 108,118 74,120 C46,122 26,110 24,94 C23,86 28,78 32,72 C28,66 23,58 24,50 C26,32 46,18 74,18 C108,18 120,46 150,50 Z"/>
+        <path d="M262 46 L262 92" stroke="var(--pet)" stroke-width="44"/></g>
+      <g id="caso2" transform="translate(170,1110) scale(1.25)" opacity=".9">
+        <path class="linha" style="stroke-width:4" d="M150,50 C250,56 380,56 455,52 C485,50 500,32 528,30 C556,28 578,44 580,62 C582,72 578,80 572,84 C578,92 576,106 562,108 C548,110 536,100 526,96 C505,90 485,88 455,86 C380,82 250,82 150,88 C120,92 108,118 74,120 C46,122 26,110 24,94 C23,86 28,78 32,72 C28,66 23,58 24,50 C26,32 46,18 74,18 C108,18 120,46 150,50 Z"/>
+        <path class="linha" style="stroke-width:3;opacity:.6" d="M200 62 C260 66 330 66 400 62 M200 76 C260 73 330 73 400 76"/></g>
+      <g id="lupa"><circle class="linha" style="stroke-width:7" cx="0" cy="0" r="78"/><path class="linha" style="stroke-width:10" d="M56 56 L112 112"/><circle cx="0" cy="0" r="74" fill="rgba(243,238,229,.06)"/></g>
+    </svg>
+  </section>
+
+  <!-- 11 · tela final -->
+  <section class="cena" id="s11">
+    <div class="c f" id="fimA" style="top:330px;font-size:92px;font-weight:460;line-height:1.08;">Antes de desistir,<br>avalie reconstruir.</div>
+    <img id="fimLogo" src="img/integra-centro-oeste-principal-negativo.png" style="position:absolute;left:220px;top:640px;width:640px;height:auto;">
+    <div class="c i" id="fimB" style="top:1010px;font-size:40px;font-weight:600;line-height:1.35;">Dr. Gustavo Leão · Médico</div>
+    <div class="c" id="fimC" style="top:1130px;"><span class="chip"><svg id="zap" width="40" height="40" viewBox="0 0 48 48"><path class="linha" style="stroke-width:3.5" d="M8 40 L11 31 C6 23 9 12 18 8 C28 4 40 10 41 22 C42 34 30 42 18 38 Z"/></svg>Fale com a equipe no WhatsApp<br></span>
+      <div class="i" style="margin-top:14px;font-size:32px;font-weight:500;color:var(--areia)">(link na bio)</div></div>
+  </section>
+
+  <!-- textos da tela (por cima das cenas) -->
+  <div class="tit" id="t1">Faltou um <b class="pw" id="t1b">PEDAÇO</b><br>do osso.</div>
+  <div class="tit" id="t2">fica um <b class="pw" id="t2b">VÃO</b></div>
+  <div class="tit" id="t3">nem sempre <b class="pw" id="t3b">FECHA</b><br>sozinho</div>
+  <div class="tit" id="t4" style="font-size:96px"><b class="pw" id="t4a">ENXERTO ÓSSEO:</b><br><span id="t4c" style="display:inline-block">uma <b class="pw" id="t4b">PONTE</b></span></div>
+  <div class="tit" id="t6" style="font-size:96px">o corpo troca por<br><b class="pw" id="t6b">OSSO NOVO</b></div>
+  <div class="tit" id="t7" style="font-size:96px">cada caso pede<br><b class="pw" id="t7b">AVALIAÇÃO</b></div>
+
+  <img id="icone" src="img/integra-icone-osso.png">
+  <div id="legenda"></div>
+</div>
+
+<script>
+const TL = window.TL;
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const eio = x => { x = cl(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const back = x => { x = cl(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const prog = (t, t0, d) => cl((t - t0) / d);
+const C = TL.cenas, E = TL.eventos;
+const B = k => TL.blocos[k].ini;
+const W = k => TL.palavras[k];
+const pop = (el, t, t0, d = 0.45, s0 = 0.6) => { const p = prog(t, t0, d); el.style.opacity = eo(p * 2.5); el.style.transform = `scale(${s0 + (1 - s0) * back(p)})`; };
+const tremor = (t, t0, d = 0.22, a = 8) => (t > t0 && t < t0 + d) ? Math.sin((t - t0) * 95) * a * (1 - (t - t0) / d) : 0;
+
+// luzes desfocadas (V1 provisório)
+const LUZ = [];
+(() => { const box = $("luzes"); let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 26; i++) { const d = document.createElement("div"); d.className = "luz";
+    const tam = 40 + r() * 140, quente = r() > 0.45;
+    d.style.width = d.style.height = tam + "px";
+    d.style.background = quente ? `rgba(220,205,182,${0.35 + r() * 0.4})` : `rgba(243,238,229,${0.25 + r() * 0.35})`;
+    box.appendChild(d); LUZ.push({ el: d, x: r() * 1300 - 110, y: 620 + r() * 760, v: (r() > 0.5 ? 1 : -1) * (60 + r() * 160), f: r() * 6 }); } })();
+// tábuas da ponte (V2 provisório)
+(() => { let h = ""; for (let i = 0; i < 7; i++) { const x = 262 + i * 80; h += `<rect class="tab" x="${x}" y="1080" width="66" height="34" rx="6" fill="var(--areia)" opacity="0"/>`; } $("tabuas").innerHTML = h; })();
+const TAB = [...document.querySelectorAll(".tab")];
+
+// legenda palavra por palavra
+let blocoAtual = -1;
+function legenda(t) {
+  const L = $("legenda"); let k = -1, a = 0;
+  TL.blocos.forEach((b, j) => {
+    const prox = TL.blocos[j + 1];
+    const fim = prox ? Math.min(prox.ini - 0.02, b.fim + 0.9) : b.fim + 1.1;
+    const ini = j === 0 ? -1 : b.ini - 0.08;
+    if (t >= ini && t < fim) { k = j; a = Math.min(prog(t, ini, 0.08), 1 - prog(t, fim - 0.1, 0.1)); }
+  });
+  if (k < 0) { L.innerHTML = ""; blocoAtual = -1; return; }
+  const b = TL.blocos[k];
+  if (k !== blocoAtual) {
+    let dentro = false, html = "";
+    b.texto.split(" ").forEach((tok, j) => {
+      const abre = tok.startsWith("*"), fecha = tok.replace(/[.,:]$/, "").endsWith("*");
+      if (abre) dentro = true;
+      html += `<span class="w${dentro ? " k" : ""}" data-i="${b.i0 + j}">${tok.replace(/\*/g, "")}</span> `;
+      if (fecha) dentro = false;
+    });
+    L.innerHTML = `<span class="caixa">${html.trim()}</span>`; blocoAtual = k;
+  }
+  L.style.opacity = a;
+  L.querySelectorAll(".w").forEach(s => {
+    const w = W(+s.dataset.i), dito = t >= w.i - 0.03;
+    s.style.opacity = dito ? 1 : 0.5;
+    const p = prog(t, w.i - 0.03, 0.2);
+    s.style.transform = dito && p < 1 ? `translateY(${-5 * Math.sin(Math.PI * p)}px) scale(${1 + 0.08 * Math.sin(Math.PI * p)})` : "none";
+  });
+}
+// título: entra, fica, sai
+function titulo(el, t, t0, t1) {
+  const p = eo(prog(t, t0, 0.35)), q = prog(t, t1 - 0.25, 0.25);
+  el.style.opacity = Math.min(p, 1 - q); el.style.transform = `translateY(${(1 - p) * 30 - q * 20}px)`;
+}
+
+function render(t) {
+  C.forEach((c0, k) => {
+    const c1 = C[k + 1] ?? 1e9, el = $("s" + k);
+    const p = k === 0 ? 1 : eo(prog(t, c0, 0.28)), q = eio(prog(t, c1, 0.22));
+    const op = Math.min(p, 1 - q);
+    el.style.opacity = op; el.style.visibility = op > 0 ? "visible" : "hidden";
+    el.style.transform = `scale(${1.04 - 0.04 * p + 0.02 * q})`;
+  });
+  // 0 · gancho: R1 entra girando devagar já no primeiro quadro
+  { const g = t; $("r1a").style.transform = `perspective(1400px) rotateY(${-16 + g * 7}deg) rotateZ(${-6 + g * 2}deg) scale(${1.02 + g * 0.05})`; }
+  titulo($("t1"), t, -0.2, C[1] + 0.05);
+  $("t1").style.opacity = Math.min(0.55 + 0.45 * eo(prog(t, 0, 0.25)), 1 - prog(t, C[1] - 0.2, 0.25));
+  pop($("t1b"), t, W(2).i - 0.06, 0.42, 0.55);
+  // 1 · luzes desfocadas passando
+  LUZ.forEach(L => { const x = ((L.x + L.v * (t - C[1]) + 1400) % 1400) - 150; L.el.style.left = x + "px"; L.el.style.top = (L.y + 10 * Math.sin(t * 1.3 + L.f)) + "px"; });
+  // 2 · zoom no vão
+  { const p = eio(prog(t, C[2], 2.4)); $("r1b").style.transform = `scale(${1.05 + 1.15 * p})`;
+    const m = $("s2marca"); m.style.opacity = eo(prog(t, E.vao - 0.15, 0.3)) * 0.9; m.style.transform = `scale(${(1 + 1.15 * p) / 2.2 * 2.2 * (0.9 + 0.1 * Math.sin(t * 6))})`; }
+  titulo($("t2"), t, E.vao - 0.2, C[3] + 0.05); pop($("t2b"), t, E.vao - 0.1, 0.45, 0.5);
+  // 3 · M1: pontas se aproximam e param
+  { const p = eo(prog(t, C[3] + 0.1, 1.6)); const tenta = Math.sin(prog(t, C[3] + 1.8, 1.6) * Math.PI * 3) * 6 * (1 - prog(t, C[3] + 1.8, 1.6));
+    $("m1E").setAttribute("transform", `translate(${-140 * (1 - p) + tenta},0)`);
+    $("m1D").setAttribute("transform", `translate(${140 * (1 - p) - tenta},0)`);
+    $("m1pont").setAttribute("opacity", eo(prog(t, C[3] + 1.7, 0.4)) * (0.55 + 0.45 * Math.sin(t * 7))); }
+  titulo($("t3"), t, C[3] + 0.1, C[4] + 0.05); pop($("t3b"), t, C[3] + 0.3, 0.45, 0.5);
+  // 4 · R2 com zoom e tranco do encaixe
+  { const p = eio(prog(t, C[4], C[5] - C[4])); const z = 1.0 + 0.55 * p + 0.06 * eo(prog(t, E.colocado, 0.1)) * (1 - prog(t, E.colocado + 0.1, 0.5));
+    $("r2").style.transform = `translate(${tremor(t, E.colocado, 0.2, 7)}px, ${tremor(t, E.colocado + 0.02, 0.2, 4)}px) scale(${z})`; }
+  { const t4i = C[4] + 0.15, t4f = C[6] + 0.05; titulo($("t4"), t, t4i, t4f); pop($("t4a"), t, E.enxerto - 0.08, 0.45, 0.6);
+    const pc = prog(t, E.ponte - 0.08, 0.45); $("t4c").style.opacity = eo(pc * 2.5); pop($("t4b"), t, E.ponte - 0.08, 0.45, 0.5); }
+  // 5 · tábuas da ponte
+  TAB.forEach((r, i) => { const p = prog(t, C[5] + 0.05 + i * 0.11, 0.3); r.setAttribute("opacity", p > 0 ? 1 : 0); r.setAttribute("transform", `translate(0, ${-200 * (1 - back(p))})`); });
+  $("corda").style.opacity = eo(prog(t, C[5] + 0.9, 0.4)) * 0.7;
+  // 6 · cartões um por vez
+  [E.proprio - 0.25, E.banco - 0.12, E.material - 0.12].forEach((t0, i) => { const el = $("cd" + i), p = prog(t, t0, 0.5);
+    el.style.opacity = eo(p * 1.6); el.style.transform = `translateX(${(1 - back(p)) * 220}px) scale(${1 + 0.03 * Math.sin(Math.PI * cl((t - t0) / 0.9))})`;
+    el.style.borderColor = (t >= t0 && (i === 2 || t < [E.banco, E.material][i] - 0.12)) ? "rgba(243,238,229,.95)" : "rgba(243,238,229,.45)"; });
+  // 7, 8, 9 · R3 areia → R4 textura → R3 vira osso
+  $("r3a").style.transform = `scale(${1.0 + 0.12 * prog(t, C[7], 2.5)}) translateX(${-20 * prog(t, C[7], 2.5)}px)`;
+  $("r4").style.transform = `scale(${1.0 + 0.18 * prog(t, C[8], 1.6)}) rotate(${2 * prog(t, C[8], 1.6)}deg)`;
+  { const p = eio(prog(t, C[9] + 0.3, 2.2)); $("r3c").style.opacity = p; const z = 1.12 - 0.08 * prog(t, C[9], 3);
+    $("r3b").style.transform = `scale(${z})`; $("r3c").style.transform = `scale(${z})`; }
+  titulo($("t6"), t, C[7] + 0.1, C[10] + 0.05); pop($("t6b"), t, E.novo - 0.35, 0.5, 0.5);
+  // 10 · lupa passa pelos três casos
+  { const T = C[10], pts = [[400, 770], [560, 980], [720, 1190], [560, 980]];
+    const u = cl((t - T) / 4.6) * 3, k = Math.min(2, Math.floor(u)), f = eio(u - k);
+    const a = pts[k], b = pts[k + 1]; $("lupa").setAttribute("transform", `translate(${a[0] + (b[0] - a[0]) * f},${a[1] + (b[1] - a[1]) * f + 6 * Math.sin(t * 3)})`);
+    $("lupa").setAttribute("opacity", eo(prog(t, T + 0.1, 0.4)));
+    [0, 1, 2].forEach(i => { const ativo = Math.abs(u - i) < 0.6; $("caso" + i).setAttribute("opacity", ativo ? 1 : 0.45); }); }
+  titulo($("t7"), t, C[10] + 0.1, C[11] + 0.05); pop($("t7b"), t, E.avaliacao - 0.1, 0.5, 0.5);
+  // 11 · final (marca só com fade, sem efeito)
+  { const T = C[11];
+    const a = eo(prog(t, T + 0.05, 0.6)); $("fimA").style.opacity = a; $("fimA").style.transform = `translateY(${(1 - a) * 24}px)`;
+    $("fimLogo").style.opacity = eo(prog(t, T + 0.5, 0.8));
+    const b = eo(prog(t, T + 1.0, 0.6)); $("fimB").style.opacity = b; $("fimB").style.transform = `translateY(${(1 - b) * 18}px)`;
+    pop($("fimC"), t, T + 1.5, 0.55, 0.75);
+    const pul = t > T + 2.2 ? 1 + 0.035 * Math.sin((t - T - 2.2) * 4.2) : 1;
+    $("fimC").querySelector(".chip").style.transform = `scale(${pul})`;
+    $("zap").style.transform = `rotate(${t > T + 2.2 ? 8 * Math.sin((t - T) * 6) : 0}deg)`; }
+  legenda(t);
+}
+window.render = render;
+</script>
+</body>
+</html>
