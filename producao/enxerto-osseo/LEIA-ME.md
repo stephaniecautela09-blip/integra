@@ -8,7 +8,7 @@ Trilha: ElevenLabs Music (eleven_music_v2), fluxo "Integra · 01-12 · Trilha", 
 Estrada à noite: foto gerada no ElevenLabs (renders/V1-estrada-noite.png), sem pessoas.
 Edição: cortes secos, câmera na mão, grão de filme e legenda por frase (cena.html).
 
-Abertura: "Faltou um pedaço do osso." vem de uma tomada curta da mesma voz (audio/abertura-v4.mp3), gerada depois de duas frases de aquecimento para ficar no mesmo tom do meio do vídeo. O `montar_voz.py` junta essa abertura com o resto da tomada principal e usa o tempo real de cada palavra (transcrição do áudio no ElevenLabs Scribe: audio/stt-*.json).
+Abertura: "Faltou um pedaço do osso." vem de uma tomada curta da mesma voz, sem marcação de tom (audio/abertura-sem-tom-a.mp3, a 1ª de 3). A marcação "suave" deixava o começo sussurrado; a escolha foi pela medição de voz cheia (medir_voz.py), igual à do meio do vídeo. O `montar_voz.py` junta essa abertura com o resto da tomada principal e usa o tempo real de cada palavra (transcrição do áudio no ElevenLabs Scribe: audio/stt-*.json).
 
 Como refazer:
 1. `python3 preparar_renders.py`
