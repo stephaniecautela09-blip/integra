@@ -12,8 +12,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 AUDIO = os.path.join(AQUI, "audio")
 ENTREGA = os.path.abspath(os.path.join(AQUI, "..", "..", "integra-reels-01-12-enxerto"))
 SR = 44100
-INICIO_VOZ = 0.12
-CAUDA = 3.9
+INICIO_VOZ = 0.0
+CAUDA = 3.6
 
 TEXTO = open(os.path.join(AUDIO, "texto.txt"), encoding="utf-8").read()
 LEGENDAS = [
@@ -40,9 +40,10 @@ def gravar_mp3(s, c):
     t = c + ".tmp.wav"; wavfile.write(t, SR, (np.clip(s, -1, 1) * 32767).astype(np.int16))
     ff("-i", t, "-codec:a", "libmp3lame", "-b:a", "192k", c); os.remove(t)
 
-PAUSA = {".": 0.46, ":": 0.40, ",": 0.24}
-PAUSA_FIM_DE_LINHA = 0.72
-PAUSA_GANCHO = 0.70   # pausa curta depois de "Faltou um pedaço do osso."
+# A tomada nova (eleven_v4) já vem com respiro natural: nenhuma pausa é colada na edição.
+PAUSA = {}
+PAUSA_FIM_DE_LINHA = 0.0
+PAUSA_GANCHO = 0.0
 
 def espacar(voz, palavras):
     fins, k = set(), -1
@@ -86,10 +87,10 @@ def srt_t(t):
     ms = int(round(t * 1000)); return f"{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d},{ms%1000:03d}"
 
 def main():
-    ws = [w for w in json.load(open(os.path.join(AUDIO, "palavras-elevenlabs.json")))["words"] if w.get("type", "word") == "word"]
+    ws = [w for w in json.load(open(os.path.join(AUDIO, "palavras-elevenlabs-v4.json")))["words"] if w.get("type", "word") == "word" and not w["text"].startswith("[") and not w["text"].endswith("]")]
     pal = [(w["text"], w["start"], w["end"]) for w in ws]
     assert [norm(p[0]) for p in pal] == [norm(w) for w in PALAVRAS], "transcrição não bate com o texto"
-    voz, pal = espacar(ler(os.path.join(AUDIO, "locucao-original.mp3")), pal)
+    voz, pal = espacar(ler(os.path.join(AUDIO, "locucao-v4-original.mp3")), pal)
     gravar_mp3(voz, os.path.join(ENTREGA, "integra-reels-01-12-locucao.mp3"))
     pal = [(w, s + INICIO_VOZ, e + INICIO_VOZ) for w, s, e in pal]
     blocos, i = [], 0
@@ -107,7 +108,8 @@ def main():
              B(12) - 0.12, B(13) - 0.08, B(14) - 0.08, B(16) - 0.12, B(19) - 0.12]
     ev = {"colocado": tp("colocado"), "ponte": tp("ponte", i8), "vao": tp("vao", blocos[4]["i0"]),
           "enxerto": tp("enxerto"), "proprio": tp("proprio", blocos[9]["i0"]), "banco": B(10), "material": B(11),
-          "novo": tp("novo"), "avaliacao": tp("avaliacao"), "sozinho": tp("sozinho"), "fim_fala": pal[-1][2]}
+          "novo": tp("novo"), "avaliacao": tp("avaliacao"), "sozinho": tp("sozinho"), "fim_fala": pal[-1][2],
+          "pedaco1": tp("pedaco"), "pedaco2": tp("pedaco", blocos[3]["i0"]), "avalie": tp("avalie")}
     tl = {"duracao": round(dur, 3), "blocos": blocos, "cenas": [round(c, 3) for c in cenas], "eventos": ev,
           "palavras": [{"p": w, "i": round(s, 3), "f": round(e, 3)} for w, s, e in pal]}
     json.dump(tl, open(os.path.join(AQUI, "timeline.json"), "w"), ensure_ascii=False, indent=1)
@@ -129,9 +131,14 @@ def main():
     por(ab[:int(2.2 * SR)] * np.linspace(1, 0, min(len(ab), int(2.2 * SR))) ** 0.5, 0.0, 0.30)
     por(enc, ev["colocado"] - 0.02, 0.26)
     por(enc, ev["ponte"] + 0.05, 0.26 * db(-5))
-    for c in cenas[1:-1]: por(wh, c - 0.16, 0.22 * db(-10))
-    por(wh, cenas[-1] - 0.22, 0.22 * db(-4))
-    m = trilha(n / SR); mix += m / rms(m) * 0.12 * db(-23)
+    por(wh, cenas[1] - 0.2, 0.22 * db(-6))
+    for t0 in (ev["proprio"] - 0.15, ev["banco"] - 0.05, ev["material"] - 0.05): por(wh, t0 - 0.12, 0.22 * db(-15))
+    por(wh, cenas[-1] - 0.22, 0.22 * db(-6))
+    # trilha: ElevenLabs Music (fluxo "Integra · 01-12 · Trilha"), instrumental
+    m = ler(os.path.join(AUDIO, "trilha.mp3"))[:n]; m = np.pad(m, (0, n - len(m)))
+    fi, fo = int(0.4 * SR), int(2.8 * SR); fim = int(dur * SR)
+    env = np.ones(n, np.float32); env[:fi] = np.linspace(0, 1, fi); env[fim - fo:fim] = np.linspace(1, 0, fo); env[fim:] = 0
+    mix += m / rms(m) * 0.12 * db(-19) * env
     mix = mix / max(1.0, np.max(np.abs(mix)) / 0.95)
     wavfile.write(os.path.join(AUDIO, "mix.wav"), SR, (mix * 32767).astype(np.int16))
     print(f"ok · duração {dur:.2f}s · voz {len(voz)/SR:.2f}s")
