@@ -22,12 +22,15 @@ Produção do Reels no formato rosto + voz + animação, a partir do vídeo que 
 | cena-5.jpg | "Não é necessário chegar com qualquer conclusão" | consultório calmo e vazio (o cartão com a lista vai por cima) |
 | cena-6.jpg | "Entre em contato com a Íntegra Centro-Oeste" | mão segurando o celular, sem texto legível e sem logo de aplicativo |
 
+As fotos escolhidas (Wikimedia Commons, CC0) e o recorte de cada uma estão em `fotos.json`; `python3 preparar_fotos.py` baixa, corta e dá o tom.
+
 Regras: sem rosto de paciente, sem cirurgia, ferida, sangue ou exame legível, sem marca de remédio. Foto vertical (9:16) de preferência; se não for, ela é cortada no centro.
 Se faltar uma foto, a cena mostra um fundo areia no lugar.
 
 ## Passo a passo
 
 ```bash
+python3 preparar_fotos.py       # fotos (img/fotos/)
 python3 gerar_audio.py          # linha do tempo e mixagem
 node renderizar.js quadros 4.3 6.2 10.9 15.6   # conferir alguns quadros (pasta conferencia/)
 node renderizar.js              # vídeo e capa na pasta de entrega
