@@ -3,6 +3,7 @@
 //      node renderizar.js capa                  -> só a capa
 //      node renderizar.js quadros 1.2 5 9.5     -> só imagens de conferência nesses segundos
 // Antes: python3 gerar_audio.py (gera audio/mix.wav e timeline.json)
+//        python3 preparar_imagens.py (gera clipes/ e cortes.json)
 // Os quadros do rosto (rosto/r0001.jpg ...) saem do vídeo original da Iasmin:
 //   ffmpeg -i ORIGINAL.mov -t 5.22 -vf "scale=1080:1920,fps=30" -q:v 2 rosto/r%04d.jpg
 const { chromium } = require("playwright");
@@ -12,17 +13,18 @@ const fs = require("fs"), path = require("path");
 const AQUI = __dirname;
 const ENTREGA = path.resolve(AQUI, "..", "..", "integra-avaliacoes-diferentes-11-12");
 const TL = JSON.parse(fs.readFileSync(path.join(AQUI, "timeline.json"), "utf8"));
+const CORTES = JSON.parse(fs.readFileSync(path.join(AQUI, "cortes.json"), "utf8"));
 const FPS = 30;
 
 (async () => {
   fs.mkdirSync(ENTREGA, { recursive: true });
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  await page.addInitScript(`window.TL = ${JSON.stringify(TL)};`);
+  await page.addInitScript(`window.TL = ${JSON.stringify(TL)}; window.CORTES = ${JSON.stringify(CORTES)};`);
   await page.goto("file://" + path.join(AQUI, "cena.html"));
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => document.fonts.check('600 50px "Inter"') && document.fonts.check('500 100px "Fraunces"'));
-  await page.evaluate(() => Promise.all([...document.images].map(i => i.decode())));
+  await page.evaluate(() => Promise.all([...document.images].filter(i => i.src).map(i => i.decode())));
 
   const args = process.argv.slice(2);
   if (args[0] === "quadros") {

@@ -1,0 +1,106 @@
+[
+ {
+  "nome": "p1",
+  "t0": 5.233,
+  "t1": 8.24,
+  "tipo": "painel",
+  "quadros": 98,
+  "fonte": "https://coverr.co/videos/knee-pain-close-up-in-street"
+ },
+ {
+  "nome": "p2",
+  "t0": 5.233,
+  "t1": 8.24,
+  "tipo": "painel",
+  "quadros": 98,
+  "fonte": "https://coverr.co/videos/woman-stretching-her-legs-outdoors-apm6fpgdrr"
+ },
+ {
+  "nome": "historia",
+  "t0": 8.24,
+  "t1": 10.46,
+  "tipo": "quadro",
+  "quadros": 75,
+  "fonte": "https://coverr.co/videos/contemplative-woman-in-the-park"
+ },
+ {
+  "nome": "notas",
+  "t0": 10.46,
+  "t1": 11.36,
+  "tipo": "quadro",
+  "quadros": 35,
+  "fonte": "https://coverr.co/videos/girl-writing-in-her-notebook-4ajhaemlbx"
+ },
+ {
+  "nome": "relogio",
+  "t0": 11.36,
+  "t1": 12.6,
+  "tipo": "quadro",
+  "quadros": 45,
+  "fonte": "https://coverr.co/videos/close-up-of-a-guy-checking-his-wristwatch-rja5yppa3o"
+ },
+ {
+  "nome": "escada",
+  "t0": 12.6,
+  "t1": 13.88,
+  "tipo": "quadro",
+  "quadros": 46,
+  "fonte": "https://coverr.co/videos/woman-walking-up-steps-outdoors-y5epp5tgx8"
+ },
+ {
+  "nome": "bike",
+  "t0": 13.88,
+  "t1": 14.88,
+  "tipo": "quadro",
+  "quadros": 38,
+  "fonte": "https://coverr.co/videos/close-up-of-man-s-legs-walking-through-the-street-gym"
+ },
+ {
+  "nome": "corrida",
+  "t0": 14.88,
+  "t1": 15.62,
+  "tipo": "quadro",
+  "quadros": 30,
+  "fonte": "https://coverr.co/videos/active-morning-jog-on-cobblestone"
+ },
+ {
+  "nome": "pressao",
+  "t0": 15.62,
+  "t1": 18.74,
+  "tipo": "quadro",
+  "quadros": 102,
+  "fonte": "https://coverr.co/videos/checking-blood-pressure-rhkdrwlhps"
+ },
+ {
+  "nome": "celular",
+  "t0": 18.74,
+  "t1": 20.08,
+  "tipo": "quadro",
+  "quadros": 48,
+  "fonte": "https://coverr.co/videos/scrolling-on-an-iphone-xr-i1kofuijp4"
+ },
+ {
+  "nome": "laptop",
+  "t0": 20.08,
+  "t1": 21.32,
+  "tipo": "quadro",
+  "quadros": 45,
+  "fonte": "https://coverr.co/videos/a-mature-man-using-a-laptop-nzijib9oho"
+ },
+ {
+  "nome": "duvida",
+  "t0": 21.32,
+  "t1": 24.43,
+  "tipo": "quadro",
+  "quadros": 101,
+  "fonte": "https://coverr.co/videos/old-man-using-his-mobile-phone-eujpecyog9"
+ },
+ {
+  "nome": "gustavo",
+  "t0": 24.43,
+  "t1": 28.0,
+  "tipo": "foto",
+  "quadros": 1,
+  "fonte": "gravação do Dr. Gustavo"
+ }
+]
