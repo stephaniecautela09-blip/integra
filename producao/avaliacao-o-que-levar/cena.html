@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Íntegra · O que levar para a avaliação</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+:root { --pet:#12403C; --osso:#F3EEE5; --arg:#B8734F; --areia:#DCCDB6; --graf:#1D2321; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.palco { position:relative; width:1080px; height:1920px; overflow:hidden; background:#000; }
+#rosto { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; z-index:0; }
+
+/* cenas com foto real do assunto (img/fotos/cena-N.jpg) */
+.cena { position:absolute; inset:0; visibility:hidden; overflow:hidden; background:var(--pet); }
+.fotobox { position:absolute; inset:0; overflow:hidden;
+  background:linear-gradient(160deg, var(--areia) 0%, #b9a68a 55%, #8c7a62 100%); } /* aparece só se faltar a foto */
+.ft { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform-origin:50% 50%; }
+.ft.falta { display:none; }
+/* véu em petróleo em cima (título) e embaixo (legenda), para o texto ler bem em qualquer foto */
+.veu { position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(18,64,60,.86) 0%, rgba(18,64,60,.62) 17%, rgba(18,64,60,.18) 31%, rgba(18,64,60,0) 40%,
+    rgba(18,64,60,0) 60%, rgba(18,64,60,.5) 70%, rgba(18,64,60,.88) 84%, rgba(18,64,60,.92) 100%); }
+.cena.fim { background:linear-gradient(180deg, var(--pet) 0%, var(--pet) 30%, var(--graf) 100%); }
+
+.c { position:absolute; left:0; right:0; text-align:center; }
+.rot { font-family:"Inter"; font-weight:600; font-size:32px; letter-spacing:0.22em; text-transform:uppercase; color:var(--areia); }
+.tit { font-family:"Fraunces", serif; font-optical-sizing:auto; font-weight:500; font-size:104px; line-height:1.02; letter-spacing:-0.015em; color:var(--osso);
+  text-shadow:0 2px 24px rgba(10,30,28,.35); }
+.marca { position:relative; display:inline-block; }
+.marca i { position:absolute; left:2%; right:2%; bottom:-4px; height:9px; border-radius:5px; background:var(--arg); transform:scaleX(0); transform-origin:left center; }
+.chips { display:flex; justify-content:center; gap:22px; }
+.chip { display:inline-flex; align-items:center; font-family:"Inter"; font-weight:600; font-size:30px; letter-spacing:0.16em;
+  border:3px solid rgba(243,238,229,.75); color:var(--osso); background:rgba(18,64,60,.45); border-radius:60px; padding:14px 30px; }
+.chip.ac { border-color:var(--arg); background:var(--arg); color:var(--osso); }
+
+/* cena 5: cartão com o que levar e a "conclusão pronta" riscada */
+#s5card { position:absolute; left:100px; width:880px; top:520px; background:var(--osso); border-radius:36px; padding:54px 70px 50px;
+  box-shadow:0 30px 80px rgba(10,30,28,.35); transform-origin:50% 60%; }
+#s5card .rot { color:var(--pet); opacity:.72; text-align:left; font-size:28px; }
+#s5card .tt { font-family:"Fraunces", serif; font-weight:500; font-size:80px; line-height:1.05; color:var(--pet); margin:10px 0 30px; letter-spacing:-0.015em; }
+.item { display:flex; align-items:center; gap:30px; font-family:"Inter"; font-weight:600; font-size:42px; color:var(--pet); height:84px; }
+.caixa { width:56px; height:56px; flex:0 0 56px; position:relative; }
+.caixa svg { position:absolute; left:0; top:0; overflow:visible; }
+.lp { fill:none; stroke:var(--pet); stroke-linecap:round; stroke-linejoin:round; }
+#s5div { height:3px; background:var(--pet); opacity:.22; margin:22px 0 18px; transform-origin:left; }
+#s5x { position:relative; }
+#s5risco { position:absolute; left:-14px; top:8px; overflow:visible; }
+#s5rp { fill:none; stroke:var(--arg); stroke-width:9; stroke-linecap:round; }
+#s5nao { position:absolute; right:0; top:28px; font-family:"Inter"; font-weight:600; font-size:26px; letter-spacing:0.18em; text-transform:uppercase; color:var(--arg); opacity:0; }
+
+/* clarão: continua a luz da transição que já veio no vídeo gravado */
+#clarao { position:absolute; inset:0; z-index:30; opacity:0; pointer-events:none;
+  background:radial-gradient(ellipse at 55% 42%, rgb(255,248,222) 0%, rgb(252,238,186) 48%, rgb(240,192,128) 100%); }
+
+/* legenda: mesmo jeito da legenda do trecho com o rosto (Inter, caixa alta, sem caixa) */
+#legenda { position:absolute; left:60px; right:60px; top:1330px; text-align:center; font-family:"Inter"; font-weight:700;
+  font-size:54px; line-height:1.18; letter-spacing:0.01em; color:var(--osso); z-index:20; text-shadow:0 2px 16px rgba(10,30,28,.45); }
+#legenda .w { display:inline-block; transform-origin:50% 80%; }
+.pw { display:inline-block; }
+</style>
+</head>
+<body>
+<div class="palco" id="palco">
+  <img id="rosto" src="rosto/q001.jpg">
+
+  <!-- 1 · anote quando começou: mãos anotando num caderno -->
+  <section class="cena" id="s1">
+    <div class="fotobox"><img class="ft" src="img/fotos/cena-1.jpg"></div><div class="veu"></div>
+    <div class="c rot" id="s1r" style="top:250px">Antes da consulta</div>
+    <div class="c tit" id="s1t" style="top:305px">Anote quando<br><span class="marca">começou.<i id="s1m"></i></span></div>
+  </section>
+
+  <!-- 2 · o que mudou na rotina: pés subindo a escada -->
+  <section class="cena" id="s2">
+    <div class="fotobox"><img class="ft" src="img/fotos/cena-2.jpg"></div><div class="veu"></div>
+    <div class="c rot" id="s2r" style="top:250px">E também</div>
+    <div class="c tit" id="s2t" style="top:305px">O que mudou<br>na rotina.</div>
+    <div class="c chips" id="s2chips" style="top:560px"><span class="chip">ANDAR</span><span class="chip">ESCADA</span><span class="chip">SONO</span></div>
+  </section>
+
+  <!-- 3 · histórico: papéis numa pasta -->
+  <section class="cena" id="s3">
+    <div class="fotobox"><img class="ft" src="img/fotos/cena-3.jpg"></div><div class="veu"></div>
+    <div class="c rot" id="s3r" style="top:250px">Leve junto</div>
+    <div class="c tit" id="s3t" style="top:305px">O seu<br><span class="marca">histórico.<i id="s3m"></i></span></div>
+  </section>
+
+  <!-- 4 · lista de medicamentos: caixas sem marca e a lista ao lado -->
+  <section class="cena" id="s4">
+    <div class="fotobox"><img class="ft" src="img/fotos/cena-4.jpg"></div><div class="veu"></div>
+    <div class="c rot" id="s4r" style="top:250px">E também</div>
+    <div class="c tit" id="s4t" style="top:305px">A lista de<br>medicamentos.</div>
+    <div class="c chips" id="s4chip" style="top:560px"><span class="chip ac">SE FOR O CASO</span></div>
+  </section>
+
+  <!-- 5 · o que levar: consultório calmo e o cartão com a conclusão riscada -->
+  <section class="cena" id="s5">
+    <div class="fotobox"><img class="ft" src="img/fotos/cena-5.jpg"></div><div class="veu" style="opacity:.75"></div>
+    <div id="s5card">
+      <div class="rot" id="s5r">Antes da consulta</div>
+      <div class="tt" id="s5t">O que levar.</div>
+      <div id="s5lista"></div>
+      <div id="s5div"></div>
+      <div class="item" id="s5x"><div class="caixa"><svg width="56" height="56"><rect class="lp" x="3" y="3" width="50" height="50" rx="11" style="stroke-width:5"/></svg></div><span id="s5xt">Conclusão pronta</span>
+        <svg id="s5risco" width="560" height="80"><path id="s5rp" pathLength="1" d="M0 40 C150 31 300 49 450 37"/></svg>
+        <div id="s5nao">não precisa</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · fale com a equipe: mão segurando o celular -->
+  <section class="cena" id="s6">
+    <div class="fotobox"><img class="ft" src="img/fotos/cena-6.jpg"></div><div class="veu"></div>
+    <div class="c rot" id="s6r" style="top:250px">Íntegra Centro-Oeste</div>
+    <div class="c tit" id="s6t" style="top:305px">Fale com<br>a <span class="marca">equipe.<i id="s6m"></i></span></div>
+  </section>
+
+  <!-- 7 · tela final (degradê petróleo -> grafite) -->
+  <section class="cena fim" id="s7">
+    <div id="s7caixa" style="position:absolute;inset:0;transform-origin:50% 45%">
+      <div class="c tit" id="s7slogan" style="top:560px;font-size:100px;line-height:1.08;text-shadow:none">
+        <span class="pw sw">Antes</span> <span class="pw sw">de</span> <span class="pw sw">desistir,</span><br>
+        <span class="pw sw">avalie</span> <span class="pw sw">reconstruir.</span>
+      </div>
+      <img id="s7logo" src="img/integra-principal-negativo.svg" style="position:absolute;left:310px;top:880px;width:460px;height:auto">
+      <div class="c" id="s7dr" style="top:1160px;font-family:Inter;font-weight:500;font-size:30px;letter-spacing:0.03em;color:var(--areia)">Dr. Gustavo Leão · Médico · CRM-GO 21577 · RQE 15981</div>
+    </div>
+  </section>
+
+  <div id="clarao"></div>
+  <div id="legenda"></div>
+</div>
+
+<script>
+const TL = window.TL;
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const eio = x => { x = cl(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const back = x => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const prog = (t, t0, d) => cl((t - t0) / d);
+const W = k => TL.palavras[k];
+const C = TL.cenas;
+const ent = (el, t, t0, d = 0.55, dy = 36) => { const p = eo(prog(t, t0, d)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+const pop = (el, t, t0, d = 0.45, s0 = 0.6) => { const p = prog(t, t0, d); el.style.opacity = eo(p * 2.5); el.style.transform = `scale(${s0 + (1 - s0) * back(p)})`; };
+const traco = (el, p) => { el.style.strokeDasharray = 1; el.style.strokeDashoffset = 1 - p; };
+const sublinha = (el, t, t0) => { el.style.transform = `scaleX(${eio(prog(t, t0, 0.35))})`; };
+
+// foto que faltar não quebra a cena (mostra o fundo areia até a foto chegar)
+document.querySelectorAll(".ft").forEach(im => im.addEventListener("error", () => im.classList.add("falta")));
+
+// movimento leve de cada foto: [zoom inicial, zoom final, deslize x, deslize y] (px)
+const MOV = { 1: [1.10, 1.02, -20, 0], 2: [1.02, 1.10, 0, -30], 3: [1.10, 1.03, 24, 0], 4: [1.03, 1.11, -18, 10], 5: [1.08, 1.02, 0, 18], 6: [1.02, 1.09, 16, -12] };
+
+// cena 5: itens do que levar
+const ITENS = ["Quando começou", "O que mudou na rotina", "Histórico", "Lista de medicamentos"];
+{ let h = ""; ITENS.forEach((t, i) => {
+    h += `<div class="item" id="s5i${i}"><div class="caixa"><svg width="56" height="56"><rect class="lp" x="3" y="3" width="50" height="50" rx="11" style="stroke-width:5"/><path id="s5c${i}" class="lp" pathLength="1" d="M13 30 L25 42 L45 15" style="stroke-width:7"/></svg></div><span>${t}</span></div>`; });
+  $("s5lista").innerHTML = h; }
+const sw = [...document.querySelectorAll(".sw")];
+
+// ---------- começo: quadros do vídeo gravado, sem mexer em nada
+const rosto = $("rosto"); let quadroAtual = 0;
+async function mostrarRosto(t) {
+  const q = Math.min(128, Math.max(1, Math.floor(t * 30 + 1e-6) + 1));
+  if (q !== quadroAtual) { rosto.src = `rosto/q${String(q).padStart(3, "0")}.jpg`; quadroAtual = q; await rosto.decode().catch(() => {}); }
+}
+
+// ---------- legenda
+let blocoAtual = -1;
+function legenda(t) {
+  const L = $("legenda"); let k = -1, a = 0;
+  TL.blocos.forEach((b, j) => {
+    const prox = TL.blocos[j + 1];
+    const fim = prox ? Math.min(prox.ini - 0.02, b.fim + 0.6) : b.fim + 0.5;
+    if (t >= b.ini - 0.05 && t < fim) { k = j; a = Math.min(prog(t, b.ini - 0.05, 0.08), 1 - prog(t, fim - 0.1, 0.1)); }
+  });
+  if (window.SEM_LEGENDA || k < 0 || t < C[1]) { L.innerHTML = ""; blocoAtual = -1; return; }
+  const b = TL.blocos[k];
+  if (k !== blocoAtual) {
+    L.innerHTML = b.texto.split(" ").map((w, j) => `<span class="w" data-i="${b.i0 + j}">${w}</span>`).join(" ");
+    blocoAtual = k;
+  }
+  L.style.opacity = a;
+  L.querySelectorAll(".w").forEach(s => {
+    const w = W(+s.dataset.i), dito = t >= w.i - 0.03, p = prog(t, w.i - 0.03, 0.18);
+    s.style.opacity = dito ? 1 : 0.45;
+    s.style.transform = dito && p < 1 ? `translateY(${-5 * Math.sin(Math.PI * p)}px)` : "none";
+  });
+}
+
+// ---------- quadro a quadro
+async function render(t) {
+  // até o pico do clarão, só o vídeo gravado (já editado), como veio
+  await mostrarRosto(t);
+  rosto.style.visibility = t < C[1] ? "visible" : "hidden";
+
+  for (let k = 1; k <= 7; k++) {
+    const el = $("s" + k), c0 = C[k], c1 = C[k + 1] ?? 1e9;
+    const vivo = t >= c0 && t < c1 + 0.35;
+    el.style.visibility = vivo ? "visible" : "hidden";
+    if (!vivo) continue;
+    el.style.zIndex = k;
+    // a cena 1 entra por baixo do clarão; as outras entram com um fade rápido por cima da anterior
+    const dEnt = k === 1 ? 0.001 : (k === 7 ? 0.5 : 0.32);
+    el.style.opacity = eio(prog(t, c0, dEnt));
+    if (k < 7) {
+      const [z0, z1, dx, dy] = MOV[k], fim = (C[k + 1] ?? TL.duracao) + 0.35;
+      const v = eio(prog(t, c0 - 0.1, fim - c0 + 0.1));
+      el.querySelector(".ft").style.transform = `translate(${dx * v}px, ${dy * v}px) scale(${z0 + (z1 - z0) * v})`;
+    } else {
+      el.style.transform = `scale(${1.04 - 0.04 * eo(prog(t, c0, 0.5))})`;
+    }
+  }
+
+  // clarão: continua a luz da transição gravada e some, mostrando a primeira foto
+  { const p = prog(t, C[1], 0.34); $("clarao").style.opacity = t < C[1] ? 0 : 0.94 * (1 - eo(p)); }
+
+  // 1 · anote quando começou
+  ent($("s1r"), t, C[1] + 0.12, 0.5, 20); ent($("s1t"), t, C[1] + 0.2, 0.6);
+  sublinha($("s1m"), t, W(14).i);  // "começaram"
+
+  // 2 · o que mudou na rotina
+  ent($("s2r"), t, C[2] + 0.15, 0.5, 20); ent($("s2t"), t, C[2] + 0.22, 0.6);
+  [...$("s2chips").children].forEach((ch, i) => pop(ch, t, W(18).i + i * 0.2, 0.45, 0.6));  // a partir de "mudou"
+
+  // 3 · histórico
+  ent($("s3r"), t, C[3] + 0.15, 0.5, 20); ent($("s3t"), t, C[3] + 0.22, 0.6);
+  sublinha($("s3m"), t, W(27).i);  // "histórico"
+
+  // 4 · lista de medicamentos
+  ent($("s4r"), t, C[4] + 0.15, 0.5, 20); ent($("s4t"), t, C[4] + 0.22, 0.6);
+  pop($("s4chip").firstElementChild, t, W(33).i - 0.05, 0.45, 0.7);  // "se for o caso"
+
+  // 5 · cartão: o que levar e a conclusão riscada
+  { const p = eo(prog(t, C[5] + 0.12, 0.5)); const cd = $("s5card");
+    cd.style.opacity = p; cd.style.transform = `translateY(${(1 - p) * 60}px) scale(${0.96 + 0.04 * p})`; }
+  ITENS.forEach((_, i) => { ent($("s5i" + i), t, C[5] + 0.3 + i * 0.1, 0.4, 20);
+    traco($("s5c" + i), eo(prog(t, W(37).i + 0.08 + i * 0.25, 0.22))); });
+  $("s5div").style.transform = `scaleX(${eo(prog(t, W(40).i, 0.4))})`;
+  ent($("s5x"), t, W(40).i + 0.1, 0.45, 20); $("s5x").style.opacity = parseFloat($("s5x").style.opacity) * (1 - 0.4 * prog(t, W(43).i + 0.2, 0.3));
+  traco($("s5rp"), eio(prog(t, W(43).i - 0.02, 0.28)));  // "conclusão"
+  ent($("s5nao"), t, W(43).i + 0.35, 0.4, 14);
+
+  // 6 · fale com a equipe
+  ent($("s6r"), t, C[6] + 0.15, 0.5, 20); ent($("s6t"), t, C[6] + 0.22, 0.6);
+  sublinha($("s6m"), t, W(46).i);  // "contato"
+
+  // 7 · tela final: slogan palavra por palavra (é a legenda da fala), depois nome e CRM
+  sw.forEach((s, j) => { const w = W(51 + j), p = prog(t, w.i - 0.06, 0.35);
+    s.style.opacity = eo(p); s.style.transform = `translateY(${(1 - eo(p)) * 22}px)`; });
+  ent($("s7logo"), t, W(55).f + 0.05, 0.7, 18);
+  ent($("s7dr"), t, W(55).f + 0.4, 0.6, 12);
+  $("s7caixa").style.transform = `scale(${1 + 0.025 * prog(t, C[7], TL.duracao - C[7])})`;
+
+  legenda(t);
+}
+window.render = render;
+</script>
+</body>
+</html>
