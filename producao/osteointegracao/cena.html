@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Íntegra · Osteointegração</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+:root { --pet:#12403C; --osso:#F3EEE5; --arg:#B8734F; --areia:#DCCDB6; --graf:#1D2321; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.palco { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.cena { position:absolute; inset:0; opacity:0; background:var(--pet); transform-origin:50% 45%; }
+.claro { background:var(--osso); }
+.f { font-family:"Fraunces", serif; font-optical-sizing:auto; color:var(--osso); letter-spacing:-0.01em; }
+.i { font-family:"Inter", sans-serif; color:var(--osso); }
+.c { position:absolute; left:0; right:0; text-align:center; }
+.arg { color:var(--arg); }
+.ar { color:var(--areia); }
+.pt { color:var(--pet); }
+.rot { text-transform:uppercase; letter-spacing:0.22em; font-weight:500; }
+svg { overflow:visible; }
+.linha { fill:none; stroke:var(--osso); stroke-width:6; stroke-linecap:round; stroke-linejoin:round; }
+.fina { fill:none; stroke:var(--areia); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.acento { fill:none; stroke:var(--arg); stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
+.lpt { fill:none; stroke:var(--pet); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+.pw { display:inline-block; transform-origin:50% 70%; }
+.rotulo { position:absolute; font-family:"Inter"; font-weight:600; font-size:30px; letter-spacing:0.2em; color:var(--areia); text-transform:uppercase; white-space:nowrap; }
+/* rosto */
+#rosto { position:absolute; left:0; top:0; width:1080px; height:1253px; object-fit:cover; }
+#rostoSombra { position:absolute; left:0; top:1093px; width:1080px; height:162px; background:linear-gradient(to bottom, rgba(18,64,60,0), var(--pet)); }
+/* legenda */
+#legenda { position:absolute; left:80px; right:80px; bottom:262px; display:flex; justify-content:center; }
+#legenda .caixa { display:inline-block; max-width:920px; text-align:center; font-family:"Inter"; font-weight:600;
+  font-size:52px; line-height:1.26; color:var(--osso); background:rgba(18,64,60,0.92); padding:16px 30px 18px;
+  border-radius:18px; box-shadow: 0 0 0 2px rgba(243,238,229,0.12); }
+#legenda.rosto { left:70px; right:70px; bottom:auto; top:1330px; }
+#legenda.rosto .caixa { background:none; box-shadow:none; padding:0; font-size:68px; line-height:1.18; text-transform:uppercase; letter-spacing:0.01em; max-width:940px; }
+#legenda .w { display:inline-block; transform-origin:50% 80%; }
+#legenda .k { color:var(--arg); font-weight:700; }
+.chip { display:inline-flex; align-items:center; gap:18px; font-family:"Inter"; font-weight:600; font-size:44px; color:var(--osso);
+  border:3px solid rgba(243,238,229,.8); border-radius:60px; padding:20px 38px; }
+.cartao { position:absolute; left:90px; width:900px; height:300px; border:4px solid var(--pet); border-radius:30px; display:flex; align-items:center; gap:44px; padding:0 50px; }
+</style>
+</head>
+<body>
+<div class="palco" id="palco">
+
+  <!-- 0 · chamada com o rosto (vídeo real do Dr. Gustavo) -->
+  <section class="cena" id="s0">
+    <img id="rosto" src="quadros-rosto/q0001.jpg">
+    <div id="rostoSombra"></div>
+    <div id="s0barra" style="position:absolute;left:470px;top:1268px;width:140px;height:8px;border-radius:4px;background:var(--arg);"></div>
+  </section>
+
+  <!-- 1 · prótese direto no osso × encaixe -->
+  <section class="cena" id="s1">
+    <div class="c f" id="s1t" style="top:230px;font-size:104px;font-weight:450;">Direto no <span class="arg" style="font-weight:600">osso.</span></div>
+    <svg id="s1svg" width="918" height="1003" viewBox="0 0 1080 1180" style="position:absolute;left:81px;top:400px">
+      <g id="s1grupo" style="transform-origin:540px 560px">
+        <g transform="translate(664,30) rotate(90) scale(1.8)">
+          <clipPath id="s1clip"><rect x="0" y="-10" width="360" height="140"/></clipPath>
+          <g clip-path="url(#s1clip)">
+            <path id="s1osso" class="linha" pathLength="1" style="stroke-width:3.4" d="M150,50 C250,56 380,56 455,52 C485,50 500,32 528,30 C556,28 578,44 580,62 C582,72 578,80 572,84 C578,92 576,106 562,108 C548,110 536,100 526,96 C505,90 485,88 455,86 C380,82 250,82 150,88 C120,92 108,118 74,120 C46,122 26,110 24,94 C23,86 28,78 32,72 C28,66 23,58 24,50 C26,32 46,18 74,18 C108,18 120,46 150,50 Z"/>
+            <path id="s1ossoMeio" class="linha" style="stroke-width:1.6;opacity:.45" d="M175,62 C260,66 330,66 360,65 M175,76 C260,73 330,73 360,73"/>
+          </g>
+          <path id="s1corte" class="linha" style="stroke-width:3.4" d="M360,55 Q364,69 360,84"/>
+        </g>
+        <path id="s1haste" class="fina" pathLength="1" style="stroke-width:5;stroke-dasharray:0.06 0.04;stroke:var(--osso)" d="M540 470 L540 676"/>
+        <g id="s1protese">
+          <rect x="529" y="676" width="22" height="70" rx="6" fill="var(--areia)" fill-opacity=".35" stroke="var(--osso)" stroke-width="5"/>
+          <rect x="494" y="744" width="92" height="30" rx="10" class="linha" style="stroke-width:5"/>
+          <circle cx="540" cy="818" r="30" class="linha" style="stroke-width:5"/>
+          <circle cx="540" cy="818" r="7" fill="var(--osso)"/>
+          <path class="linha" style="stroke-width:5" d="M527 848 L527 1080 M553 848 L553 1080"/>
+          <path class="linha" style="stroke-width:5" d="M520 1080 L520 1110 C520 1132 534 1142 556 1142 L652 1142 C670 1142 672 1124 658 1118 L586 1094 L566 1080 Z"/>
+        </g>
+        <circle id="s1click" cx="540" cy="676" r="20" class="acento" style="stroke-width:5" opacity="0"/>
+      </g>
+      <g id="s1encaixe" opacity="0">
+        <path class="linha" style="stroke-width:5" d="M712 470 C712 456 888 456 888 470 L862 690 C858 720 742 720 738 690 Z"/>
+        <path class="linha" style="stroke-width:3;opacity:.6" d="M720 500 C760 512 840 512 880 500"/>
+        <rect x="780" y="716" width="40" height="26" rx="8" class="linha" style="stroke-width:5"/>
+        <path class="linha" style="stroke-width:5" d="M788 742 L788 1080 M812 742 L812 1080"/>
+        <path class="linha" style="stroke-width:5" d="M780 1080 L780 1110 C780 1132 794 1142 816 1142 L912 1142 C930 1142 932 1124 918 1118 L846 1094 L826 1080 Z"/>
+      </g>
+      <path id="s1risco" class="acento" pathLength="1" style="stroke-width:10" d="M690 440 L930 1170"/>
+    </svg>
+    <div class="rotulo" id="s1lA" style="left:0;width:706px;text-align:center;top:1405px;">Direto no osso</div>
+    <div class="rotulo" id="s1lB" style="left:601px;width:320px;text-align:center;top:1405px;">Encaixe</div>
+  </section>
+
+  <!-- 2 · o nome da técnica -->
+  <section class="cena" id="s2">
+    <div class="c i ar rot" id="s2a" style="top:540px;font-size:40px;">Essa técnica se chama</div>
+    <div class="c f" id="s2b" style="top:640px;font-size:168px;font-weight:500;line-height:1.0;">
+      <span class="pw" id="s2w0">Osteo</span><br><span class="pw" id="s2w1">integração</span></div>
+    <div id="s2sub" style="position:absolute;left:250px;top:1000px;width:580px;height:6px;border-radius:3px;background:var(--arg);transform-origin:left;"></div>
+    <div class="c i" id="s2c" style="top:1060px;font-size:46px;font-weight:500;">
+      <span id="s2c0"><span class="ar">osteo</span> = osso</span><span style="display:inline-block;width:60px"></span><span id="s2c1"><span class="ar">integração</span> = unir</span></div>
+  </section>
+
+  <!-- 3 · implante dentro do osso (corte) -->
+  <section class="cena" id="s3">
+    <div class="c f" id="s3t1" style="top:230px;font-size:92px;font-weight:450;">Um implante de metal</div>
+    <div class="c f" id="s3t2" style="top:230px;font-size:92px;font-weight:450;">integrado ao <span class="arg" style="font-weight:600">osso</span></div>
+    <svg id="s3svg" width="1080" height="1100" viewBox="0 0 1080 1100" style="position:absolute;left:0;top:400px">
+      <defs>
+        <linearGradient id="s3fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff" stop-opacity="1"/></linearGradient>
+        <mask id="s3mask"><rect x="0" y="0" width="1080" height="1100" fill="url(#s3fade)"/></mask>
+        <pattern id="hach" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="18" stroke="#F3EEE5" stroke-width="2" opacity=".35"/></pattern>
+        <clipPath id="s3canal"><rect x="440" y="0" width="200" height="770"/></clipPath>
+      </defs>
+      <g mask="url(#s3mask)">
+        <rect x="380" y="0" width="60" height="770" fill="url(#hach)"/>
+        <rect x="640" y="0" width="60" height="770" fill="url(#hach)"/>
+        <path class="linha" style="stroke-width:5" d="M380 0 L380 744 Q380 770 406 770 L440 770 L440 0 M700 0 L700 744 Q700 770 674 770 L640 770 L640 0"/>
+        <g id="s3poros" opacity=".35"></g>
+      </g>
+      <g clip-path="url(#s3canal)"><g id="s3pontes"></g></g>
+      <g id="s3implante">
+        <rect id="s3rod" x="500" y="250" width="80" height="520" rx="14" fill="var(--areia)" fill-opacity=".28" stroke="var(--osso)" stroke-width="5"/>
+        <g id="s3rosca" class="linha" style="stroke-width:3;opacity:.7"></g>
+        <rect x="520" y="770" width="40" height="150" rx="8" fill="var(--areia)" fill-opacity=".28" stroke="var(--osso)" stroke-width="5"/>
+      </g>
+      <rect id="s3brilho" x="500" y="250" width="80" height="520" rx="14" class="acento" style="stroke-width:6" opacity="0"/>
+      <g id="s3lImp" opacity="0"><path class="fina" d="M585 420 L760 420"/><circle cx="585" cy="420" r="7" fill="var(--areia)"/></g>
+      <g id="s3lOsso" opacity="0"><path class="fina" d="M412 640 L280 640"/><circle cx="412" cy="640" r="7" fill="var(--areia)"/></g>
+    </svg>
+    <div class="rotulo" id="s3rImp" style="left:780px;top:802px;">Implante</div>
+    <div class="rotulo" id="s3rOsso" style="left:120px;top:1022px;">Osso</div>
+  </section>
+
+  <!-- 4 · visão geral: prótese ligada ao esqueleto -->
+  <section class="cena" id="s4">
+    <div class="c f" id="s4t" style="top:230px;font-size:96px;font-weight:450;">Ligada ao esqueleto.</div>
+    <svg id="s4svg" width="1080" height="1100" viewBox="0 0 1080 1100" style="position:absolute;left:0;top:420px">
+      <g id="s4tudo" style="transform-origin:742px 470px">
+        <path id="s4corpo" class="fina" pathLength="1" style="opacity:.55" d="M258 52 C246 200 268 380 300 500 C310 560 300 640 305 760 C308 860 318 930 322 958 L302 996 C296 1016 310 1024 330 1024 L430 1024 C448 1024 448 1006 432 998 L382 976 C380 930 386 860 390 760 C394 640 392 560 404 500 C424 380 436 220 430 70 C470 40 610 40 650 70 C646 200 660 360 676 428 C688 478 796 478 808 428 C824 360 836 200 824 52"/>
+        <g id="s4ossos">
+          <path d="M342 76 L352 494 M352 548 L354 948" stroke="var(--osso)" stroke-width="30" stroke-linecap="round" fill="none"/>
+          <path d="M342 76 L352 494 M352 548 L354 948" stroke="var(--pet)" stroke-width="18" stroke-linecap="round" fill="none"/>
+          <circle cx="341" cy="74" r="26" fill="var(--pet)" stroke="var(--osso)" stroke-width="6"/>
+          <path d="M742 76 L744 420" stroke="var(--osso)" stroke-width="30" stroke-linecap="round" fill="none"/>
+          <path d="M742 76 L744 420" stroke="var(--pet)" stroke-width="18" stroke-linecap="round" fill="none"/>
+          <circle cx="741" cy="74" r="26" fill="var(--pet)" stroke="var(--osso)" stroke-width="6"/>
+          <path class="fina" style="stroke:var(--osso);stroke-dasharray:10 8;stroke-width:4" d="M744 330 L744 432"/>
+        </g>
+        <g id="s4protese">
+          <rect x="735" y="432" width="18" height="80" rx="5" fill="var(--areia)" fill-opacity=".35" stroke="var(--osso)" stroke-width="5"/>
+          <rect x="708" y="510" width="72" height="26" rx="9" class="linha" style="stroke-width:5"/>
+          <circle cx="744" cy="580" r="28" class="linha" style="stroke-width:5"/><circle cx="744" cy="580" r="6" fill="var(--osso)"/>
+          <path class="linha" style="stroke-width:5" d="M732 608 L732 950 M756 608 L756 950"/>
+          <path class="linha" style="stroke-width:5" d="M726 950 L726 990 C726 1012 738 1024 760 1024 L852 1024 C868 1024 868 1006 854 1000 L792 976 L760 950 Z"/>
+        </g>
+        <circle id="s4pulso" cx="744" cy="440" r="20" class="acento" style="stroke-width:5" opacity="0"/>
+      </g>
+      <g id="s4lEsq" opacity="0"><path class="fina" d="M352 300 L250 300"/><circle cx="352" cy="300" r="7" fill="var(--areia)"/></g>
+      <g id="s4lPro" opacity="0"><path class="fina" d="M760 780 L870 780"/><circle cx="760" cy="780" r="7" fill="var(--areia)"/></g>
+    </svg>
+    <div class="rotulo" id="s4rEsq" style="left:0;width:236px;text-align:right;top:701px;">Esqueleto</div>
+    <div class="rotulo" id="s4rPro" style="left:884px;top:1182px;">Prótese</div>
+  </section>
+
+  <!-- 5 · casos selecionados + dificuldade com o encaixe -->
+  <section class="cena" id="s5">
+    <div class="c f" id="s5t" style="top:230px;font-size:100px;font-weight:450;line-height:1.05;">Casos<br><span class="arg" style="font-weight:600">selecionados</span></div>
+    <svg id="s5prancheta" width="340" height="420" viewBox="0 0 340 420" style="position:absolute;left:370px;top:620px">
+      <rect x="20" y="40" width="300" height="370" rx="26" class="linha"/>
+      <rect x="110" y="18" width="120" height="44" rx="12" fill="var(--pet)" stroke="var(--osso)" stroke-width="6"/>
+      <g id="s5itens"></g>
+    </svg>
+    <svg id="s5encaixe" width="380" height="560" viewBox="0 0 380 560" style="position:absolute;left:600px;top:600px;opacity:0">
+      <g id="s5enc" style="transform-origin:190px 300px">
+        <path class="linha" d="M90 60 C90 44 290 44 290 60 L262 300 C258 334 122 334 118 300 Z"/>
+        <path class="linha" style="stroke-width:3;opacity:.6" d="M98 92 C140 106 240 106 282 92"/>
+        <rect x="170" y="326" width="40" height="26" rx="8" class="linha" style="stroke-width:5"/>
+        <path class="linha" style="stroke-width:5" d="M178 352 L178 500 M202 352 L202 500"/>
+      </g>
+      <g id="s5marcas" class="acento" style="stroke-width:5">
+        <path d="M44 120 L20 108 M40 170 L12 170 M44 220 L20 232"/>
+        <path d="M336 120 L360 108 M340 170 L368 170 M336 220 L360 232"/>
+      </g>
+    </svg>
+    <div class="c i" id="s5leg" style="top:1250px;font-size:54px;font-weight:600;">Dificuldade com o <span class="ar">encaixe</span></div>
+  </section>
+
+  <!-- 6 · o que pode proporcionar -->
+  <section class="cena" id="s6">
+    <div class="c i ar rot" id="s6a" style="top:250px;font-size:38px;">Essa tecnologia</div>
+    <div class="c f" id="s6t" style="top:310px;font-size:104px;font-weight:450;">pode proporcionar</div>
+    <div id="s6mk" style="position:absolute;left:96px;width:8px;height:120px;border-radius:4px;background:var(--arg);top:560px;"></div>
+    <div id="s6r0" style="position:absolute;left:130px;top:550px;display:flex;align-items:center;gap:44px;">
+      <svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" fill="none" stroke="var(--areia)" stroke-width="3" opacity=".7"/>
+        <path class="linha" style="stroke-width:5" d="M30 84 C30 64 42 58 56 64 C64 52 76 52 84 64 C98 58 110 64 110 84 L110 92 C110 98 106 100 100 100 L40 100 C34 100 30 98 30 92 Z"/></svg>
+      <div class="i" style="font-size:62px;font-weight:600;">Maior conforto</div>
+    </div>
+    <div id="s6r1" style="position:absolute;left:130px;top:740px;display:flex;align-items:center;gap:44px;">
+      <svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" fill="none" stroke="var(--areia)" stroke-width="3" opacity=".7"/>
+        <g id="s6bal"><path class="linha" style="stroke-width:5" d="M28 66 L112 66"/><circle cx="70" cy="56" r="8" class="linha" style="stroke-width:4"/></g>
+        <path class="linha" style="stroke-width:5" d="M70 70 L52 104 L88 104 Z"/></svg>
+      <div class="i" style="font-size:62px;font-weight:600;">Mais estabilidade</div>
+    </div>
+    <div id="s6r2" style="position:absolute;left:130px;top:930px;display:flex;align-items:center;gap:44px;">
+      <svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" fill="none" stroke="var(--areia)" stroke-width="3" opacity=".7"/>
+        <g id="s6passos"></g></svg>
+      <div class="i" style="font-size:62px;font-weight:600;">Mobilidade</div>
+    </div>
+    <div id="s6r3" style="position:absolute;left:130px;top:1120px;display:flex;align-items:center;gap:44px;">
+      <svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" fill="none" stroke="var(--arg)" stroke-width="4"/>
+        <g id="s6chave" style="transform-origin:70px 70px"><circle cx="50" cy="70" r="18" class="linha" style="stroke-width:5"/><path class="linha" style="stroke-width:5" d="M68 70 L110 70 M98 70 L98 86 M110 70 L110 84"/></g></svg>
+      <div class="f arg" style="font-size:84px;font-weight:600;">Autonomia</div>
+    </div>
+  </section>
+
+  <!-- 7 · atenção: não é para todos (fundo osso) -->
+  <section class="cena claro" id="s7">
+    <div id="s7barra" style="position:absolute;left:490px;top:520px;width:100px;height:8px;border-radius:4px;background:var(--arg);transform-origin:center"></div>
+    <div class="c i pt rot" id="s7a" style="top:560px;font-size:42px;font-weight:600;">Atenção</div>
+    <div class="c f pt" id="s7txt" style="top:690px;font-size:140px;font-weight:500;line-height:1.06;">
+      <span class="pw s7w arg" style="font-weight:600">Não</span> <span class="pw s7w">é</span><br>
+      <span class="pw s7w">indicada</span><br>
+      <span class="pw s7w">para</span> <span class="pw s7w">todos.</span>
+    </div>
+  </section>
+
+  <!-- 8 · riscos e acompanhamento (fundo osso) -->
+  <section class="cena claro" id="s8">
+    <div class="cartao" id="s8c0" style="top:430px;">
+      <svg width="150" height="170" viewBox="0 0 150 170"><path class="lpt" d="M75 12 L130 34 L130 82 C130 120 106 146 75 160 C44 146 20 120 20 82 L20 34 Z"/>
+        <path id="s8exc" class="acento" d="M75 56 L75 100 M75 124 L75 126"/></svg>
+      <div><div class="f pt" style="font-size:80px;font-weight:500;line-height:1.05;">Existem riscos</div>
+        <div class="i" id="s8s0" style="font-size:46px;font-weight:500;color:var(--graf);margin-top:14px;">como infecção</div></div>
+    </div>
+    <div class="cartao" id="s8c1" style="top:790px;">
+      <svg width="150" height="170" viewBox="0 0 150 170"><path class="lpt" d="M12 85 C40 40 110 40 138 85 C110 130 40 130 12 85 Z"/>
+        <circle id="s8iris" cx="75" cy="85" r="22" class="lpt"/><circle id="s8pupila" cx="75" cy="85" r="8" fill="var(--pet)"/></svg>
+      <div><div class="f pt" style="font-size:80px;font-weight:500;line-height:1.05;">Recuperação</div>
+        <div class="i" id="s8s1" style="font-size:46px;font-weight:500;color:var(--graf);margin-top:14px;">com acompanhamento de perto</div></div>
+    </div>
+  </section>
+
+  <!-- 9 · não é ponto final -->
+  <section class="cena" id="s9">
+    <div class="c i ar rot" id="s9a" style="top:330px;font-size:38px;">A amputação não é ponto final</div>
+    <div class="f" id="s9w" style="position:absolute;left:0;top:430px;width:1080px;text-align:center;font-size:150px;font-weight:500;"><span id="s9pal">Amputação</span></div>
+    <svg id="s9svg" width="1080" height="1300" viewBox="0 0 1080 1300" style="position:absolute;left:0;top:0">
+      <path id="s9caminho" class="acento" pathLength="1" style="stroke-width:8" d="M960 572 C1040 572 1040 800 900 820 L300 830 C120 836 110 1090 300 1100 L780 1110"/>
+      <circle id="s9ponto" r="20" fill="var(--arg)"/>
+      <circle id="s9m0" cx="600" cy="825" r="14" fill="var(--pet)" stroke="var(--osso)" stroke-width="5" opacity="0"/>
+      <circle id="s9m1" cx="600" cy="1105" r="14" fill="var(--pet)" stroke="var(--osso)" stroke-width="5" opacity="0"/>
+    </svg>
+    <div class="c i" id="s9r0" style="top:870px;font-size:62px;font-weight:600;">Reconstrução</div>
+    <div class="c i" id="s9r1" style="top:1150px;font-size:62px;font-weight:600;">Reabilitação</div>
+  </section>
+
+  <!-- 10 · chamada: mande para quem precisa -->
+  <section class="cena" id="s10">
+    <div class="c f" id="s10a" style="top:330px;font-size:112px;font-weight:450;line-height:1.08;">Conhece alguém</div>
+    <div class="c f" id="s10b" style="top:460px;font-size:112px;font-weight:450;line-height:1.08;">com dificuldade</div>
+    <div class="c f" id="s10c" style="top:590px;font-size:112px;font-weight:450;line-height:1.08;">no uso de <span class="arg" style="font-weight:600">prótese?</span></div>
+    <div class="c" id="s10cta" style="top:930px;"><span class="chip">
+      <svg id="s10aviao" width="50" height="50" viewBox="0 0 48 48"><path class="linha" style="stroke-width:3.5" d="M5 22 L43 6 L33 42 L22 28 Z M22 28 L43 6"/></svg>Mande para essa pessoa</span></div>
+  </section>
+
+  <!-- 11 · tela final -->
+  <section class="cena" id="s11" style="background:linear-gradient(180deg, #12403C 0%, #12403C 30%, #1D2321 100%);">
+    <img id="s11logo" src="img/integra-principal-negativo-transparente.svg" style="position:absolute;left:230px;top:560px;width:620px;height:auto;">
+    <div class="c f" id="s11slogan" style="top:900px;font-size:76px;font-weight:450;line-height:1.15;">Antes de desistir,<br>avalie reconstruir.</div>
+    <div class="c i ar" id="s11cred" style="top:1240px;font-size:30px;font-weight:500;letter-spacing:0.04em;">Dr. Gustavo Leão · Médico · CRM-GO 21577 · RQE 15981</div>
+  </section>
+
+  <div id="legenda"></div>
+</div>
+
+<script>
+const TL = window.TL;
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const eio = x => { x = cl(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const back = x => { x = cl(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const prog = (t, t0, d) => cl((t - t0) / d);
+const B = k => TL.blocos[k].ini;
+const WI = (b, o) => TL.palavras[TL.blocos[b].i0 + o].i;   // início da palavra o do bloco b
+const ent = (el, t, t0, d = 0.6, dy = 34) => { const p = eo(prog(t, t0, d)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+const entX = (el, t, t0, d = 0.6, dx = -40) => { const p = eo(prog(t, t0, d)); el.style.opacity = p; el.style.transform = `translateX(${(1 - p) * dx}px)`; };
+const pop = (el, t, t0, d = 0.45, s0 = 0.6) => { const p = prog(t, t0, d); el.style.opacity = eo(p * 2.5); el.style.transform = `scale(${s0 + (1 - s0) * back(p)})`; };
+const tremor = (t, t0, d = 0.22, a = 8) => (t > t0 && t < t0 + d) ? Math.sin((t - t0) * 95) * a * (1 - (t - t0) / d) : 0;
+const desenha = (el, p) => { el.style.strokeDasharray = 1; el.style.strokeDashoffset = 1 - p; };
+const pulso = (el, t, t0, r0 = 18, r1 = 70, d = 0.7) => { const p = prog(t, t0, d); el.setAttribute("r", r0 + (r1 - r0) * eo(p)); el.setAttribute("opacity", p > 0 && p < 1 ? 1 - p : 0); };
+
+// --- elementos gerados
+// rosca do implante
+{ let h = ""; for (let y = 272; y < 760; y += 26) h += `<path d="M504 ${y} L576 ${y + 12}"/>`; $("s3rosca").innerHTML = h; }
+// poros do osso (pontos fixos)
+{ let h = "", s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let k = 0; k < 70; k++) { const x = 448 + r() * 184, y = 20 + r() * 740; if (x > 494 && x < 586) continue; h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2 + r() * 3).toFixed(1)}" fill="#F3EEE5"/>`; }
+  $("s3poros").innerHTML = h; }
+// pontes de osso crescendo até o implante (dos dois lados)
+const pontes = []; { let h = "";
+  for (let y = 290, k = 0; y < 760; y += 34, k++) {
+    const d1 = `M440 ${y} C460 ${y - 10} 480 ${y + 12} 500 ${y + 2}`, d2 = `M640 ${y + 14} C620 ${y + 4} 600 ${y + 26} 580 ${y + 16}`;
+    h += `<path class="pt0" pathLength="1" d="${d1}" fill="none" stroke="#F3EEE5" stroke-width="5" stroke-linecap="round"/><path class="pt0" pathLength="1" d="${d2}" fill="none" stroke="#F3EEE5" stroke-width="5" stroke-linecap="round"/>`; }
+  $("s3pontes").innerHTML = h; pontes.push(...document.querySelectorAll("#s3pontes .pt0")); }
+// itens da prancheta
+const s5chk = []; { let h = "";
+  [150, 230, 310].forEach((y, k) => { h += `<rect x="60" y="${y - 22}" width="44" height="44" rx="8" class="linha" style="stroke-width:5"/><path class="linha" style="stroke-width:5;opacity:.55" d="M130 ${y} L270 ${y}"/><path id="s5chk${k}" class="acento" pathLength="1" style="stroke-width:7" d="M66 ${y} L78 ${y + 13} L100 ${y - 14}"/>`; });
+  $("s5itens").innerHTML = h; [0, 1, 2].forEach(k => s5chk.push($("s5chk" + k))); }
+// pegadas (mobilidade)
+const SOLA = "M30 4 C48 4 56 22 56 48 C56 70 49 84 46 96 C43 110 49 122 46 136 C43 146 37 150 30 150 C23 150 17 146 14 136 C11 122 17 110 14 96 C11 84 4 70 4 48 C4 22 12 4 30 4 Z";
+{ $("s6passos").innerHTML = [[50, 92, -1], [82, 58, 1]].map(([x, y, l]) => `<g class="pg" transform="translate(${x},${y}) rotate(20) scale(${0.34 * l},0.34) translate(-30,-77)"><path d="${SOLA}" fill="none" stroke="#F3EEE5" stroke-width="12" stroke-linejoin="round"/></g>`).join(""); }
+const passos = [...document.querySelectorAll("#s6passos .pg")];
+const s7w = [...document.querySelectorAll(".s7w")];
+
+// --- legenda palavra por palavra
+let blocoAtual = -1, estiloAtual = "";
+function legenda(t) {
+  const L = $("legenda"); let k = -1, a = 0;
+  TL.blocos.forEach((b, j) => {
+    const prox = TL.blocos[j + 1];
+    let fim = prox ? Math.min(prox.ini - 0.02, b.fim + 0.9) : b.fim + 0.8;
+    if (j === 2) fim = TL.fimRosto + 0.03;
+    if (t >= b.ini - 0.06 && t < fim) { k = j; a = Math.min(prog(t, b.ini - 0.06, 0.1), 1 - prog(t, fim - 0.12, 0.12)); }
+  });
+  if (k === 2 && t >= TL.fimRosto) k = -1;
+  if (k < 0 || t >= TL.cenas[11]) { L.innerHTML = ""; blocoAtual = -1; return; }
+  const estilo = k <= 2 ? "rosto" : "";
+  if (estilo !== estiloAtual) { L.className = estilo; estiloAtual = estilo; }
+  const b = TL.blocos[k];
+  if (k !== blocoAtual) {
+    let dentro = false, html = "";
+    b.texto.split(" ").forEach((tok, j) => {
+      const abre = tok.startsWith("*"), fecha = tok.endsWith("*");
+      if (abre) dentro = true;
+      html += `<span class="w${dentro ? " k" : ""}" data-i="${b.i0 + j}">${tok.replace(/\*/g, "")}</span> `;
+      if (fecha) dentro = false;
+    });
+    L.innerHTML = `<span class="caixa">${html.trim()}</span>`; blocoAtual = k;
+  }
+  L.style.opacity = a;
+  L.querySelectorAll(".w").forEach(s => {
+    const w = TL.palavras[+s.dataset.i], dito = t >= w.i - 0.03;
+    s.style.opacity = dito ? 1 : 0.38;
+    const p = prog(t, w.i - 0.03, 0.2);
+    s.style.transform = dito && p < 1 ? `translateY(${-6 * Math.sin(Math.PI * p)}px) scale(${1 + 0.1 * Math.sin(Math.PI * p)})` : "none";
+  });
+}
+
+async function render(t) {
+  const C = TL.cenas;
+  C.forEach((c0, k) => {
+    const c1 = C[k + 1] ?? 1e9, el = $("s" + k);
+    const p = k === 0 ? 1 : eo(prog(t, c0, 0.45)), q = eio(prog(t, c1, 0.32));
+    const op = Math.min(p, 1 - q);
+    const vida = cl((t - c0) / Math.min(8, (C[k + 1] ?? TL.duracao) - c0));
+    el.style.opacity = op; el.style.visibility = op > 0 ? "visible" : "hidden";
+    el.style.transform = k === 0 ? `scale(${1 - 0.05 * q})` : `translateY(${(1 - p) * 80}px) scale(${1 + 0.03 * vida - 0.04 * q})`;
+  });
+
+  // 0 · rosto: quadro do vídeo real
+  if (t < TL.fimRosto + 0.5) {
+    const n = Math.min(198, Math.floor(t * 30) + 1), src = `quadros-rosto/q${String(n).padStart(4, "0")}.jpg`, img = $("rosto");
+    if (img.getAttribute("src") !== src) { img.setAttribute("src", src); await img.decode(); }
+  }
+  $("s0barra").style.transform = `scaleX(${eo(prog(t, 0.1, 0.5))})`;
+
+  // 1 · prótese encaixa direto no osso; depois o encaixe tradicional é riscado
+  { const c = C[1];
+    ent($("s1t"), t, WI(3, 2) - 0.05, 0.5);
+    desenha($("s1osso"), eio(prog(t, c + 0.05, 0.8))); $("s1ossoMeio").style.opacity = .45 * prog(t, c + 0.6, 0.3); $("s1corte").style.opacity = prog(t, c + 0.7, 0.2);
+    const tPous = WI(3, 4);                                   // "osso"
+    const pp = prog(t, tPous - 1.05, 1.05), dy = 430 * (1 - back(pp));
+    $("s1protese").setAttribute("transform", `translate(${tremor(t, tPous, 0.2, 5)}, ${dy})`); $("s1protese").style.opacity = eo(pp * 3);
+    $("s1haste").style.opacity = prog(t, tPous - 0.1, 0.2); desenha($("s1haste"), eo(prog(t, tPous - 0.1, 0.35)));
+    pulso($("s1click"), t, tPous, 16, 80, 0.75);
+    const tSem = B(4) - 0.05, pm = eio(prog(t, tSem, 0.6));
+    $("s1grupo").style.transform = `translateX(${-220 * pm}px) scale(${1 - 0.1 * pm})`;
+    $("s1lA").style.opacity = pm;
+    const pe = eo(prog(t, WI(4, 2) - 0.1, 0.55)); $("s1encaixe").setAttribute("opacity", pe); $("s1encaixe").setAttribute("transform", `translate(0, ${(1 - pe) * 40})`);
+    $("s1lB").style.opacity = pe;
+    const tr = WI(4, 5);                                       // "tradicional"
+    desenha($("s1risco"), eo(prog(t, tr, 0.3))); $("s1risco").style.opacity = t > tr ? 1 : 0;
+    const dim = 1 - 0.55 * prog(t, tr + 0.2, 0.4);
+    $("s1encaixe").setAttribute("opacity", pe * dim); $("s1lB").style.opacity = pe * dim;
+    $("s1lB").style.textDecoration = t > tr + 0.2 ? "line-through" : "none"; }
+
+  // 2 · nome da técnica, com a palavra quebrada em duas
+  { const c = C[2];
+    ent($("s2a"), t, c + 0.1, 0.5);
+    const tw = WI(5, 5); pop($("s2w0"), t, tw - 0.08, 0.45, 0.55); pop($("s2w1"), t, tw + 0.22, 0.45, 0.55);
+    $("s2sub").style.transform = `scaleX(${eo(prog(t, tw + 0.6, 0.45))})`;
+    ent($("s2c0"), t, tw + 0.9, 0.45, 20); ent($("s2c1"), t, tw + 1.2, 0.45, 20);
+    $("s2c0").style.display = $("s2c1").style.display = "inline-block"; }
+
+  // 3 · implante entra no osso e o osso cresce em volta
+  { const c = C[3];
+    const tImp = WI(6, 4), tInt = WI(7, 2), tOsso = WI(7, 5);
+    const t1 = eo(prog(t, c + 0.1, 0.5)) * (1 - prog(t, tInt - 0.15, 0.3)); $("s3t1").style.opacity = t1;
+    ent($("s3t2"), t, tInt - 0.05, 0.5); $("s3t2").style.opacity = Math.min(+$("s3t2").style.opacity, prog(t, tInt - 0.05, 0.3));
+    const pi = eio(prog(t, tImp - 0.2, 1.3)); $("s3implante").setAttribute("transform", `translate(0, ${720 * (1 - pi)})`);
+    $("s3lImp").setAttribute("opacity", prog(t, tImp + 0.9, 0.3)); $("s3rImp").style.opacity = prog(t, tImp + 0.9, 0.3);
+    pontes.forEach((el, k) => { const t0 = tInt + 0.05 + (k >> 1) * 0.11; desenha(el, eo(prog(t, t0, 0.5))); el.style.opacity = t > t0 ? 1 : 0; });
+    $("s3lOsso").setAttribute("opacity", prog(t, tInt + 0.4, 0.3)); $("s3rOsso").style.opacity = prog(t, tInt + 0.4, 0.3);
+    const b = prog(t, tOsso - 0.05, 0.25) * (1 - prog(t, tOsso + 0.6, 0.6)); $("s3brilho").setAttribute("opacity", b);
+    $("s3svg").style.transform = `scale(${1 + 0.04 * prog(t, c, 4.5)})`; }
+
+  // 4 · visão geral (zoom para fora) com a prótese ligada ao osso
+  { const c = C[4];
+    const z = eio(prog(t, c, 1.4)); $("s4tudo").style.transform = `scale(${2.3 - 1.3 * z})`;
+    desenha($("s4corpo"), eio(prog(t, c + 0.2, 1.1)));
+    $("s4ossos").style.opacity = eo(prog(t, c + 0.1, 0.6));
+    const tPro = WI(8, 4), tEsq = WI(9, 1);
+    ent($("s4t"), t, WI(8, 2) - 0.05, 0.5);
+    $("s4lPro").setAttribute("opacity", prog(t, tPro, 0.3)); $("s4rPro").style.opacity = prog(t, tPro, 0.3);
+    $("s4lEsq").setAttribute("opacity", prog(t, tEsq, 0.3)); $("s4rEsq").style.opacity = prog(t, tEsq, 0.3);
+    const brilho = prog(t, tEsq, 0.25) * (1 - prog(t, tEsq + 0.5, 0.5));
+    $("s4ossos").style.filter = brilho > 0 ? `drop-shadow(0 0 ${14 * brilho}px rgba(243,238,229,${0.8 * brilho}))` : "none";
+    pulso($("s4pulso"), t, B(9) + 0.9, 16, 70, 0.8); }
+
+  // 5 · casos selecionados (prancheta) e a dificuldade com o encaixe
+  { const c = C[5];
+    ent($("s5t"), t, WI(10, 2) - 0.1, 0.5);
+    ent($("s5prancheta"), t, c + 0.15, 0.6, 30);
+    s5chk.forEach((el, k) => { const t0 = WI(10, 3) + k * 0.28; desenha(el, eo(prog(t, t0, 0.25))); el.style.opacity = t > t0 ? 1 : 0; });
+    const tEnc = WI(11, 3) - 0.1, pm = eio(prog(t, tEnc, 0.6));
+    $("s5prancheta").style.left = `${370 - 270 * pm}px`;
+    $("s5prancheta").style.transform += ` scale(${1 - 0.15 * pm})`;
+    const pe = eo(prog(t, tEnc + 0.15, 0.55)); $("s5encaixe").style.opacity = pe; $("s5encaixe").style.transform = `translateX(${(1 - pe) * 60}px)`;
+    const tDif = WI(11, 5), amp = 6 * prog(t, tDif, 0.4);
+    $("s5enc").style.transform = `rotate(${amp * Math.sin((t - tDif) * 9)}deg)`;
+    $("s5marcas").style.opacity = prog(t, tDif, 0.3) * (0.55 + 0.45 * Math.sin((t - tDif) * 12));
+    ent($("s5leg"), t, WI(12, 4) - 0.1, 0.5); }
+
+  // 6 · o que pode proporcionar
+  { const c = C[6];
+    ent($("s6a"), t, WI(13, 0) - 0.05, 0.5); ent($("s6t"), t, WI(13, 2) - 0.05, 0.55);
+    const tt = [WI(14, 2), WI(14, 4), WI(15, 0), WI(15, 3)];
+    tt.forEach((t0, i) => { const r = $("s6r" + i), p = prog(t, t0 - 0.12, 0.5);
+      const ativo = t >= t0 - 0.12 && (i === 3 || t < tt[i + 1] - 0.12);
+      r.style.opacity = eo(p) * (ativo || t > tt[3] + 0.9 ? 1 : 0.42);
+      r.style.transform = `translateX(${(1 - back(p)) * 40}px) scale(${ativo ? 1.04 : 1})`; r.style.transformOrigin = "left center"; });
+    let y = 560; for (let i = 1; i < 4; i++) if (t >= tt[i] - 0.12) y = 560 + 190 * (i - 1) + 190 * eio(prog(t, tt[i] - 0.12, 0.3));
+    $("s6mk").style.top = y + "px"; $("s6mk").style.opacity = prog(t, tt[0] - 0.12, 0.3);
+    $("s6bal").setAttribute("transform", `rotate(${10 * Math.sin((t - tt[1]) * 5) * Math.exp(-Math.max(0, t - tt[1]) * 1.4) * (t > tt[1] ? 1 : 0)} 70 66)`);
+    passos.forEach((g, i) => g.setAttribute("opacity", t < tt[2] ? 1 : 0.3 + 0.7 * ((Math.floor((t - tt[2]) * 3) + i) % 2)));
+    $("s6chave").style.transform = `rotate(${-70 * eo(prog(t, tt[3] + 0.2, 0.5))}deg)`; }
+
+  // 7 · atenção (fundo osso), frase acende palavra por palavra
+  { const c = C[7];
+    $("s7barra").style.transform = `scaleX(${eo(prog(t, c + 0.1, 0.4))})`;
+    ent($("s7a"), t, WI(17, 1) - 0.05, 0.4);
+    s7w.forEach((s, j) => { const w = TL.palavras[TL.blocos[18].i0 + j], p = prog(t, w.i - 0.04, 0.3);
+      s.style.opacity = 0.14 + 0.86 * eo(p); s.style.transform = `translateY(${(1 - eo(p)) * 14}px)`; }); }
+
+  // 8 · riscos e acompanhamento de perto
+  { entX($("s8c0"), t, B(19) - 0.05, 0.55, -60); entX($("s8c1"), t, WI(20, 2) - 0.1, 0.55, -60);
+    ent($("s8s0"), t, WI(19, 4) - 0.05, 0.45, 16); ent($("s8s1"), t, WI(20, 5) - 0.05, 0.45, 16);
+    $("s8exc").style.transform = `translateY(${tremor(t, WI(19, 2), 0.25, 4)}px)`;
+    const tp = WI(21, 1); const z = 1 + 0.35 * eo(prog(t, tp - 0.1, 0.3)) * (1 - prog(t, tp + 0.6, 0.5));
+    $("s8iris").setAttribute("r", 22 * z); $("s8pupila").setAttribute("r", 8 * z); }
+
+  // 9 · amputação não é ponto final: o ponto vira caminho
+  { const c = C[9], w = $("s9pal");
+    ent($("s9w"), t, WI(22, 3) - 0.1, 0.5);
+    ent($("s9a"), t, WI(22, 4) - 0.05, 0.5);
+    const cam = $("s9caminho"), L = cam.getTotalLength();
+    const t0 = WI(22, 5) - 0.05, t1 = WI(24, 1) + 0.25, pc = eio(prog(t, t0, t1 - t0));
+    desenha(cam, pc);
+    const P = cam.getPointAtLength(L * pc), pd = eo(prog(t, WI(22, 3) + 0.5, 0.3));
+    const ponto = $("s9ponto"); ponto.setAttribute("cx", P.x); ponto.setAttribute("cy", P.y);
+    ponto.setAttribute("r", 20 * (pd > 0 ? back(prog(t, WI(22, 3) + 0.5, 0.35)) : 0));
+    pop($("s9r0"), t, WI(23, 3) - 0.05, 0.45, 0.7); pop($("s9r1"), t, WI(24, 1) - 0.05, 0.45, 0.7);
+    $("s9m0").setAttribute("opacity", prog(t, WI(23, 3) - 0.1, 0.2)); $("s9m1").setAttribute("opacity", prog(t, WI(24, 1) - 0.1, 0.2)); }
+
+  // 10 · chamada
+  { ent($("s10a"), t, B(25) - 0.05, 0.5); ent($("s10b"), t, B(26) - 0.05, 0.5); ent($("s10c"), t, WI(26, 3) - 0.05, 0.5);
+    pop($("s10cta"), t, B(27) - 0.1, 0.55, 0.7);
+    const f = (t * 0.9) % 1; $("s10aviao").style.transform = `translate(${8 * Math.sin(f * Math.PI * 2)}px, ${-5 * Math.sin(f * Math.PI * 2)}px)`; }
+
+  // 11 · tela final
+  { const c = C[11]; ent($("s11logo"), t, c + 0.25, 0.8, 20); ent($("s11slogan"), t, c + 0.7, 0.8, 20); ent($("s11cred"), t, c + 1.1, 0.7, 12); }
+
+  legenda(t);
+}
+window.render = render;
+</script>
+</body>
+</html>
