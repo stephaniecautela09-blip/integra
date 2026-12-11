@@ -9,7 +9,7 @@ const fs = require("fs"), path = require("path");
 const AQUI = __dirname;
 const ENTREGA = path.resolve(AQUI, "..", "..", "integra-natal-boas-festas-dez");
 fs.mkdirSync(ENTREGA, { recursive: true });
-const TL = JSON.parse(fs.readFileSync(path.join(AQUI, "timeline.json"), "utf8"));
+const TL = JSON.parse(fs.readFileSync(process.env.TIMELINE || path.join(AQUI, "timeline.json"), "utf8"));
 const FPS = TL.fps;
 
 async function preparar(page) {
@@ -43,7 +43,7 @@ async function preparar(page) {
   await preparar(page);
 
   const f0 = Math.round(TL.insercao.ini * FPS), f1 = Math.round(TL.insercao.fim * FPS); // 120 .. 259
-  const saida = path.join(ENTREGA, "integra-natal-reels-com-imagens.mp4");
+  const saida = process.env.SAIDA || path.join(ENTREGA, "integra-natal-reels-com-imagens.mp4");
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error",
     "-i", video,
     "-f", "image2pipe", "-framerate", String(FPS), "-i", "-",

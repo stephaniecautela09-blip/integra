@@ -47,11 +47,14 @@
   const eio = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
   const ein = x => x * x * x;
 
-  // cenas: cada uma é um enquadramento (foco + zoom) de uma imagem, no tamanho original
+  // cenas: cada uma é um enquadramento (foco + zoom) de uma imagem, no tamanho original,
+  // ou um vídeo de banco já cortado em quadros 1080 x 1920 (campo "quadros", ver preparar.sh)
   const caixa = document.getElementById("cenas");
+  const nomeQuadro = (q, k) => `${q.pasta}/q_${String(k + 1).padStart(3, "0")}.jpg`;
   const cenas = TL.imagens.map(im => {
     const c = document.createElement("div"); c.className = "cena";
-    const img = document.createElement("img"); img.src = im.arquivo; img.alt = "";
+    const img = document.createElement("img"); img.alt = "";
+    img.src = im.quadros ? nomeQuadro(im.quadros, 0) : im.arquivo;
     c.appendChild(img); caixa.appendChild(c);
     return { c, img, im };
   });
@@ -83,7 +86,7 @@
 
   // põe o ponto de foco (fração da imagem) no centro da tela, sem deixar borda vazia
   function enquadrar(img, fx, fy, z) {
-    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const iw = img.naturalWidth || W, ih = img.naturalHeight || H;
     const s = Math.max(W / iw, H / ih) * z;
     const tx = cl(W / 2 - fx * iw * s, W - iw * s, 0);
     const ty = cl(H / 2 - fy * ih * s, H - ih * s, 0);
@@ -91,10 +94,16 @@
   }
 
   function render(t) {
+    const esperar = [];
     cenas.forEach(({ c, img, im }, i) => {
       const on = t >= im.ini - 1e-6 && t < im.fim - 1e-6;
       c.style.visibility = on ? "visible" : "hidden";
       if (!on) return;
+      if (im.quadros) {   // vídeo: troca o quadro conforme o tempo
+        const k = cl(Math.floor((t - im.ini) * TL.fps + 1e-6), 0, im.quadros.total - 1);
+        const src = nomeQuadro(im.quadros, k);
+        if (!img.src.endsWith(src)) { img.src = src; esperar.push(img.decode().catch(() => 0)); }
+      }
       const p = eio(cl((t - im.ini) / (im.fim - im.ini), 0, 1));
       enquadrar(img, lerp(im.foco[0][0], im.foco[1][0], p), lerp(im.foco[0][1], im.foco[1][1], p), lerp(im.zoom[0], im.zoom[1], p));
       // saída com zoom e desfoque, igual à transição que a Iasmin usa na volta para o doutor
@@ -113,6 +122,7 @@
         s.style.opacity = g.tempos[k] == null ? "0" : cl((t - g.tempos[k]) / LEG.fade, 0, 1).toFixed(3);
       });
     });
+    return Promise.all(esperar);
   }
 
   // modo de conferência: legenda em vermelho por cima de um quadro do vídeo dela
