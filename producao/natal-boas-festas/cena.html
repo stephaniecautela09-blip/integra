@@ -6,6 +6,7 @@
 <!--
   Só a parte que entra por cima do vídeo da Iasmin (4,0 s a 8,63 s).
   Fora dessa janela o vídeo dela fica exatamente como ela editou.
+  Cada cena é um enquadramento de uma imagem (foco e zoom em timeline.json).
   Legenda: copia o estilo dela (Montserrat ExtraBold, caixa alta, branca, palavra por palavra).
   Logo: o mesmo dela, no mesmo lugar (arquivo oficial da pasta "Integra - Logos").
 -->
@@ -13,26 +14,25 @@
   @font-face { font-family: "Montserrat"; src: url(fonts/montserrat.woff2) format("woff2"); font-weight: 100 900; }
   html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
   #fundo { position: absolute; inset: 0; width: 1080px; height: 1920px; display: none; }
-  .cena { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
-  .cena img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 46%; }
+  .cena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; visibility: hidden; transform-origin: 50% 50%; }
+  .cena img { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
   /* sombra suave no alto das imagens, para o logo não sumir nas luzes claras */
   #topo { position: absolute; left: 0; top: 0; width: 1080px; height: 380px; z-index: 4;
-          background: linear-gradient(180deg, rgba(22,17,12,.46) 0, rgba(22,17,12,.30) 150px, rgba(22,17,12,0) 380px); }
+          background: linear-gradient(180deg, rgba(22,17,12,.40) 0, rgba(22,17,12,.24) 150px, rgba(22,17,12,0) 380px); }
   body.teste #topo { display: none; }
   #logo { position: absolute; left: 446.5px; top: 98px; width: 190.5px; z-index: 5; }
   #legenda { position: absolute; inset: 0; z-index: 6; }
   .linha { position: absolute; left: 0; width: 1080px; text-align: center; white-space: pre;
            font-family: "Montserrat"; font-weight: 800; line-height: 1; color: #fff;
-           text-shadow: 0 3px 10px rgba(0,0,0,.42), 0 0 3px rgba(0,0,0,.18); }
+           /* mesma sombra da Iasmin, um pouco mais forte porque as imagens são claras */
+           text-shadow: 0 3px 10px rgba(0,0,0,.50), 0 0 18px rgba(0,0,0,.28), 0 0 3px rgba(0,0,0,.22); }
   .p { opacity: 0; }
   body.teste .linha { color: rgba(255,0,0,.55); text-shadow: none; }
 </style>
 </head>
 <body>
 <img id="fundo" alt="">
-<div class="cena" id="c0"><img src="img/natal-1-xicara.jpg" alt=""></div>
-<div class="cena" id="c1"><img src="img/natal-2-sala.jpg" alt=""></div>
-<div class="cena" id="c2"><img src="img/natal-3-ceia.jpg" alt=""></div>
+<div id="cenas"></div>
 <div id="topo"></div>
 <img id="logo" src="img/integra-nome-negativo-transparente.png" alt="">
 <div id="legenda"></div>
@@ -41,9 +41,20 @@
   // medidas tiradas do vídeo dela (em 1080 x 1920)
   const LEG = Object.assign({ fonte: 40.5, centro: 1284, entreLinhas: 41, fade: 0.20, ajusteY: 1 }, window.LEG_AJUSTE || {});
   const TL = window.TL;
+  const W = 1080, H = 1920;
   const cl = (x, a, b) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, p) => a + (b - a) * p;
   const eio = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
   const ein = x => x * x * x;
+
+  // cenas: cada uma é um enquadramento (foco + zoom) de uma imagem, no tamanho original
+  const caixa = document.getElementById("cenas");
+  const cenas = TL.imagens.map(im => {
+    const c = document.createElement("div"); c.className = "cena";
+    const img = document.createElement("img"); img.src = im.arquivo; img.alt = "";
+    c.appendChild(img); caixa.appendChild(c);
+    return { c, img, im };
+  });
 
   // monta as legendas com o lugar de cada palavra já reservado (como no CapCut)
   const leg = document.getElementById("legenda");
@@ -70,27 +81,30 @@
     return { el, palavras, tempos: g.tempos, fim: g.fim, ini: g.tempos[0] };
   });
 
-  const cenas = [0, 1, 2].map(i => document.getElementById("c" + i));
-  const imgs = cenas.map(c => c.querySelector("img"));
+  // põe o ponto de foco (fração da imagem) no centro da tela, sem deixar borda vazia
+  function enquadrar(img, fx, fy, z) {
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const s = Math.max(W / iw, H / ih) * z;
+    const tx = cl(W / 2 - fx * iw * s, W - iw * s, 0);
+    const ty = cl(H / 2 - fy * ih * s, H - ih * s, 0);
+    img.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+  }
 
   function render(t) {
-    // imagens
-    TL.imagens.forEach((im, i) => {
+    cenas.forEach(({ c, img, im }, i) => {
       const on = t >= im.ini - 1e-6 && t < im.fim - 1e-6;
-      cenas[i].style.visibility = on ? "visible" : "hidden";
+      c.style.visibility = on ? "visible" : "hidden";
       if (!on) return;
-      const p = cl((t - im.ini) / (im.fim - im.ini), 0, 1);
-      let s = im.zoom[0] + (im.zoom[1] - im.zoom[0]) * eio(p);
-      let blur = 0, luz = 1;
+      const p = eio(cl((t - im.ini) / (im.fim - im.ini), 0, 1));
+      enquadrar(img, lerp(im.foco[0][0], im.foco[1][0], p), lerp(im.foco[0][1], im.foco[1][1], p), lerp(im.zoom[0], im.zoom[1], p));
+      // saída com zoom e desfoque, igual à transição que a Iasmin usa na volta para o doutor
       const sd = TL.saida_desfocada;
-      if (i === TL.imagens.length - 1 && t >= sd.ini) {
+      if (i === cenas.length - 1 && t >= sd.ini) {
         const q = ein(cl((t - sd.ini) / (sd.fim - sd.ini), 0, 1));
-        s *= 1 + 0.32 * q; blur = 26 * q; luz = 1 + 0.08 * q;
-      }
-      imgs[i].style.transform = `scale(${s})`;
-      imgs[i].style.filter = blur > 0.05 ? `blur(${blur}px) brightness(${luz})` : "none";
+        c.style.transform = `scale(${1 + 0.32 * q})`;
+        c.style.filter = `blur(${26 * q}px) brightness(${1 + 0.08 * q})`;
+      } else { c.style.transform = "none"; c.style.filter = "none"; }
     });
-    // legendas
     grupos.forEach(g => {
       const on = t >= g.ini - 1e-6 && t < g.fim;
       g.el.style.display = on ? "block" : "none";
@@ -106,7 +120,7 @@
     document.body.classList.add("teste");
     const f = document.getElementById("fundo");
     f.src = window.FUNDO; f.style.display = "block";
-    cenas.forEach(c => c.style.display = "none");
+    caixa.style.display = "none";
     document.getElementById("logo").style.opacity = 0.55;
   }
 </script>

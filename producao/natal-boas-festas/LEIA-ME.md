@@ -8,18 +8,23 @@ Base: o vídeo de Natal que a Iasmin editou em 10/12 (Drive: Integra/Editados De
 transições e áudio dela (o áudio é copiado sem mexer).
 
 O que muda: só entre 4,0 s e 8,63 s, onde o Dr. Gustavo fala "seja de pausa, momentos
-tranquilos e presença ao lado de quem importa", entram três imagens de Natal:
+tranquilos e presença ao lado de quem importa", entra uma foto de Natal clara e delicada
+(`img/natal-xicaras-presente.jpg`: duas canecas de chocolate quente lado a lado, presente com laço,
+enfeites e luzinhas da árvore), em três enquadramentos:
 
-| tempo | fala | imagem |
+| tempo | fala | enquadramento |
 |---|---|---|
-| 4,0 a 5,3 s | seja de pausa, | `img/natal-1-xicara.jpg` (mãos com xícara quente, luzinhas) |
-| 5,3 a 6,5 s | momentos tranquilos e | `img/natal-2-sala.jpg` (poltrona, livro, árvore) |
-| 6,5 a 8,6 s | presença ao lado de quem importa. | `img/natal-3-ceia.jpg` (mãos de várias idades na ceia) |
+| 4,0 a 5,3 s | seja de pausa, | caneca grande de perto, com vapor |
+| 5,3 a 6,5 s | momentos tranquilos e | luzinhas da árvore |
+| 6,5 a 8,6 s | presença ao lado de quem importa. | cena inteira: as duas canecas juntas e o presente |
 
-Na saída da terceira imagem há um zoom com desfoque, para casar com a transição que a Iasmin
+Na saída do último enquadramento há um zoom com desfoque, para casar com a transição que a Iasmin
 já usa na volta para o doutor.
 
-As imagens são fotos realistas geradas por IA no ElevenLabs (fluxo "Íntegra · Natal · imagens do
+Versão anterior (11/12, três fotos mais escuras: xícara, sala e ceia com mãos) foi recusada:
+"essas fotos estão muito feias, coloca umas mais bonitinhas".
+
+A foto é realista e foi gerada por IA no ElevenLabs (fluxo "Íntegra · Natal · imagens do
 Reels (dez 2026)"), sem rosto, nas cores da marca (arquivo 02). O médico nunca é gerado por IA.
 
 Legenda nas imagens: cópia do estilo da Iasmin (Montserrat ExtraBold, caixa alta, branca,

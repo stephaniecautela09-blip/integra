@@ -2,10 +2,11 @@
   "_leia": "Tempos em segundos do vídeo da Iasmin. O vídeo dela fica inteiro; as imagens entram só na janela 'insercao'. Legendas copiadas das que ela gravou (mesmo agrupamento e mesmos tempos).",
   "fps": 30,
   "insercao": { "ini": 4.0, "fim": 8.6333 },
+  "_imagens": "Três enquadramentos da mesma foto. foco = ponto da imagem (0 a 1) que fica no centro da tela, no início e no fim da cena; zoom 1 = imagem inteira.",
   "imagens": [
-    { "arquivo": "img/natal-1-xicara.jpg", "ini": 4.0,   "fim": 5.3333, "zoom": [1.00, 1.07], "fala": "seja de pausa," },
-    { "arquivo": "img/natal-2-sala.jpg",   "ini": 5.3333, "fim": 6.5,   "zoom": [1.09, 1.02], "fala": "momentos tranquilos e" },
-    { "arquivo": "img/natal-3-ceia.jpg",   "ini": 6.5,   "fim": 8.6667, "zoom": [1.00, 1.08], "fala": "presença ao lado de quem importa." }
+    { "arquivo": "img/natal-xicaras-presente.jpg", "ini": 4.0,    "fim": 5.3333, "foco": [[0.32, 0.45], [0.33, 0.44]], "zoom": [1.90, 2.02], "fala": "seja de pausa,", "quadro": "caneca grande de perto, com vapor" },
+    { "arquivo": "img/natal-xicaras-presente.jpg", "ini": 5.3333, "fim": 6.5,    "foco": [[0.74, 0.16], [0.70, 0.18]], "zoom": [2.50, 2.38], "fala": "momentos tranquilos e", "quadro": "luzinhas da árvore" },
+    { "arquivo": "img/natal-xicaras-presente.jpg", "ini": 6.5,    "fim": 8.6667, "foco": [[0.50, 0.55], [0.50, 0.55]], "zoom": [1.12, 1.00], "fala": "presença ao lado de quem importa.", "quadro": "cena inteira: as duas canecas lado a lado e o presente" }
   ],
   "saida_desfocada": { "ini": 8.45, "fim": 8.6333 },
   "legendas": [
