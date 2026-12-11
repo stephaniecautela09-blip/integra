@@ -35,7 +35,7 @@ Transcrição da fala (ElevenLabs), com o nome corrigido para "Íntegra":
 | 18,7 a 20,1 s | "Copiar uma solução" | Mão rolando a tela do celular | "Copiar uma solução" | — |
 | 20,1 a 21,3 s | "ou comparar casos" | Homem no notebook | "Comparar casos" | — |
 | 21,3 a 24,4 s | "pode levar a conclusões inadequadas." | Homem pensativo com o celular, luz baixa | "Conclusões inadequadas." ("inadequadas" fica Argila quando ele fala) | — |
-| 24,4 a 28,0 s | "Converse com o médico. Entre em contato com a Íntegra Centro-Oeste." | Dr. Gustavo (quadro da própria gravação) com aproximação lenta. Selo "Íntegra Centro-Oeste" | "Converse com o médico." | — |
+| 24,4 a 28,0 s | "Converse com o médico. Entre em contato com a Íntegra Centro-Oeste." | Dr. Gustavo em movimento, em câmera lenta, tirado da própria gravação: plano médio e, em "Entre em contato", um plano mais perto. Selo "Íntegra Centro-Oeste" | "Converse com o médico." | — |
 | 28,0 a 31,8 s | "Antes de desistir, avalie reconstruir." | Tela final: degradê Petróleo → Grafite, nome da Íntegra (negativo), slogan acendendo palavra por palavra e, menor, "Dr. Gustavo Leão · Médico · CRM-GO 21577 · RQE 15981" | Slogan ("reconstruir." em Argila) | efeito-02-tom-suave-final |
 
 A legenda da fala, em Inter, acompanha palavra por palavra do segundo 5,3 até a tela final. A palavra-chave de cada frase fica em Argila.
@@ -50,7 +50,7 @@ A legenda da fala, em Inter, acompanha palavra por palavra do segundo 5,3 até a
 
 ### De onde vêm as imagens
 
-São vídeos reais do banco gratuito **Coverr**. A licença permite uso comercial, sem pagar e sem dar crédito. Nenhum é feito por IA: isso aparece na ficha de cada vídeo no site. A lista com o link de cada um está em `producao/avaliacoes-diferentes/coverr/fontes.json`. A imagem do Dr. Gustavo é da gravação dele.
+São vídeos reais do banco gratuito **Coverr**. A licença permite uso comercial, sem pagar e sem dar crédito. Nenhum é feito por IA: isso aparece na ficha de cada vídeo no site. A lista com o link de cada um está em `producao/avaliacoes-diferentes/coverr/fontes.json`. As imagens do Dr. Gustavo são da gravação dele, recortadas para não pegar as legendas nem a marca do começo. Como estão em câmera lenta, a boca não acompanha a fala: funcionam como imagem de apoio.
 
 ## 5. Legenda do post
 
