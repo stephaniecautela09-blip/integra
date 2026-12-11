@@ -1,0 +1,62 @@
+[
+ {
+  "cena": 1,
+  "titulo": "Woman writing on a notebook with a pen.jpg",
+  "licenca": "CC0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Woman_writing_on_a_notebook_with_a_pen.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Woman_writing_on_a_notebook_with_a_pen.jpg",
+  "foco_x": 0.47,
+  "foco_y": 0.5,
+  "largura": 0.375
+ },
+ {
+  "cena": 2,
+  "titulo": "Footsteps (Unsplash).jpg",
+  "licenca": "CC0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Footsteps_%28Unsplash%29.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Footsteps_(Unsplash).jpg",
+  "foco_x": 0.66,
+  "foco_y": 0.5,
+  "largura": 0.375
+ },
+ {
+  "cena": 3,
+  "titulo": "Man writing while standing (Unsplash).jpg",
+  "licenca": "CC0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Man_writing_while_standing_%28Unsplash%29.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Man_writing_while_standing_(Unsplash).jpg",
+  "foco_x": 0.8,
+  "foco_y": 0.5,
+  "largura": 0.28
+ },
+ {
+  "cena": 4,
+  "titulo": "A blister pack of Androcur 50mg tablets in Turkey (obverse).jpg",
+  "licenca": "CC0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/A_blister_pack_of_Androcur_50mg_tablets_in_Turkey_%28obverse%29.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:A_blister_pack_of_Androcur_50mg_tablets_in_Turkey_(obverse).jpg",
+  "foco_x": 0.5,
+  "foco_y": 0.5,
+  "largura": 0.75
+ },
+ {
+  "cena": 5,
+  "titulo": "Chairs in a meeting room (Unsplash).jpg",
+  "licenca": "CC0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Chairs_in_a_meeting_room_%28Unsplash%29.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Chairs_in_a_meeting_room_(Unsplash).jpg",
+  "foco_x": 0.58,
+  "foco_y": 0.5,
+  "largura": 0.375
+ },
+ {
+  "cena": 6,
+  "titulo": "Hands-coffee-smartphone-technology (23698591814).jpg",
+  "licenca": "CC0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Hands-coffee-smartphone-technology_%2823698591814%29.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Hands-coffee-smartphone-technology_(23698591814).jpg",
+  "foco_x": 0.4,
+  "foco_y": 0.5,
+  "largura": 0.375
+ }
+]

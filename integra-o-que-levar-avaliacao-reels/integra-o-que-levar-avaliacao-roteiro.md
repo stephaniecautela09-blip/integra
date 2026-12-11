@@ -1,4 +1,4 @@
-# Íntegra · Reels "O que levar para a avaliação" · rascunho para aprovação (aguardando as fotos)
+# Íntegra · Reels "O que levar para a avaliação" · rascunho para aprovação
 
 Formato "rosto + voz + animação". Feito em 11/12/2026 a partir do vídeo que o Dr. Gustavo gravou (chamada no corredor + leitura do Roteiro 5 no computador).
 
@@ -34,17 +34,17 @@ Nenhuma mudança troca o sentido nem fere regra do CFM. No fim, o "avalie" sai a
 
 ## 3. Roteiro cena por cena (tempos do áudio real)
 
-Fotos: ainda faltam (ver pendência 11). Sem rosto de paciente, sem cirurgia, ferida, sangue ou exame legível, sem marca de remédio.
+Fotos: reais, de uso livre (CC0), do Wikimedia Commons; lista com o link de cada uma na seção 8. Sem rosto, sem cirurgia, ferida, sangue ou exame legível, sem marca de remédio à vista.
 
 | Tempo | Fala | O que aparece na tela | Texto em destaque | Efeito sonoro |
 |---|---|---|---|---|
 | 0 a 4,27 s | "Uma consulta mais organizada começa antes de entrar no consultório." | Vídeo do Dr. Gustavo no corredor, entrando no consultório, como veio editado (com a legenda e a transição de luz dele) | CONSULTA ORGANIZADA (já veio no vídeo) | (o som do vídeo, como veio) |
-| 4,27 a 6,3 s | "Anote quando os sintomas começaram" | A luz da transição some e mostra a foto: mãos anotando num caderno sobre mesa de madeira. Aproximação leve. Sublinhado Argila em "começou" no "começaram" | Anote quando começou. | efeito-02-caneta-escrevendo |
-| 6,3 a 8,8 s | "e o que mudou na sua rotina." | Foto: pés subindo uma escada (sem rosto). No "mudou" surgem as etiquetas ANDAR · ESCADA · SONO | O que mudou na rotina. | — |
+| 4,27 a 6,3 s | "Anote quando os sintomas começaram" | A luz da transição some e mostra a foto: mão escrevendo num caderno, bem de perto. Aproximação leve. Sublinhado Argila em "começou" no "começaram" | Anote quando começou. | efeito-02-caneta-escrevendo |
+| 6,3 a 8,8 s | "e o que mudou na sua rotina." | Foto: um pé subindo a escada (só o tênis e a calça). No "mudou" surgem as etiquetas ANDAR · ESCADA · SONO | O que mudou na rotina. | — |
 | 8,8 a 11 s | "Leve informações relevantes do seu histórico" | Foto: mãos guardando papéis numa pasta (nada legível). Sublinhado Argila em "histórico" | O seu histórico. | efeito-01-transicao-papel |
-| 11 a 13,1 s | "e uma lista de medicamentos, se for o caso." | Foto: caixinhas de remédio sem marca e uma lista à mão ao lado. O selo Argila "SE FOR O CASO" surge com a fala | A lista de medicamentos. | efeito-02 baixo |
-| 13,1 a 15,9 s | "Não é necessário chegar com qualquer conclusão." | Foto: consultório calmo e vazio. Por cima, cartão Osso "O que levar." com os 4 itens marcados um a um; "Conclusão pronta" é riscada em Argila no "conclusão" e surge "não precisa" | O que levar. | efeito-03-check-suave (4 vezes), efeito-04-risco-caneta |
-| 15,9 a 18,2 s | "Entre em contato com a Íntegra Centro-Oeste." | Foto: mão segurando o celular (sem texto legível, sem logo de aplicativo). Sublinhado Argila em "equipe" no "contato" | Fale com a equipe. | — |
+| 11 a 13,1 s | "e uma lista de medicamentos, se for o caso." | Foto: cartela de comprimidos brancos sobre a mesa (sem nome de remédio à vista). Sublinhado Argila em "medicamentos" | A lista de medicamentos. | efeito-02 baixo |
+| 13,1 a 15,9 s | "Não é necessário chegar com qualquer conclusão." | Foto: sala clara e vazia, mesa com cadeiras perto da janela. Por cima, cartão Osso "O que levar." com os 4 itens marcados um a um; "Conclusão pronta" é riscada em Argila no "conclusão" e surge "não precisa" | O que levar. | efeito-03-check-suave (4 vezes), efeito-04-risco-caneta |
+| 15,9 a 18,2 s | "Entre em contato com a Íntegra Centro-Oeste." | Foto: mãos segurando o celular, de lado (a tela não aparece), com um café desfocado atrás. Sublinhado Argila em "equipe" no "contato" | Fale com a equipe. | — |
 | 18,2 a 23,6 s | "Antes de desistir, avalie reconstruir." | Degradê Petróleo → Grafite. O slogan aparece palavra por palavra com a fala; depois o nome "íntegra" (negativo) e, menor, "Dr. Gustavo Leão · Médico · CRM-GO 21577 · RQE 15981" | Antes de desistir, avalie reconstruir. | — |
 
 Entre as fotos, a troca é um esmaecer rápido. Cada foto tem um movimento leve (aproximação ou deslize) para não ficar parada.

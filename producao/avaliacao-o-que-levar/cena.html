@@ -33,7 +33,6 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--pet)
 .chips { display:flex; justify-content:center; gap:22px; }
 .chip { display:inline-flex; align-items:center; font-family:"Inter"; font-weight:600; font-size:30px; letter-spacing:0.16em;
   border:3px solid rgba(243,238,229,.75); color:var(--osso); background:rgba(18,64,60,.45); border-radius:60px; padding:14px 30px; }
-.chip.ac { border-color:var(--arg); background:var(--arg); color:var(--osso); }
 
 /* cena 5: cartão com o que levar e a "conclusão pronta" riscada */
 #s5card { position:absolute; left:100px; width:880px; top:520px; background:var(--osso); border-radius:36px; padding:54px 70px 50px;
@@ -91,8 +90,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--pet)
   <section class="cena" id="s4">
     <div class="fotobox"><img class="ft" src="img/fotos/cena-4.jpg"></div><div class="veu"></div>
     <div class="c rot" id="s4r" style="top:250px">E também</div>
-    <div class="c tit" id="s4t" style="top:305px">A lista de<br>medicamentos.</div>
-    <div class="c chips" id="s4chip" style="top:560px"><span class="chip ac">SE FOR O CASO</span></div>
+    <div class="c tit" id="s4t" style="top:305px">A lista de<br><span class="marca">medicamentos.<i id="s4m"></i></span></div>
   </section>
 
   <!-- 5 · o que levar: consultório calmo e o cartão com a conclusão riscada -->
@@ -232,7 +230,7 @@ async function render(t) {
 
   // 4 · lista de medicamentos
   ent($("s4r"), t, C[4] + 0.15, 0.5, 20); ent($("s4t"), t, C[4] + 0.22, 0.6);
-  pop($("s4chip").firstElementChild, t, W(33).i - 0.05, 0.45, 0.7);  // "se for o caso"
+  sublinha($("s4m"), t, W(32).i);  // "medicamentos"
 
   // 5 · cartão: o que levar e a conclusão riscada
   { const p = eo(prog(t, C[5] + 0.12, 0.5)); const cd = $("s5card");
