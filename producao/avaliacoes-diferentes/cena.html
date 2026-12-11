@@ -38,6 +38,10 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--pet)
 #legenda .w { display:inline-block; transform-origin:50% 80%; }
 #legenda .k { color:#B8734F; font-weight:700; }
 .pw { display:inline-block; }
+/* cena desenhada "Converse com o médico" (sem imagem real: ele não gravou essa parte) */
+#conversa { position:absolute; inset:0; opacity:0; }
+#conversa svg { position:absolute; left:0; top:0; overflow:visible; }
+.traco { fill:none; stroke-linecap:round; stroke-linejoin:round; }
 </style>
 </head>
 <body>
@@ -62,7 +66,23 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--pet)
   <div class="titulo" id="tE2"><div class="f">Comparar<br>casos</div></div>
   <div class="titulo" id="tE3"><div class="f">Conclusões<br><span class="pw" id="inad">inadequadas.</span></div></div>
   <div class="titulo" id="tF"><div class="f">Converse com<br>o <span class="arg">médico.</span></div></div>
-  <div class="abs" id="contato" style="left:0;right:0;top:1360px;text-align:center;opacity:0;z-index:6"><span class="contato">
+  <div id="conversa">
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+      <g id="balaoE">
+        <path id="bE" class="traco" pathLength="1" stroke="#F3EEE5" stroke-width="6" fill="rgba(243,238,229,0.05)"
+          d="M190 560 L610 560 Q650 560 650 600 L650 720 Q650 760 610 760 L300 760 L245 820 L255 760 L190 760 Q150 760 150 720 L150 600 Q150 560 190 560 Z"/>
+        <circle class="pontinho" cx="320" cy="660" r="15" fill="#F3EEE5"/><circle class="pontinho" cx="400" cy="660" r="15" fill="#F3EEE5"/><circle class="pontinho" cx="480" cy="660" r="15" fill="#F3EEE5"/>
+      </g>
+      <g id="balaoD">
+        <path id="bD" class="traco" pathLength="1" stroke="#DCCDB6" stroke-width="6" fill="rgba(220,205,182,0.05)"
+          d="M470 880 L890 880 Q930 880 930 920 L930 1040 Q930 1080 890 1080 L830 1080 L840 1140 L780 1080 L470 1080 Q430 1080 430 1040 L430 920 Q430 880 470 880 Z"/>
+        <path id="lD1" class="traco" pathLength="1" stroke="#DCCDB6" stroke-width="7" d="M490 950 L870 950"/>
+        <path id="lD2" class="traco" pathLength="1" stroke="#DCCDB6" stroke-width="7" d="M490 1010 L760 1010"/>
+      </g>
+    </svg>
+    <div class="abs i ar rot" id="entre" style="left:0;right:0;top:1222px;text-align:center;font-size:32px;opacity:0">Entre em contato</div>
+  </div>
+  <div class="abs" id="contato" style="left:0;right:0;top:1282px;text-align:center;opacity:0;z-index:6"><span class="contato">
     <svg width="48" height="48" viewBox="0 0 48 48"><path d="M8 10 L40 10 Q44 10 44 14 L44 32 Q44 36 40 36 L20 36 L11 43 L12 36 L8 36 Q4 36 4 32 L4 14 Q4 10 8 10 Z" fill="none" stroke="#F3EEE5" stroke-width="3.5" stroke-linejoin="round"/></svg>Íntegra Centro-Oeste</span></div>
 
   <!-- tela final -->
@@ -157,8 +177,9 @@ function render(t) {
 
   // quadro com as imagens
   const qs = CORTES.filter(c => c.tipo !== "painel");
-  const q0 = qs[0].t0;
-  quadro.style.opacity = t >= q0 && t < FIM ? 1 - prog(t, FIM - 0.25, 0.25) : 0;
+  const q0 = qs[0].t0, qFim = qs[qs.length - 1].t1;
+  { const q = eio(prog(t, qFim - 0.08, 0.32));
+    quadro.style.opacity = t >= q0 ? 1 - q : 0; quadro.style.transform = `scale(${1 - 0.04 * q})`; }
   qs.forEach(c => {
     const im = $("img-" + c.nome), ativo = t >= c.t0 && t < c.t1 + FADE;
     if (!ativo) { im.style.opacity = 0; return; }
@@ -184,9 +205,22 @@ function render(t) {
   titulo($("tE2"), t, C.laptop.t0, C.laptop.t1);
   titulo($("tE3"), t, C.duvida.t0, C.duvida.t1);
   $("inad").style.color = t >= W(46).i - 0.05 ? "#B8734F" : "#F3EEE5";
-  titulo($("tF"), t, C.gustavo1.t0, FIM);
-  { const p = eo(prog(t, W(51).i - 0.05, 0.45)), q = prog(t, FIM - 0.25, 0.25);
-    $("contato").style.opacity = Math.min(p, 1 - q); $("contato").style.transform = `translateY(${(1 - p) * 24}px) scale(${0.92 + 0.08 * p})`; }
+  // conversa desenhada: os balões se desenham com a fala e a chamada entra em "Entre em contato"
+  titulo($("tF"), t, qFim, FIM);
+  const sai = prog(t, FIM - 0.25, 0.25);
+  $("conversa").style.opacity = t >= qFim ? 1 - sai : 0;
+  const traco = (id, p) => { const el = $(id); el.style.strokeDasharray = 1; el.style.strokeDashoffset = 1 - eio(p); };
+  { const p = prog(t, W(47).i - 0.05, 0.75), f = eo(prog(t, W(47).i + 0.45, 0.3));
+    traco("bE", p); $("bE").style.fillOpacity = f;
+    $("balaoE").setAttribute("transform", `translate(0, ${(1 - eo(p)) * 24 + 4 * Math.sin(t * 1.6)})`);
+    document.querySelectorAll(".pontinho").forEach((c, k) => {
+      c.setAttribute("opacity", f); c.setAttribute("transform", `translate(0, ${-9 * Math.max(0, Math.sin(t * 3.6 - k * 0.9))})`); }); }
+  { const p = prog(t, W(50).i - 0.25, 0.75), f = eo(prog(t, W(50).i + 0.25, 0.3));
+    traco("bD", p); $("bD").style.fillOpacity = f; traco("lD1", prog(t, W(50).i + 0.3, 0.4)); traco("lD2", prog(t, W(50).i + 0.5, 0.4));
+    $("balaoD").setAttribute("transform", `translate(0, ${(1 - eo(p)) * 24 + 4 * Math.sin(t * 1.6 + 1.7)})`); }
+  { const p = eo(prog(t, W(51).i - 0.08, 0.4)); $("entre").style.opacity = p; $("entre").style.transform = `translateY(${(1 - p) * 16}px)`; }
+  { const p = eo(prog(t, W(51).i + 0.3, 0.5));
+    $("contato").style.opacity = Math.min(p, 1 - sai); $("contato").style.transform = `translateY(${(1 - p) * 24}px) scale(${0.92 + 0.08 * p})`; }
 
   // tela final
   $("final").style.opacity = eo(prog(t, FIM - 0.05, 0.45));

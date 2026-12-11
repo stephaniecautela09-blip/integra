@@ -94,21 +94,5 @@
   "tipo": "quadro",
   "quadros": 101,
   "fonte": "https://coverr.co/videos/old-man-using-his-mobile-phone-eujpecyog9"
- },
- {
-  "nome": "gustavo1",
-  "t0": 24.43,
-  "t1": 25.76,
-  "tipo": "rosto",
-  "quadros": 42,
-  "fonte": "gravação do Dr. Gustavo (vídeo da Iasmin)"
- },
- {
-  "nome": "gustavo2",
-  "t0": 25.76,
-  "t1": 28.0,
-  "tipo": "rosto",
-  "quadros": 69,
-  "fonte": "gravação do Dr. Gustavo (vídeo da Iasmin)"
  }
 ]
