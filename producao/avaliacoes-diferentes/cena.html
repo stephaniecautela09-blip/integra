@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Íntegra · Avaliações diferentes</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+:root { --pet:#12403C; --osso:#F3EEE5; --arg:#B8734F; --areia:#DCCDB6; --graf:#1D2321; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.palco { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.cena { position:absolute; inset:0; opacity:0; background:var(--pet); transform-origin:50% 45%; }
+.f { font-family:"Fraunces", serif; font-optical-sizing:auto; color:var(--osso); letter-spacing:-0.01em; }
+.i { font-family:"Inter", sans-serif; color:var(--osso); }
+.c { position:absolute; left:0; right:0; text-align:center; }
+.arg { color:var(--arg); }
+.ar { color:var(--areia); }
+.rot { text-transform:uppercase; letter-spacing:0.22em; font-weight:500; }
+svg { overflow:visible; }
+.linha { fill:none; stroke:var(--osso); stroke-width:6; stroke-linecap:round; stroke-linejoin:round; }
+.la { fill:none; stroke:var(--areia); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+.lg { fill:none; stroke:var(--arg); stroke-width:6; stroke-linecap:round; stroke-linejoin:round; }
+.pw { display:inline-block; transform-origin:50% 70%; }
+/* legenda palavra por palavra */
+#legenda { position:absolute; left:80px; right:80px; bottom:262px; display:flex; justify-content:center; }
+#legenda .caixa { display:inline-block; max-width:920px; text-align:center; font-family:"Inter"; font-weight:600;
+  font-size:54px; line-height:1.24; color:var(--osso); background:rgba(18,64,60,0.92); padding:16px 30px 18px;
+  border-radius:18px; box-shadow: 0 0 0 2px rgba(243,238,229,0.12); }
+#legenda .w { display:inline-block; transform-origin:50% 80%; }
+#legenda .k { color:#B8734F; font-weight:700; }
+.linhaLista { position:absolute; left:120px; display:flex; align-items:center; gap:44px; transform-origin:left center; }
+.linhaLista .txt { font-family:"Inter"; font-weight:600; font-size:62px; color:var(--osso); }
+.chip { display:inline-flex; align-items:center; gap:20px; font-family:"Inter"; font-weight:600; font-size:48px; color:var(--osso);
+  border:3px solid rgba(243,238,229,.75); border-radius:70px; padding:22px 40px; }
+</style>
+</head>
+<body>
+<div class="palco" id="palco">
+
+  <!-- 0 · rosto do Dr. Gustavo (vídeo editado pela Iasmin, com a legenda dela) -->
+  <section class="cena" id="s0" style="background:#000">
+    <img id="rosto" src="rosto/r0001.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;">
+  </section>
+
+  <!-- 1 · duas pernas iguais por fora, diferentes por dentro -->
+  <section class="cena" id="s1">
+    <div class="c f" id="s1t1" style="top:250px;font-size:100px;font-weight:450;line-height:1.08;">
+      <span class="pw" id="s1a">A aparência</span><br><span class="pw" id="s1b" style="font-size:82px">a descrição da dor</span></div>
+    <div class="c f" id="s1t2" style="top:250px;font-size:100px;font-weight:450;line-height:1.08;">não conta toda<br>a <span class="arg pw" id="s1hist" style="font-weight:600">história.</span></div>
+    <svg id="s1svg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">
+      <defs>
+        <clipPath id="scanE"><rect id="scanRectE" x="0" y="0" width="1080" height="0"/></clipPath>
+        <path id="perna" d="M70 0 C60 120 62 260 78 380 C84 420 60 450 52 520 C44 600 70 700 92 800 C98 840 80 880 86 905 C92 930 140 932 200 930 C250 928 282 924 284 908 C286 892 250 884 210 872 C170 860 150 840 140 800 C132 720 150 600 150 520 C150 470 162 430 160 400 C158 360 200 250 205 120 C207 70 205 30 200 0"/>
+        <g id="osso">
+          <path d="M150,50 C250,56 380,56 455,52 C485,50 500,32 528,30 C556,28 578,44 580,62 C582,72 578,80 572,84 C578,92 576,106 562,108 C548,110 536,100 526,96 C505,90 485,88 455,86 C380,82 250,82 150,88 C120,92 108,118 74,120 C46,122 26,110 24,94 C23,86 28,78 32,72 C28,66 23,58 24,50 C26,32 46,18 74,18 C108,18 120,46 150,50 Z"/>
+        </g>
+      </defs>
+      <!-- pernas: 300x1000 desenhadas em escala 0.85 -->
+      <g transform="translate(175,470) scale(0.85)"><use href="#perna" class="linha" id="pernaE" pathLength="1" style="stroke-width:7"/></g>
+      <g transform="translate(615,470) scale(0.85)"><use href="#perna" class="linha" id="pernaD" pathLength="1" style="stroke-width:7"/></g>
+      <!-- osso por dentro (revelado pela varredura) -->
+      <g clip-path="url(#scanE)">
+        <g transform="translate(305,820) rotate(90) scale(0.62) translate(-24,0)"><use href="#osso" class="la" style="stroke-width:7"/></g>
+        <path class="lg" d="M248 1010 L262 1000 L272 1014 L284 1004 L296 1016" transform="translate(0,0)"/>
+        <g transform="translate(745,820) rotate(90) scale(0.62) translate(-24,0)"><use href="#osso" class="la" style="stroke-width:7"/></g>
+        <rect x="694" y="930" width="22" height="150" rx="11" fill="rgba(18,64,60,.7)" stroke="var(--areia)" stroke-width="4"/>
+        <circle cx="705" cy="950" r="5" fill="var(--areia)"/><circle cx="705" cy="985" r="5" fill="var(--areia)"/><circle cx="705" cy="1025" r="5" fill="var(--areia)"/><circle cx="705" cy="1060" r="5" fill="var(--areia)"/>
+      </g>
+      <line id="scanLinha" x1="140" x2="940" y1="0" y2="0" stroke="var(--areia)" stroke-width="3" opacity="0"/>
+      <!-- dor no mesmo ponto -->
+      <g id="dores">
+        <circle id="dorE" cx="290" cy="815" r="14" fill="var(--arg)"/><circle id="haloE" cx="290" cy="815" r="30" fill="none" stroke="var(--arg)" stroke-width="4"/>
+        <circle id="dorD" cx="730" cy="815" r="14" fill="var(--arg)"/><circle id="haloD" cx="730" cy="815" r="30" fill="none" stroke="var(--arg)" stroke-width="4"/>
+      </g>
+      <!-- igual / diferente -->
+      <g id="igual" transform="translate(540,900)">
+        <path class="la" style="stroke-width:7" d="M-34 -14 L34 -14 M-34 14 L34 14"/>
+        <path id="corte" class="lg" pathLength="1" style="stroke-width:8" d="M22 -44 L-22 44"/>
+      </g>
+      <text x="300" y="1365" text-anchor="middle" font-family="Inter" font-weight="600" font-size="30" letter-spacing="6" fill="var(--areia)" id="rotE">PESSOA 1</text>
+      <text x="740" y="1365" text-anchor="middle" font-family="Inter" font-weight="600" font-size="30" letter-spacing="6" fill="var(--areia)" id="rotD">PESSOA 2</text>
+    </svg>
+  </section>
+
+  <!-- 2 · o que entra na avaliação (lista) -->
+  <section class="cena" id="s2">
+    <div class="c i ar rot" id="s2t" style="top:280px;font-size:38px;">O que pesa na avaliação</div>
+    <div class="linhaLista" id="L0" style="top:420px;">
+      <svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" class="la" style="stroke-width:3;opacity:.7"/>
+        <g transform="translate(10,10)"><path class="linha" style="stroke-width:5" d="M22 34 L50 34 L58 44 L98 44 L98 92 L22 92 Z"/><path class="linha" style="stroke-width:5" d="M36 62 L84 62 M36 76 L70 76"/></g></svg>
+      <div class="txt">Histórico</div></div>
+    <div class="linhaLista" id="L1" style="top:600px;">
+      <svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" class="la" style="stroke-width:3;opacity:.7"/>
+        <g transform="translate(10,10)"><circle class="linha" style="stroke-width:5" cx="60" cy="60" r="36"/><path class="linha" id="ponteiro" style="stroke-width:5" d="M60 60 L60 38 M60 60 L76 70"/></g></svg>
+      <div class="txt">Tempo de evolução</div></div>
+    <div class="linhaLista" id="L2" style="top:780px;">
+      <svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" class="la" style="stroke-width:3;opacity:.7"/>
+        <g transform="translate(10,10)"><path class="linha" style="stroke-width:5" d="M20 96 L44 96 L44 76 L64 76 L64 56 L84 56 L84 36 L100 36"/></g></svg>
+      <div class="txt">Limitações</div></div>
+    <div class="linhaLista" id="L3" style="top:960px;">
+      <svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" class="la" style="stroke-width:3;opacity:.7"/>
+        <g transform="translate(10,10)"><path class="linha" style="stroke-width:5" d="M38 52 C34 40 20 42 20 52 C20 58 26 60 28 60 C26 62 20 64 20 70 C20 80 34 82 38 70 L82 70 C86 82 100 80 100 70 C100 64 94 62 92 60 C94 60 100 58 100 52 C100 42 86 40 82 52 Z"/></g></svg>
+      <div class="txt">Anatomia</div></div>
+    <div class="linhaLista" id="L4" style="top:1140px;">
+      <svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" class="la" style="stroke-width:3;opacity:.7"/>
+        <g transform="translate(10,10)"><path class="linha" style="stroke-width:5" d="M36 100 L36 24 M36 28 C52 20 64 36 84 28 L84 60 C64 68 52 52 36 60"/></g></svg>
+      <div class="txt">Objetivos</div></div>
+    <div id="marca" style="position:absolute;left:84px;width:9px;height:120px;border-radius:5px;background:var(--arg);top:430px;"></div>
+  </section>
+
+  <!-- 3 · tudo converge na avaliação -->
+  <section class="cena" id="s3">
+    <div class="c i ar rot" id="s3t" style="top:280px;font-size:38px;">Influencia totalmente</div>
+    <svg id="s3svg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"></svg>
+    <div class="c f" id="s3w" style="top:940px;font-size:96px;font-weight:500;">avaliação.</div>
+  </section>
+
+  <!-- 4 · copiar a solução de outro caso -->
+  <section class="cena" id="s4">
+    <div class="c f" id="s4a" style="top:300px;font-size:96px;font-weight:450;">Copiar uma solução</div>
+    <div class="c f" id="s4b" style="top:300px;font-size:96px;font-weight:450;">Comparar casos</div>
+    <div class="c f" id="s4c" style="top:270px;font-size:88px;font-weight:450;line-height:1.08;">Conclusões<br><span class="arg" style="font-weight:600">inadequadas.</span></div>
+    <svg id="s4svg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">
+      <g id="ossoE" transform="translate(412.8,600) rotate(90) scale(1.2) translate(-24,0)"><use href="#osso" class="linha" style="stroke-width:5"/></g>
+      <g id="ossoD" transform="translate(832.8,600) rotate(90) scale(1.2) translate(-24,0)"><use href="#osso" class="linha" style="stroke-width:5"/></g>
+      <path class="la" d="M298 936 L312 948 L326 934 L342 950 L360 938"/>
+      <path class="la" id="fratD" d="M716 1112 L732 1128 L746 1120 L760 1140 L784 1150"/>
+      <circle id="alvo" cx="750" cy="1131" r="62" fill="none" stroke="var(--arg)" stroke-width="5" stroke-dasharray="14 12" opacity="0"/>
+      <g id="placaE">
+        <rect x="316" y="811" width="28" height="264" rx="14" fill="rgba(18,64,60,.55)" stroke="var(--osso)" stroke-width="5"/>
+        <circle cx="330" cy="841" r="6" fill="var(--osso)"/><circle cx="330" cy="901" r="6" fill="var(--osso)"/><circle cx="330" cy="985" r="6" fill="var(--osso)"/><circle cx="330" cy="1045" r="6" fill="var(--osso)"/>
+      </g>
+      <g id="copia" opacity="0">
+        <rect id="copiaR" x="316" y="811" width="28" height="264" rx="14" fill="rgba(18,64,60,.55)" stroke="var(--osso)" stroke-width="5" stroke-dasharray="16 12"/>
+        <g id="copiaP" fill="var(--osso)"><circle cx="330" cy="841" r="6"/><circle cx="330" cy="901" r="6"/><circle cx="330" cy="985" r="6"/><circle cx="330" cy="1045" r="6"/></g>
+      </g>
+      <g id="compara" transform="translate(540,900)" opacity="0">
+        <path class="la" style="stroke-width:7" d="M-34 -14 L34 -14 M-34 14 L34 14"/>
+        <text x="0" y="-50" text-anchor="middle" font-family="Fraunces" font-weight="500" font-size="76" fill="var(--areia)">?</text>
+      </g>
+      <text x="330" y="1350" text-anchor="middle" font-family="Inter" font-weight="600" font-size="30" letter-spacing="6" fill="var(--areia)">CASO 1</text>
+      <text x="750" y="1350" text-anchor="middle" font-family="Inter" font-weight="600" font-size="30" letter-spacing="6" fill="var(--areia)">CASO 2</text>
+    </svg>
+  </section>
+
+  <!-- 5 · converse com o médico -->
+  <section class="cena" id="s5">
+    <div class="c f" id="s5t" style="top:300px;font-size:104px;font-weight:450;line-height:1.06;">Converse com<br>o <span class="arg" style="font-weight:600">médico.</span></div>
+    <svg id="s5svg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">
+      <g id="balaoE">
+        <path class="linha" style="stroke-width:5" d="M200 700 L600 700 Q630 700 630 730 L630 850 Q630 880 600 880 L300 880 L250 930 L258 880 L200 880 Q170 880 170 850 L170 730 Q170 700 200 700 Z"/>
+        <circle class="pontinho" cx="330" cy="790" r="13" fill="var(--osso)"/><circle class="pontinho" cx="400" cy="790" r="13" fill="var(--osso)"/><circle class="pontinho" cx="470" cy="790" r="13" fill="var(--osso)"/>
+      </g>
+      <g id="balaoD">
+        <path class="la" style="stroke-width:5" d="M480 960 L880 960 Q910 960 910 990 L910 1110 Q910 1140 880 1140 L822 1140 L830 1190 L780 1140 L480 1140 Q450 1140 450 1110 L450 990 Q450 960 480 960 Z"/>
+        <path class="la" style="stroke-width:6" d="M510 1020 L850 1020 M510 1080 L760 1080"/>
+      </g>
+    </svg>
+    <div class="c i ar rot" id="s5r" style="top:1235px;font-size:32px;">Entre em contato</div>
+    <div class="c" id="s5chip" style="top:1300px;"><span class="chip">
+      <svg width="50" height="50" viewBox="0 0 48 48"><path class="linha" style="stroke-width:3.5" d="M8 10 L40 10 Q44 10 44 14 L44 32 Q44 36 40 36 L20 36 L11 43 L12 36 L8 36 Q4 36 4 32 L4 14 Q4 10 8 10 Z"/></svg>Íntegra Centro-Oeste</span></div>
+  </section>
+
+  <!-- 6 · tela final -->
+  <section class="cena" id="s6" style="background:linear-gradient(180deg, #12403C 0%, #1D2321 100%);">
+    <img id="s6logo" src="img/integra-nome-negativo-transparente.png" style="position:absolute;left:270px;top:560px;width:540px;height:auto;">
+    <div class="c f" id="s6s" style="top:880px;font-size:88px;font-weight:450;line-height:1.12;">
+      <span class="pw sw">Antes</span> <span class="pw sw">de</span> <span class="pw sw">desistir,</span><br>
+      <span class="pw sw">avalie</span> <span class="pw sw arg" style="font-weight:600">reconstruir.</span></div>
+    <div class="c i ar" id="s6cred" style="top:1430px;font-size:30px;font-weight:500;letter-spacing:0.04em;">Dr. Gustavo Leão · Médico · CRM-GO 21577 · RQE 15981</div>
+  </section>
+
+  <div id="legenda"></div>
+</div>
+
+<script>
+const TL = window.TL;
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const eio = x => { x = cl(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const back = x => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const prog = (t, t0, d) => cl((t - t0) / d);
+const W = k => TL.palavras[k];
+const B = k => TL.blocos[k];
+const ent = (el, t, t0, d = 0.6, dy = 34) => { const p = eo(prog(t, t0, d)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; return p; };
+const sai = (el, t, t0, d = 0.3) => { const q = eio(prog(t, t0, d)); el.style.opacity = Math.min(+el.style.opacity || 0, 1 - q); };
+const pop = (el, t, t0, d = 0.45, s0 = 0.6) => { const p = prog(t, t0, d); el.style.opacity = eo(p * 2.5); el.style.transform = `scale(${s0 + (1 - s0) * back(p)})`; };
+const traco = (el, p) => { el.style.strokeDasharray = 1; el.style.strokeDashoffset = 1 - p; };
+
+// palavra de cada momento
+const P = t => TL.palavras.findIndex(w => w.t === t);
+const iDor = P("dor"), iHist = P("história."), iDesc = P("descrição");
+const iTot = P("totalmente"), iAval = TL.palavras.findIndex((w, k) => w.t === "avaliação." && k > iTot);
+const iCop = P("Copiar"), iComp = P("comparar"), iLevar = P("levar"), iConc = P("conclusões");
+const iConv = P("Converse"), iEntre = P("Entre");
+const lista = ["Histórico,", "tempo", "limitações,", "anatomia", "objetivos"].map(P);
+
+// cena 3: ícones em pentágono ligados ao centro
+(function montarS3() {
+  const icones = [...document.querySelectorAll("#s2 .linhaLista svg g")].map(g => g.innerHTML);
+  const cx = 540, cy = 980, R = 390; let h = "";
+  icones.forEach((ic, k) => {
+    const a = (-90 + k * 72) * Math.PI / 180, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+    const x0 = cx + 235 * Math.cos(a), y0 = cy + 235 * Math.sin(a), x1 = cx + (R - 70) * Math.cos(a), y1 = cy + (R - 70) * Math.sin(a);
+    h += `<path class="la s3fio" pathLength="1" style="stroke-width:4" d="M${x1} ${y1} L${x0} ${y0}"/>`;
+    h += `<g class="s3ic" transform="translate(${x - 60},${y - 60})"><circle cx="60" cy="60" r="62" fill="var(--pet)" stroke="var(--areia)" stroke-width="3" opacity=".9"/><g transform="translate(0,0)">${ic}</g></g>`;
+  });
+  h += `<circle id="s3anel" cx="${cx}" cy="${cy}" r="225" fill="none" stroke="var(--osso)" stroke-width="5" pathLength="1"/>`;
+  h += `<path id="s3sub" class="lg" pathLength="1" style="stroke-width:7" d="M${cx - 170} ${cy + 70} L${cx + 170} ${cy + 70}"/>`;
+  $("s3svg").innerHTML = h;
+})();
+const s3fio = [...document.querySelectorAll(".s3fio")], s3ic = [...document.querySelectorAll(".s3ic")];
+const sw = [...document.querySelectorAll(".sw")];
+
+// legenda palavra por palavra
+let blocoAtual = -1;
+function legenda(t) {
+  const L = $("legenda"); let k = -1, a = 0;
+  TL.blocos.forEach((b, j) => {
+    const prox = TL.blocos[j + 1];
+    const fim = prox ? Math.min(prox.ini - 0.02, b.fim + 0.9) : Math.min(b.fim + 0.9, TL.cenas[6] - 0.05);
+    if (t >= b.ini - 0.06 && t < fim) { k = j; a = Math.min(prog(t, b.ini - 0.06, 0.1), 1 - prog(t, fim - 0.12, 0.12)); }
+  });
+  if (window.SEM_LEGENDA || k < 0) { L.innerHTML = ""; blocoAtual = -1; return; }
+  const b = TL.blocos[k];
+  if (k !== blocoAtual) {
+    let dentro = false, html = "";
+    b.texto.split(" ").forEach((tok, j) => {
+      const abre = tok.startsWith("*"), fecha = tok.replace(/[.,:]$/, "").endsWith("*");
+      if (abre) dentro = true;
+      html += `<span class="w${dentro ? " k" : ""}" data-i="${b.i0 + j}">${tok.replace(/\*/g, "")}</span> `;
+      if (fecha) dentro = false;
+    });
+    L.innerHTML = `<span class="caixa">${html.trim()}</span>`; blocoAtual = k;
+  }
+  L.style.opacity = a;
+  L.querySelectorAll(".w").forEach(s => {
+    const w = W(+s.dataset.i), dito = t >= w.i - 0.03;
+    s.style.opacity = dito ? 1 : 0.38;
+    const p = prog(t, w.i - 0.03, 0.2);
+    s.style.transform = dito && p < 1 ? `translateY(${-6 * Math.sin(Math.PI * p)}px) scale(${1 + 0.08 * Math.sin(Math.PI * p)})` : "none";
+  });
+}
+
+let quadroRosto = 1;
+function render(t) {
+  const C = TL.cenas;
+  // visibilidade das cenas (1 entra por cortina de baixo para cima; as outras por fusão)
+  C.forEach((c0, k) => {
+    const c1 = C[k + 1] ?? 1e9, el = $("s" + k);
+    let op, ty = 0, sc = 1;
+    if (k === 0) { op = t < c1 + 0.32 ? 1 : 0; }
+    else if (k === 1) {
+      const p = eio(prog(t, c0 - 0.14, 0.34)), q = eio(prog(t, c1, 0.32));
+      op = Math.min(p > 0 ? 1 : 0, 1 - q); el.style.clipPath = `inset(${(1 - p) * 100}% 0 0 0)`;
+      sc = 1 + 0.025 * cl((t - c0) / (c1 - c0)) - 0.04 * q;
+    } else {
+      const p = eo(prog(t, c0, 0.45)), q = eio(prog(t, c1, 0.32));
+      op = Math.min(p, 1 - q); ty = (1 - p) * 70;
+      sc = 1 + 0.025 * cl((t - c0) / Math.min(6, (C[k + 1] ?? TL.duracao) - c0)) - 0.04 * q;
+    }
+    el.style.opacity = op; el.style.visibility = op > 0 ? "visible" : "hidden";
+    if (k > 0) el.style.transform = `translateY(${ty}px) scale(${sc})`;
+  });
+
+  // 1 · pernas
+  { const tA = W(P("aparência")).i;
+    pop($("s1a"), t, tA - 0.05, 0.45, 0.85); pop($("s1b"), t, W(iDesc).i - 0.05, 0.45, 0.85);
+    const vira = W(iDor + 1).i - 0.1;                                  // "não"
+    $("s1t1").style.opacity = 1 - eio(prog(t, vira, 0.25));
+    $("s1t2").style.opacity = eo(prog(t, vira + 0.1, 0.35)); $("s1t2").style.transform = `translateY(${(1 - eo(prog(t, vira + 0.1, 0.35))) * 24}px)`;
+    pop($("s1hist"), t, W(iHist).i - 0.05, 0.45, 0.7);
+    traco($("pernaE"), eio(prog(t, C[1] + 0.05, 1.1))); traco($("pernaD"), eio(prog(t, C[1] + 0.15, 1.1)));
+    ["rotE", "rotD"].forEach(id => $(id).setAttribute("opacity", eo(prog(t, C[1] + 0.9, 0.5))));
+    $("igual").setAttribute("opacity", eo(prog(t, W(P("problema")).i, 0.4)));
+    traco($("corte"), eo(prog(t, W(iHist).i, 0.35)));
+    $("corte").style.opacity = prog(t, W(iHist).i, 0.05);
+    // dor pulsando no mesmo ponto
+    const pd = eo(prog(t, W(iDor).i - 0.1, 0.3)), ph = ((t - W(iDor).i) * 1.4) % 1;
+    ["E", "D"].forEach(s => { $("dor" + s).setAttribute("opacity", pd); $("dor" + s).setAttribute("r", 14 * (0.6 + 0.4 * back(prog(t, W(iDor).i - 0.1, 0.4))));
+      $("halo" + s).setAttribute("r", 16 + 34 * ph); $("halo" + s).setAttribute("opacity", t > W(iDor).i - 0.1 ? (1 - ph) * pd : 0); });
+    // varredura revela o osso por dentro
+    const t0 = W(iDor + 1).i, ps = eio(prog(t, t0, 1.0)), y = 560 + 620 * ps;
+    $("scanRectE").setAttribute("height", y); $("scanLinha").setAttribute("y1", y); $("scanLinha").setAttribute("y2", y);
+    $("scanLinha").setAttribute("opacity", ps > 0 && ps < 1 ? 0.8 : 0);
+  }
+
+  // 2 · lista
+  ent($("s2t"), t, C[2], 0.5);
+  lista.forEach((iw, k) => {
+    const r = $("L" + k), t0 = W(iw).i - 0.08, p = prog(t, t0, 0.5);
+    const ativo = t >= t0 && (k === 4 || t < W(lista[k + 1]).i - 0.08);
+    r.style.opacity = eo(p) * (ativo || t > W(lista[4]).f + 0.2 ? 1 : 0.45);
+    r.style.transform = `translateX(${(1 - back(p)) * 50}px) scale(${ativo ? 1.04 : 1})`;
+  });
+  { let k = 0; lista.forEach((iw, j) => { if (t >= W(iw).i - 0.08) k = j; });
+    const prev = Math.max(0, k - 1), tk = W(lista[k]).i - 0.08, y = 430 + 180 * (prev + (k - prev) * eio(prog(t, tk, 0.3)));
+    $("marca").style.top = y + "px"; $("marca").style.opacity = prog(t, W(lista[0]).i - 0.08, 0.3) * (1 - prog(t, W(lista[4]).f + 0.2, 0.3)); }
+  $("ponteiro").setAttribute("transform", `rotate(${t > W(lista[1]).i ? (t - W(lista[1]).i) * 260 : 0} 60 60)`);
+
+  // 3 · converge
+  ent($("s3t"), t, C[3] + 0.04, 0.5);
+  s3ic.forEach((g, k) => g.setAttribute("opacity", eo(prog(t, C[3] + 0.08 * k, 0.4))));
+  s3fio.forEach((f, k) => traco(f, eio(prog(t, W(iTot).i - 0.1 + 0.06 * k, 0.5))));
+  traco($("s3anel"), eio(prog(t, W(iTot).i + 0.2, 0.7)));
+  pop($("s3w"), t, W(iAval).i - 0.05, 0.5, 0.7);
+  traco($("s3sub"), eo(prog(t, W(iAval).i + 0.3, 0.4)));
+
+  // 4 · copiar a placa de um caso para o outro
+  { pop($("s4a"), t, W(iCop).i - 0.05, 0.45, 0.85);
+    const tb = W(iComp).i - 0.12, tc = W(iConc).i - 0.1;
+    $("s4a").style.opacity = Math.min(+$("s4a").style.opacity, 1 - eio(prog(t, tb - 0.15, 0.2)));
+    $("s4b").style.opacity = eo(prog(t, tb, 0.3)) * (1 - eio(prog(t, tc - 0.15, 0.2)));
+    $("s4c").style.opacity = eo(prog(t, tc, 0.35)); $("s4c").style.transform = `translateY(${(1 - eo(prog(t, tc, 0.35))) * 24}px)`;
+    $("ossoE").style.opacity = $("ossoD").style.opacity = eo(prog(t, C[4], 0.5));
+    // a cópia sai do caso 1, viaja e encaixa no mesmo ponto do caso 2
+    const tl = W(iCop).i + 0.25, viagem = eio(prog(t, tl + 0.5, 1.6)), sobe = eo(prog(t, tl, 0.4));
+    const pousa = eo(prog(t, W(iLevar).i, 0.35));
+    $("copia").setAttribute("opacity", sobe);
+    $("copia").setAttribute("transform", `translate(${420 * viagem + 18 * sobe * (1 - viagem)}, ${-30 * sobe * (1 - pousa)})`);
+    const errado = prog(t, W(iLevar).i + 0.2, 0.3);
+    $("copiaR").setAttribute("stroke", errado > 0.5 ? "var(--arg)" : "var(--osso)"); $("copiaP").setAttribute("fill", errado > 0.5 ? "var(--arg)" : "var(--osso)");
+    $("compara").setAttribute("opacity", eo(prog(t, tb, 0.35)) * (1 - prog(t, W(iLevar).i, 0.3)));
+    const pa = eo(prog(t, tc, 0.4)); $("alvo").setAttribute("opacity", pa);
+    $("alvo").setAttribute("r", 62 + 6 * Math.sin((t - tc) * 4) * pa); }
+
+  // 5 · conversa + contato
+  ent($("s5t"), t, W(iConv).i - 0.1, 0.5);
+  ent($("balaoE"), t, W(iConv).i + 0.05, 0.5, 30); ent($("balaoD"), t, W(iConv).i + 0.45, 0.5, 30);
+  document.querySelectorAll(".pontinho").forEach((c, k) => c.setAttribute("transform", `translate(0, ${-10 * Math.max(0, Math.sin((t * 5) - k * 0.9))})`));
+  ent($("s5r"), t, W(iEntre).i - 0.05, 0.4, 16);
+  pop($("s5chip"), t, W(iEntre).i + 0.35, 0.5, 0.7);
+
+  // 6 · final
+  ent($("s6logo"), t, C[6] + 0.1, 0.8, 20);
+  sw.forEach((s, j) => { const w = W(TL.slogan.i0 + j), p = prog(t, w.i - 0.06, 0.3);
+    s.style.opacity = 0.18 + 0.82 * eo(p); s.style.transform = `translateY(${(1 - eo(p)) * 12}px)`; });
+  $("s6s").style.opacity = eo(prog(t, C[6] + 0.05, 0.4));
+  ent($("s6cred"), t, C[6] + 0.6, 0.7, 12);
+
+  legenda(t);
+
+  // quadro do rosto
+  if (t < C[1] + 0.4) {
+    const q = Math.min(TL.quadros_rosto, Math.floor(t * 30 + 1e-6) + 1);
+    if (q !== quadroRosto) { quadroRosto = q; const img = $("rosto"); img.src = `rosto/r${String(q).padStart(4, "0")}.jpg`; return img.decode(); }
+  }
+}
+window.render = render;
+</script>
+</body>
+</html>
