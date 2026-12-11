@@ -1,0 +1,15 @@
+{
+  "inicio": 11.10,
+  "fim": 38.85,
+  "cenas": [
+    {"ini": 11.10, "arquivo": "", "ajuste": "caber", "pedido": "Raio-X da coxa com o implante de osteointegração (sem nome nem dado do paciente)", "credito": ""},
+    {"ini": 14.70, "arquivo": "", "ajuste": "caber", "pedido": "Foto do implante metálico (a peça), fundo neutro", "credito": ""},
+    {"ini": 17.20, "arquivo": "", "ajuste": "caber", "pedido": "Raio-X de perto: o implante dentro do osso", "credito": ""},
+    {"ini": 19.90, "arquivo": "", "ajuste": "cobrir", "pedido": "Perna com a prótese ligada ao implante, sem rosto", "credito": ""},
+    {"ini": 22.70, "arquivo": "", "ajuste": "cobrir", "pedido": "Prótese de encaixe tradicional (só a peça ou só a perna)", "credito": ""},
+    {"ini": 25.80, "arquivo": "", "ajuste": "cobrir", "pedido": "Encaixe tradicional de perto (o soquete da prótese)", "credito": ""},
+    {"ini": 29.40, "arquivo": "", "ajuste": "cobrir", "pedido": "Pessoa de costas caminhando com prótese (conforto)", "credito": ""},
+    {"ini": 32.40, "arquivo": "", "ajuste": "cobrir", "pedido": "Pessoa com prótese em pé, firme, ou subindo escada (estabilidade)", "credito": ""},
+    {"ini": 35.40, "arquivo": "", "ajuste": "cobrir", "pedido": "Pessoa com prótese no dia a dia, sem rosto (mobilidade e autonomia)", "credito": ""}
+  ]
+}

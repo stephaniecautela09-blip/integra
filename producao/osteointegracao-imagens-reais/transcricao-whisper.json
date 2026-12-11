@@ -1,0 +1,807 @@
+[
+ {
+  "ini": 0.0,
+  "fim": 6.36,
+  "texto": "Você sabia que depois da amputação é possível ainda se fazer uma cirurgia para poder conectar",
+  "palavras": [
+   {
+    "p": " Você",
+    "i": 0.0,
+    "f": 0.3
+   },
+   {
+    "p": " sabia",
+    "i": 0.3,
+    "f": 0.62
+   },
+   {
+    "p": " que",
+    "i": 0.62,
+    "f": 0.8
+   },
+   {
+    "p": " depois",
+    "i": 0.8,
+    "f": 1.14
+   },
+   {
+    "p": " da",
+    "i": 1.14,
+    "f": 1.26
+   },
+   {
+    "p": " amputação",
+    "i": 1.26,
+    "f": 1.94
+   },
+   {
+    "p": " é",
+    "i": 1.94,
+    "f": 2.26
+   },
+   {
+    "p": " possível",
+    "i": 2.26,
+    "f": 2.68
+   },
+   {
+    "p": " ainda",
+    "i": 2.68,
+    "f": 2.84
+   },
+   {
+    "p": " se",
+    "i": 2.84,
+    "f": 3.14
+   },
+   {
+    "p": " fazer",
+    "i": 3.14,
+    "f": 3.36
+   },
+   {
+    "p": " uma",
+    "i": 3.36,
+    "f": 3.66
+   },
+   {
+    "p": " cirurgia",
+    "i": 3.66,
+    "f": 4.7
+   },
+   {
+    "p": " para",
+    "i": 4.7,
+    "f": 5.04
+   },
+   {
+    "p": " poder",
+    "i": 5.04,
+    "f": 5.52
+   },
+   {
+    "p": " conectar",
+    "i": 5.52,
+    "f": 6.36
+   }
+  ]
+ },
+ {
+  "ini": 6.36,
+  "fim": 10.62,
+  "texto": "a prótese diretamente no osso sem a necessidade daquele encaixe tradicional?",
+  "palavras": [
+   {
+    "p": " a",
+    "i": 6.36,
+    "f": 6.58
+   },
+   {
+    "p": " prótese",
+    "i": 6.58,
+    "f": 6.82
+   },
+   {
+    "p": " diretamente",
+    "i": 6.82,
+    "f": 7.56
+   },
+   {
+    "p": " no",
+    "i": 7.56,
+    "f": 7.78
+   },
+   {
+    "p": " osso",
+    "i": 7.78,
+    "f": 8.1
+   },
+   {
+    "p": " sem",
+    "i": 8.1,
+    "f": 8.62
+   },
+   {
+    "p": " a",
+    "i": 8.62,
+    "f": 8.94
+   },
+   {
+    "p": " necessidade",
+    "i": 8.94,
+    "f": 9.36
+   },
+   {
+    "p": " daquele",
+    "i": 9.36,
+    "f": 9.76
+   },
+   {
+    "p": " encaixe",
+    "i": 9.76,
+    "f": 10.06
+   },
+   {
+    "p": " tradicional?",
+    "i": 10.06,
+    "f": 10.62
+   }
+  ]
+ },
+ {
+  "ini": 11.46,
+  "fim": 14.54,
+  "texto": "Essa técnica é chamada de osteointegração.",
+  "palavras": [
+   {
+    "p": " Essa",
+    "i": 11.46,
+    "f": 11.8
+   },
+   {
+    "p": " técnica",
+    "i": 11.8,
+    "f": 12.24
+   },
+   {
+    "p": " é",
+    "i": 12.24,
+    "f": 12.5
+   },
+   {
+    "p": " chamada",
+    "i": 12.5,
+    "f": 13.14
+   },
+   {
+    "p": " de",
+    "i": 13.14,
+    "f": 13.38
+   },
+   {
+    "p": " osteointegração.",
+    "i": 13.38,
+    "f": 14.54
+   }
+  ]
+ },
+ {
+  "ini": 14.86,
+  "fim": 19.92,
+  "texto": "Por meio de um implante metálico que é integrado diretamente ao osso, nós conseguimos",
+  "palavras": [
+   {
+    "p": " Por",
+    "i": 14.86,
+    "f": 14.9
+   },
+   {
+    "p": " meio",
+    "i": 14.9,
+    "f": 15.16
+   },
+   {
+    "p": " de",
+    "i": 15.16,
+    "f": 15.28
+   },
+   {
+    "p": " um",
+    "i": 15.28,
+    "f": 15.46
+   },
+   {
+    "p": " implante",
+    "i": 15.46,
+    "f": 15.86
+   },
+   {
+    "p": " metálico",
+    "i": 15.86,
+    "f": 16.8
+   },
+   {
+    "p": " que",
+    "i": 16.8,
+    "f": 16.94
+   },
+   {
+    "p": " é",
+    "i": 16.94,
+    "f": 17.22
+   },
+   {
+    "p": " integrado",
+    "i": 17.22,
+    "f": 17.52
+   },
+   {
+    "p": " diretamente",
+    "i": 17.52,
+    "f": 18.22
+   },
+   {
+    "p": " ao",
+    "i": 18.22,
+    "f": 18.4
+   },
+   {
+    "p": " osso,",
+    "i": 18.4,
+    "f": 19.06
+   },
+   {
+    "p": " nós",
+    "i": 19.34,
+    "f": 19.52
+   },
+   {
+    "p": " conseguimos",
+    "i": 19.52,
+    "f": 19.92
+   }
+  ]
+ },
+ {
+  "ini": 19.92,
+  "fim": 22.22,
+  "texto": "conectar a prótese ao esqueleto do paciente.",
+  "palavras": [
+   {
+    "p": " conectar",
+    "i": 19.92,
+    "f": 20.54
+   },
+   {
+    "p": " a",
+    "i": 20.54,
+    "f": 20.64
+   },
+   {
+    "p": " prótese",
+    "i": 20.64,
+    "f": 20.9
+   },
+   {
+    "p": " ao",
+    "i": 20.9,
+    "f": 21.08
+   },
+   {
+    "p": " esqueleto",
+    "i": 21.08,
+    "f": 21.48
+   },
+   {
+    "p": " do",
+    "i": 21.48,
+    "f": 21.68
+   },
+   {
+    "p": " paciente.",
+    "i": 21.68,
+    "f": 22.22
+   }
+  ]
+ },
+ {
+  "ini": 22.84,
+  "fim": 27.68,
+  "texto": "Em alguns casos selecionados em que o paciente enfrenta dificuldades com a prótese",
+  "palavras": [
+   {
+    "p": " Em",
+    "i": 22.84,
+    "f": 23.14
+   },
+   {
+    "p": " alguns",
+    "i": 23.14,
+    "f": 23.38
+   },
+   {
+    "p": " casos",
+    "i": 23.38,
+    "f": 23.72
+   },
+   {
+    "p": " selecionados",
+    "i": 23.72,
+    "f": 24.52
+   },
+   {
+    "p": " em",
+    "i": 24.52,
+    "f": 24.66
+   },
+   {
+    "p": " que",
+    "i": 24.66,
+    "f": 24.76
+   },
+   {
+    "p": " o",
+    "i": 24.76,
+    "f": 24.92
+   },
+   {
+    "p": " paciente",
+    "i": 24.92,
+    "f": 25.24
+   },
+   {
+    "p": " enfrenta",
+    "i": 25.24,
+    "f": 25.76
+   },
+   {
+    "p": " dificuldades",
+    "i": 25.76,
+    "f": 26.56
+   },
+   {
+    "p": " com",
+    "i": 26.56,
+    "f": 26.82
+   },
+   {
+    "p": " a",
+    "i": 26.82,
+    "f": 27.0
+   },
+   {
+    "p": " prótese",
+    "i": 27.0,
+    "f": 27.68
+   }
+  ]
+ },
+ {
+  "ini": 27.68,
+  "fim": 35.1,
+  "texto": "de encaixe tradicional, essa tecnologia pode proporcionar um maior conforto, mais estabilidade,",
+  "palavras": [
+   {
+    "p": " de",
+    "i": 27.68,
+    "f": 27.9
+   },
+   {
+    "p": " encaixe",
+    "i": 27.9,
+    "f": 28.3
+   },
+   {
+    "p": " tradicional,",
+    "i": 28.3,
+    "f": 29.06
+   },
+   {
+    "p": " essa",
+    "i": 30.04,
+    "f": 30.12
+   },
+   {
+    "p": " tecnologia",
+    "i": 30.12,
+    "f": 30.88
+   },
+   {
+    "p": " pode",
+    "i": 30.88,
+    "f": 31.36
+   },
+   {
+    "p": " proporcionar",
+    "i": 31.36,
+    "f": 32.08
+   },
+   {
+    "p": " um",
+    "i": 32.08,
+    "f": 32.32
+   },
+   {
+    "p": " maior",
+    "i": 32.32,
+    "f": 32.56
+   },
+   {
+    "p": " conforto,",
+    "i": 32.56,
+    "f": 33.7
+   },
+   {
+    "p": " mais",
+    "i": 34.02,
+    "f": 34.24
+   },
+   {
+    "p": " estabilidade,",
+    "i": 34.24,
+    "f": 35.1
+   }
+  ]
+ },
+ {
+  "ini": 35.46,
+  "fim": 38.84,
+  "texto": "mobilidade e principalmente autonomia para o paciente.",
+  "palavras": [
+   {
+    "p": " mobilidade",
+    "i": 35.46,
+    "f": 36.1
+   },
+   {
+    "p": " e",
+    "i": 36.1,
+    "f": 36.56
+   },
+   {
+    "p": " principalmente",
+    "i": 36.56,
+    "f": 37.24
+   },
+   {
+    "p": " autonomia",
+    "i": 37.24,
+    "f": 38.04
+   },
+   {
+    "p": " para",
+    "i": 38.04,
+    "f": 38.22
+   },
+   {
+    "p": " o",
+    "i": 38.22,
+    "f": 38.32
+   },
+   {
+    "p": " paciente.",
+    "i": 38.32,
+    "f": 38.84
+   }
+  ]
+ },
+ {
+  "ini": 39.06,
+  "fim": 42.3,
+  "texto": "Mas atenção, essa técnica não é indicada para todos.",
+  "palavras": [
+   {
+    "p": " Mas",
+    "i": 39.06,
+    "f": 39.28
+   },
+   {
+    "p": " atenção,",
+    "i": 39.28,
+    "f": 39.82
+   },
+   {
+    "p": " essa",
+    "i": 40.22,
+    "f": 40.4
+   },
+   {
+    "p": " técnica",
+    "i": 40.4,
+    "f": 40.92
+   },
+   {
+    "p": " não",
+    "i": 40.92,
+    "f": 41.26
+   },
+   {
+    "p": " é",
+    "i": 41.26,
+    "f": 41.36
+   },
+   {
+    "p": " indicada",
+    "i": 41.36,
+    "f": 41.7
+   },
+   {
+    "p": " para",
+    "i": 41.7,
+    "f": 41.98
+   },
+   {
+    "p": " todos.",
+    "i": 41.98,
+    "f": 42.3
+   }
+  ]
+ },
+ {
+  "ini": 42.56,
+  "fim": 46.4,
+  "texto": "Existem alguns riscos, como infecção e a recuperação exigem um acompanhamento",
+  "palavras": [
+   {
+    "p": " Existem",
+    "i": 42.56,
+    "f": 42.8
+   },
+   {
+    "p": " alguns",
+    "i": 42.8,
+    "f": 43.14
+   },
+   {
+    "p": " riscos,",
+    "i": 43.14,
+    "f": 43.54
+   },
+   {
+    "p": " como",
+    "i": 43.64,
+    "f": 43.78
+   },
+   {
+    "p": " infecção",
+    "i": 43.78,
+    "f": 44.46
+   },
+   {
+    "p": " e",
+    "i": 44.46,
+    "f": 44.7
+   },
+   {
+    "p": " a",
+    "i": 44.7,
+    "f": 44.88
+   },
+   {
+    "p": " recuperação",
+    "i": 44.88,
+    "f": 45.36
+   },
+   {
+    "p": " exigem",
+    "i": 45.36,
+    "f": 45.62
+   },
+   {
+    "p": " um",
+    "i": 45.62,
+    "f": 45.84
+   },
+   {
+    "p": " acompanhamento",
+    "i": 45.84,
+    "f": 46.4
+   }
+  ]
+ },
+ {
+  "ini": 46.4,
+  "fim": 48.3,
+  "texto": "de perto por um especialista.",
+  "palavras": [
+   {
+    "p": " de",
+    "i": 46.4,
+    "f": 46.8
+   },
+   {
+    "p": " perto",
+    "i": 46.8,
+    "f": 47.18
+   },
+   {
+    "p": " por",
+    "i": 47.18,
+    "f": 47.46
+   },
+   {
+    "p": " um",
+    "i": 47.46,
+    "f": 47.64
+   },
+   {
+    "p": " especialista.",
+    "i": 47.64,
+    "f": 48.3
+   }
+  ]
+ },
+ {
+  "ini": 48.5,
+  "fim": 53.26,
+  "texto": "Lembrem-se que a amputação não encerra as possibilidades de reconstrução e reabilitação",
+  "palavras": [
+   {
+    "p": " Lembrem",
+    "i": 48.5,
+    "f": 48.86
+   },
+   {
+    "p": "-se",
+    "i": 48.86,
+    "f": 48.96
+   },
+   {
+    "p": " que",
+    "i": 48.96,
+    "f": 49.06
+   },
+   {
+    "p": " a",
+    "i": 49.06,
+    "f": 49.12
+   },
+   {
+    "p": " amputação",
+    "i": 49.12,
+    "f": 49.6
+   },
+   {
+    "p": " não",
+    "i": 49.6,
+    "f": 49.92
+   },
+   {
+    "p": " encerra",
+    "i": 49.92,
+    "f": 50.2
+   },
+   {
+    "p": " as",
+    "i": 50.2,
+    "f": 50.36
+   },
+   {
+    "p": " possibilidades",
+    "i": 50.36,
+    "f": 51.02
+   },
+   {
+    "p": " de",
+    "i": 51.02,
+    "f": 51.44
+   },
+   {
+    "p": " reconstrução",
+    "i": 51.44,
+    "f": 52.2
+   },
+   {
+    "p": " e",
+    "i": 52.2,
+    "f": 52.5
+   },
+   {
+    "p": " reabilitação",
+    "i": 52.5,
+    "f": 53.26
+   }
+  ]
+ },
+ {
+  "ini": 53.26,
+  "fim": 53.68,
+  "texto": "funcional.",
+  "palavras": [
+   {
+    "p": " funcional.",
+    "i": 53.26,
+    "f": 53.68
+   }
+  ]
+ },
+ {
+  "ini": 53.68,
+  "fim": 57.2,
+  "texto": "Conhece alguém que enfrenta dificuldades com osso de prótese?",
+  "palavras": [
+   {
+    "p": " Conhece",
+    "i": 53.68,
+    "f": 54.28
+   },
+   {
+    "p": " alguém",
+    "i": 54.28,
+    "f": 54.5
+   },
+   {
+    "p": " que",
+    "i": 54.5,
+    "f": 54.72
+   },
+   {
+    "p": " enfrenta",
+    "i": 54.72,
+    "f": 55.12
+   },
+   {
+    "p": " dificuldades",
+    "i": 55.12,
+    "f": 55.96
+   },
+   {
+    "p": " com",
+    "i": 55.96,
+    "f": 56.14
+   },
+   {
+    "p": " osso",
+    "i": 56.14,
+    "f": 56.46
+   },
+   {
+    "p": " de",
+    "i": 56.46,
+    "f": 56.56
+   },
+   {
+    "p": " prótese?",
+    "i": 56.56,
+    "f": 57.2
+   }
+  ]
+ },
+ {
+  "ini": 57.52,
+  "fim": 59.02,
+  "texto": "Compartilha esse vídeo com essa pessoa.",
+  "palavras": [
+   {
+    "p": " Compartilha",
+    "i": 57.52,
+    "f": 57.92
+   },
+   {
+    "p": " esse",
+    "i": 57.92,
+    "f": 58.06
+   },
+   {
+    "p": " vídeo",
+    "i": 58.06,
+    "f": 58.3
+   },
+   {
+    "p": " com",
+    "i": 58.3,
+    "f": 58.5
+   },
+   {
+    "p": " essa",
+    "i": 58.5,
+    "f": 58.62
+   },
+   {
+    "p": " pessoa.",
+    "i": 58.62,
+    "f": 59.02
+   }
+  ]
+ }
+]
