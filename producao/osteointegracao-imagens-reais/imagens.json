@@ -4,14 +4,14 @@
   "identificacao": { "ini": 51.2, "fim": 59.0, "nome": "Dr. Gustavo Leão", "linha": "Médico · CRM-GO 21577 · RQE 15981" },
   "destaques": ["osteointegração", "esqueleto", "conforto", "estabilidade", "mobilidade", "autonomia"],
   "cenas": [
-    {"ini": 11.10, "arquivo": "01-raiox-femur-implante.jpg", "fala": "Essa técnica é chamada de osteointegração", "credito": "Imagem ilustrativa · Kang et al., Skeletal Radiology, 2023 · CC BY 4.0"},
-    {"ini": 14.80, "arquivo": "02-implantes-metalicos.jpg", "fala": "Por meio de um implante metálico", "credito": "Imagem ilustrativa · Kang et al., Skeletal Radiology, 2023 · CC BY 4.0 (adaptada)"},
-    {"ini": 17.10, "arquivo": "03-raiox-braco-implante.jpg", "fala": "que é integrado diretamente ao osso", "credito": "Imagem ilustrativa · Bates et al., 2020 · Dep. de Defesa dos EUA · domínio público"},
-    {"ini": 19.25, "arquivo": "04-raiox-perna-inteira-protese.jpg", "fala": "conectar a prótese ao esqueleto do paciente", "credito": "Imagem ilustrativa · Kang et al., Skeletal Radiology, 2023 · CC BY 4.0"},
-    {"ini": 22.70, "arquivo": "05b-encaixe-de-perto.jpg", "fala": "Em alguns casos selecionados em que o paciente enfrenta dificuldades", "credito": "Imagem ilustrativa · Foto: Nadya Peek · CC BY 2.0"},
-    {"ini": 26.45, "arquivo": "06-encaixe-tradicional-braco.jpg", "fala": "com a prótese de encaixe tradicional", "credito": "Imagem ilustrativa · Bates et al., 2020 · Dep. de Defesa dos EUA · domínio público"},
-    {"ini": 29.90, "arquivo": "07-braco-protese-no-osso.jpg", "fala": "essa tecnologia pode proporcionar", "credito": "Imagem ilustrativa · Bates et al., 2020 · Dep. de Defesa dos EUA · domínio público"},
-    {"ini": 32.20, "arquivo": "08-perna-protese-no-osso.jpg", "fala": "um maior conforto, mais estabilidade, mobilidade", "credito": "Imagem ilustrativa · Kang et al., Skeletal Radiology, 2023 · CC BY 4.0"},
-    {"ini": 36.45, "arquivo": "09-autonomia-amarrando-tenis.jpg", "fala": "e principalmente autonomia para o paciente", "credito": "Imagem ilustrativa · Foto: Chona Kasinger / Disabled And Here · CC BY 4.0"}
+    {"ini": 11.10, "arquivo": "01-raiox-femur-implante.jpg", "fala": "Essa técnica é chamada de osteointegração", "fonte": "Kang et al., Skeletal Radiology, 2023 · CC BY 4.0"},
+    {"ini": 14.80, "arquivo": "02-implantes-metalicos.jpg", "fala": "Por meio de um implante metálico", "fonte": "Kang et al., Skeletal Radiology, 2023 · CC BY 4.0 (adaptada)"},
+    {"ini": 17.10, "arquivo": "03-raiox-braco-implante.jpg", "fala": "que é integrado diretamente ao osso", "fonte": "Bates et al., 2020 · Dep. de Defesa dos EUA · domínio público"},
+    {"ini": 19.25, "arquivo": "04-raiox-perna-inteira-protese.jpg", "fala": "conectar a prótese ao esqueleto do paciente", "fonte": "Kang et al., Skeletal Radiology, 2023 · CC BY 4.0"},
+    {"ini": 22.70, "arquivo": "05b-encaixe-de-perto.jpg", "fala": "Em alguns casos selecionados em que o paciente enfrenta dificuldades", "fonte": "Foto: Nadya Peek · CC BY 2.0"},
+    {"ini": 26.45, "arquivo": "06-encaixe-tradicional-braco.jpg", "fala": "com a prótese de encaixe tradicional", "fonte": "Bates et al., 2020 · Dep. de Defesa dos EUA · domínio público"},
+    {"ini": 29.90, "arquivo": "07-braco-protese-no-osso.jpg", "fala": "essa tecnologia pode proporcionar", "fonte": "Bates et al., 2020 · Dep. de Defesa dos EUA · domínio público"},
+    {"ini": 32.20, "arquivo": "08-perna-protese-no-osso.jpg", "fala": "um maior conforto, mais estabilidade, mobilidade", "fonte": "Kang et al., Skeletal Radiology, 2023 · CC BY 4.0"},
+    {"ini": 36.45, "arquivo": "09-autonomia-amarrando-tenis.jpg", "fala": "e principalmente autonomia para o paciente", "fonte": "Foto: Chona Kasinger / Disabled And Here · CC BY 4.0"}
   ]
 }

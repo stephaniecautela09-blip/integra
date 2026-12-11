@@ -7,7 +7,7 @@ Vídeo: `integra-osteointegracao-reels.mp4` (9:16, 59,5 s, áudio original da Ia
 - **Igual ao original:** começo, fim, áudio, legendas das partes de rosto e logo.
 - **Trecho de 11,1 s a 38,8 s:** saiu ele no computador com a foto de cirurgia na TV. Entraram 9 imagens reais de osteointegração, com legenda queimada no mesmo estilo e as palavras-chave em destaque.
 - **Fim (51 s até a tela preta):** entrou a identificação "Dr. Gustavo Leão · Médico · CRM-GO 21577 · RQE 15981", que o CFM exige e que faltava.
-- **Selo "Imagem ilustrativa" com crédito:** cada imagem tem o selo e o crédito no canto. Nenhuma delas é paciente da Íntegra.
+- **Sem selo nem crédito na tela:** as imagens entram limpas. O crédito vai só na legenda do post, porque as licenças exigem que ele apareça em algum lugar.
 
 ## Legenda do post
 
@@ -24,7 +24,7 @@ Antes de desistir, avalie reconstruir.
 Dr. Gustavo Leão · Médico · CRM-GO 21577 · RQE 15981
 Íntegra Centro-Oeste
 
-Imagens ilustrativas de publicações científicas abertas, não são pacientes da Íntegra:
+Imagens:
 - Kang N. et al., Skeletal Radiology, 2023 (CC BY 4.0, recortadas).
 - Bates T. J., Fergason J. R. e Pierrie S. N., Current Reviews in Musculoskeletal Medicine, 2020 (Departamento de Defesa dos EUA, domínio público).
 - Nadya Peek (CC BY 2.0).
