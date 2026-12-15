@@ -5,7 +5,6 @@
 - **Locução:** ElevenLabs, voz Davi Andrei.
 - **Chamada única:** "Compartilhe antes da virada."
 - **Data no planejamento:** 29/12 (terça), Reels 9, "Antes de soltar fogos, veja isto".
-- **Selfie do Dr. Gustavo (Visita 3):** é opcional. Se ele gravar, a selfie entra no lugar da cena 1 e da tela final, com as mesmas falas. O resto do vídeo continua igual.
 
 ## Cena a cena
 
@@ -19,12 +18,6 @@
 | **4 · Resultado e chamada** | 21,5 a 29,7 s | 1) Pai, mãe e filho de branco, de mãos dadas, de costas, na calçada, olhando os fogos de longe.<br>2) Duas mãos abertas para o céu cheio de fogos.<br>3) Tela final verde-petróleo com o logo. | "Nunca segure na mão. Criança, sempre longe. Comece o ano novo com as duas mãos. Compartilhe antes da virada." | DUAS REGRAS: Na mão, nunca. / Criança, sempre longe.<br>→ Comece o ano / com as duas mãos.<br>→ **Compartilhe antes da virada.** + logo + "Antes de desistir, avalie reconstruir." + Dr. Gustavo Leão · Médico ortopedista · CRM-GO 21577 · RQE 15981 |
 
 Sobre os tempos pedidos: o gancho ficou com 2,5 s e a cena 2 vai até 9,2 s. A cena 3 tem as 3 tomadas e vai até 21,5 s. A cena 4 começa em 21,5 s, perto dos 22 s pedidos, e o vídeo fecha em 29,7 s. A imagem muda a cada 2 a 3 s.
-
-## Se o Dr. Gustavo gravar a selfie (Visita 3)
-
-- **Cena 1:** ele, olhando para a câmera, numa só frase e com energia: "Compartilhe antes da virada." Se quiser usar a abertura do doc de roteiros, ela é: "Antes de você soltar fogos no réveillon, me dá vinte segundos".
-- **Fim:** ele repete "Compartilhe antes da virada." antes da tela final.
-- **Iasmin:** mantém as cenas 2 e 3 do vídeo pronto e cola a selfie no começo e no fim. Se tiver a captura da matéria, ela pode entrar no lugar do cartão da tomada 1, com o crédito na descrição.
 
 ## Locução (texto limpo, como foi gerado)
 
@@ -57,7 +50,6 @@ Comece o ano novo com as duas mãos. Compartilhe antes da virada.
 
 ## [CONFERIR]
 
-- **Validação do Dr. Gustavo** antes de postar, principalmente da frase "pode causar fraturas e até amputações" e das duas regras.
 - **RQE 15981:** está na tela final e na legenda, como nos vídeos anteriores. Falta a clínica confirmar o RQE antes de usar a palavra "especialista" (ela não aparece neste vídeo).
 - **Matérias da SBCM:** as páginas das reportagens não abriram daqui. As frases do vídeo vieram dos resumos da busca, sem número e sem citação literal. Vale a Iasmin abrir os links abaixo antes de postar.
 - **Falta o arquivo 04-calendario de dezembro** na pasta do projeto (só tem o de novembro). Usei o doc "Íntegra · Roteiros de dezembro" e a planilha "Planejamento Íntegra · Dezembro 2026".
