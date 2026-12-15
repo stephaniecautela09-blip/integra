@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Íntegra · Osso da criança</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+:root { --pet:#12403C; --osso:#F3EEE5; --arg:#B8734F; --areia:#DCCDB6; --graf:#1D2321; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.palco { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.cena { position:absolute; inset:0; opacity:0; overflow:hidden; background:var(--pet); }
+.kb { position:absolute; inset:0; will-change:transform; }
+.kb img { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+.kb svg { position:absolute; left:0; top:0; overflow:visible; }
+.f { font-family:"Fraunces", serif; font-optical-sizing:auto; color:var(--osso); letter-spacing:-0.012em; }
+.i { font-family:"Inter", sans-serif; color:var(--osso); }
+.c { position:absolute; left:0; right:0; text-align:center; }
+.ov { position:absolute; opacity:0; }
+.sombra { text-shadow: 0 3px 26px rgba(10,30,28,.55), 0 1px 3px rgba(10,30,28,.4); }
+.rot { text-transform:uppercase; letter-spacing:0.26em; font-weight:600; }
+.pw { display:inline-block; transform-origin:50% 75%; }
+.it { font-style:italic; font-weight:400; }
+.chip { display:inline-block; font-family:"Inter"; font-weight:600; color:var(--osso); background:rgba(18,64,60,.9);
+  border-radius:16px; padding:14px 30px 16px 26px; border-left:8px solid var(--arg); }
+#vtop { position:absolute; left:0; top:0; width:1080px; height:860px; opacity:0;
+  background:linear-gradient(to bottom, rgba(18,64,60,.82) 0%, rgba(18,64,60,.55) 38%, rgba(18,64,60,0) 100%); }
+#vbot { position:absolute; left:0; bottom:0; width:1080px; height:900px;
+  background:linear-gradient(to top, rgba(18,64,60,.86) 0%, rgba(18,64,60,.5) 40%, rgba(18,64,60,0) 100%); }
+/* legenda palavra por palavra */
+#legenda { position:absolute; left:80px; right:80px; bottom:262px; display:flex; justify-content:center; }
+#legenda .caixa { display:inline-block; max-width:920px; text-align:center; font-family:"Inter"; font-weight:600;
+  font-size:52px; line-height:1.26; color:var(--osso); background:rgba(18,64,60,0.9); padding:16px 30px 18px;
+  border-radius:18px; box-shadow: 0 0 0 2px rgba(243,238,229,0.12); word-spacing:5px; }
+#legenda .w { display:inline-block; transform-origin:50% 80%; }
+#legenda .k { color:#B8734F; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="palco" id="palco">
+
+  <!-- Cena 1 · gancho -->
+  <section class="cena" id="s0"><div class="kb"><img src="img/01-pula-pula.jpg"></div></section>
+  <!-- Cena 2 · a situação -->
+  <section class="cena" id="s1"><div class="kb"><img src="img/02-caiu.jpg"></div></section>
+  <section class="cena" id="s2"><div class="kb"><img src="img/03-voltou-a-brincar.jpg"></div></section>
+  <section class="cena" id="s3"><div class="kb"><img src="img/04-maos-no-braco.jpg"></div></section>
+  <!-- Cena 3 · como funciona (3 tomadas) -->
+  <section class="cena" id="s4"><div class="kb"><img src="img/05-galho-verde.jpg"></div></section>
+  <section class="cena" id="s5"><div class="kb"><img id="s5img" src="img/06-joelhos.jpg">
+    <svg id="ossos" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <defs><filter id="brilho" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+      <g id="ossoG" transform="translate(18,-40)">
+        <path class="osL" pathLength="1" d="M310,600 L310,800 C310,840 262,860 262,905 C262,945 285,968 305,966 C322,964 332,950 345,940 C358,950 368,964 385,966 C405,968 430,945 430,905 C430,860 380,840 380,800 L380,600"/>
+        <path class="osL" pathLength="1" d="M265,1000 C265,988 290,985 320,990 C335,993 355,993 370,990 C400,985 425,988 425,1000 C425,1040 380,1060 378,1110 L372,1480 L318,1480 L312,1110 C310,1060 265,1040 265,1000 Z"/>
+        <g id="fises">
+          <path class="fisB" d="M268,895 C300,885 320,905 345,895 C370,885 395,905 424,895"/>
+          <path class="fisB" d="M272,1035 C300,1027 320,1045 345,1037 C370,1029 395,1045 418,1035"/>
+          <path class="fis" pathLength="1" d="M268,895 C300,885 320,905 345,895 C370,885 395,905 424,895"/>
+          <path class="fis" pathLength="1" d="M272,1035 C300,1027 320,1045 345,1037 C370,1029 395,1045 418,1035"/>
+        </g>
+      </g>
+    </svg>
+  </div></section>
+  <section class="cena" id="s6"><div class="kb"><img src="img/07-batente.jpg"></div></section>
+  <!-- Cena 4 · resultado e chamada -->
+  <section class="cena" id="s7"><div class="kb"><img src="img/08-sofa.jpg"></div></section>
+  <section class="cena" id="s8"><div class="kb"><img src="img/09-maos-dadas.jpg"></div></section>
+  <section class="cena" id="s9">
+    <div class="kb"><img src="img/09-maos-dadas.jpg" style="filter:blur(14px) saturate(.6);opacity:.22;transform:scale(1.1)"></div>
+    <div class="c f" id="fimTxt" style="top:330px;font-size:120px;font-weight:500;line-height:1.04;">
+      <span class="pw fw">Marque</span> <span class="pw fw">um</span> <span class="pw fw">pai</span><br>
+      <span class="pw fw">ou</span> <span class="pw fw">uma</span> <span class="pw fw it">mãe.</span></div>
+    <img id="fimLogo" src="img/integra-logo-negativo-transparente.png" style="position:absolute;left:220px;top:640px;width:640px;height:auto;">
+    <div class="c i" id="fimTag" style="top:965px;font-size:26px;font-weight:500;letter-spacing:0.26em;color:var(--areia);">RECONSTRUÇÃO E SALVAMENTO DE MEMBRO</div>
+    <div class="c f it" id="fimSlogan" style="top:1070px;font-size:54px;">Antes de desistir, avalie reconstruir.</div>
+    <div class="c i" id="fimDr" style="top:1240px;font-size:30px;font-weight:500;line-height:1.55;color:var(--areia);">
+      Dr. Gustavo Leão · Médico ortopedista<br>CRM-GO 21577 · RQE 15981</div>
+  </section>
+
+  <div id="vtop"></div>
+  <div id="vbot"></div>
+
+  <!-- textos na tela -->
+  <div class="ov c" id="h0" style="top:1282px;">
+    <div class="i rot" id="h0rot" style="font-size:30px;color:var(--areia);margin-bottom:14px;">Férias · osso de criança</div>
+    <div class="f sombra" style="font-size:118px;font-weight:500;line-height:1.02;">
+      <span class="pw h0w">Marque</span> <span class="pw h0w">um</span> <span class="pw h0w">pai</span><br>
+      <span class="pw h0w">ou</span> <span class="pw h0w">uma</span> <span class="pw h0w it">mãe.</span></div>
+    <div id="h0risco" style="margin:16px auto 0;width:520px;height:10px;border-radius:5px;background:var(--arg);transform-origin:left center;"></div>
+  </div>
+
+  <div class="ov c f sombra" id="h2" style="top:250px;font-size:104px;font-weight:500;line-height:1.06;">
+    <span class="pw" id="h2a">Caiu.</span> <span class="pw" id="h2b">Chorou.</span><br><span class="pw it" id="h2c">Voltou a brincar.</span></div>
+
+  <div class="ov c f sombra" id="h3" style="top:250px;font-size:124px;font-weight:500;line-height:1.02;">
+    <span class="pw" id="h3a">Então não</span><br><span class="pw it" id="h3b">quebrou?</span></div>
+
+  <div class="ov c" id="h4" style="top:1120px;">
+    <div class="i rot" style="font-size:30px;color:var(--areia);margin-bottom:14px;">Osso de criança</div>
+    <div class="f sombra" style="font-size:112px;font-weight:500;line-height:1.02;"><span class="pw" id="h4a">Mais flexível</span></div></div>
+
+  <div class="ov c f sombra" id="h5" style="top:1120px;font-size:104px;font-weight:500;line-height:1.04;">
+    <span class="pw" id="h5a">Dobra e trinca</span><br><span class="pw it" id="h5b">de um lado só</span></div>
+
+  <div class="ov c" id="chipGalho" style="top:270px;"><span class="chip" style="font-size:36px;letter-spacing:0.12em;">FRATURA EM GALHO VERDE</span></div>
+
+  <div class="ov c" id="h6" style="top:240px;">
+    <div class="f sombra" style="font-size:104px;font-weight:500;line-height:1.02;"><span class="pw" id="h6a">Placa de</span><br><span class="pw" id="h6b">crescimento</span></div>
+    <div class="f it sombra" id="h6c" style="font-size:64px;color:var(--areia);margin-top:22px;opacity:0;">a parte mais frágil</div></div>
+
+  <div class="ov c f sombra" id="h7" style="top:250px;font-size:104px;font-weight:500;line-height:1.04;">
+    <span class="pw" id="h7a">Pode crescer</span><br><span class="pw it" id="h7b">torto ou mais curto</span></div>
+
+  <div class="ov" id="h8" style="left:76px;top:1170px;">
+    <div class="i rot" id="h8rot" style="font-size:30px;color:var(--osso);margin-bottom:20px;text-shadow:0 2px 14px rgba(10,30,28,.6);">Fique de olho</div>
+    <div class="chip" id="h8a" style="font-size:54px;display:table;margin-bottom:16px;">Inchou?</div>
+    <div class="chip" id="h8b" style="font-size:54px;display:table;margin-bottom:16px;">Dói ao apertar?</div>
+    <div class="chip" id="h8c" style="font-size:54px;display:table;">Evita usar?</div>
+  </div>
+
+  <div class="ov c f sombra" id="h9" style="top:250px;font-size:124px;font-weight:500;line-height:1.02;">
+    <span class="pw" id="h9a">Leve para</span><br><span class="pw it" id="h9b">avaliar.</span></div>
+
+  <div id="legenda"></div>
+</div>
+
+<style>
+.osL { fill:rgba(243,238,229,.82); stroke:var(--pet); stroke-width:5; stroke-linejoin:round; stroke-linecap:round; }
+.fis { fill:none; stroke:var(--arg); stroke-width:8; stroke-linecap:round; }
+.fisB { fill:none; stroke:#E39A6E; stroke-width:22; stroke-linecap:round; filter:url(#brilho); opacity:0; }
+</style>
+
+<script>
+const TL = window.TL;
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const eio = x => { x = cl(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const back = x => { x = cl(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const prog = (t, t0, d) => cl((t - t0) / d);
+const W = k => TL.palavras[k];
+const C = TL.cenas;
+const fimDe = k => C[k + 1] ?? TL.duracao + 1;
+const tremor = (t, t0, d = 0.22, a = 8) => (t > t0 && t < t0 + d) ? Math.sin((t - t0) * 95) * a * (1 - (t - t0) / d) : 0;
+// janela de um texto: entra em t0, sai em t1
+const jan = (t, t0, t1, din = 0.3, dout = 0.22) => Math.min(eo(prog(t, t0, din)), 1 - prog(t, t1 - dout, dout));
+const pop = (el, t, t0, d = 0.42, s0 = 0.55) => { const p = prog(t, t0, d); el.style.opacity = eo(p * 2.6); el.style.transform = `scale(${s0 + (1 - s0) * back(p)})`; };
+const sobe = (el, t, t0, d = 0.5, dy = 28) => { const p = eo(prog(t, t0, d)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+
+// Movimento de câmera de cada foto: origem (x%, y%), zoom inicial e final
+const KB = [
+  { o: "50% 70%", z0: 1.10, z1: 1.02, dy: -14 },   // pula-pula
+  { o: "70% 28%", z0: 1.00, z1: 1.08 },             // caiu
+  { o: "50% 55%", z0: 1.09, z1: 1.01 },             // voltou a brincar
+  { o: "62% 42%", z0: 1.00, z1: 1.10 },             // mãos no braço
+  { o: "66.7% 33%", z0: 1.02, z1: 1.06 },           // galho (zoom forte em "dobra")
+  { o: "33% 50%", z0: 1.00, z1: 1.05 },             // joelhos
+  { o: "42% 30%", z0: 1.00, z1: 1.10 },             // batente
+  { o: "50% 100%", z0: 1.15, z1: 1.21 },            // sofá (ancorado embaixo: o rosto fica fora)
+  { o: "55% 62%", z0: 1.00, z1: 1.07, dy: -14 },    // mãos dadas
+  { o: "50% 50%", z0: 1.00, z1: 1.00 },             // final
+];
+
+const h0w = [...document.querySelectorAll(".h0w")];
+const fw = [...document.querySelectorAll(".fw")];
+const OCULTAS = new Set([0, TL.blocos.length - 1]);   // gancho e final: a frase já está grande na tela
+
+let blocoAtual = -1;
+function legenda(t) {
+  const L = $("legenda"); let k = -1, a = 0;
+  TL.blocos.forEach((b, j) => {
+    const prox = TL.blocos[j + 1];
+    const fim = prox ? Math.min(prox.ini - 0.02, b.fim + 0.9) : b.fim + 0.8;
+    if (t >= b.ini - 0.06 && t < fim) { k = j; a = Math.min(prog(t, b.ini - 0.06, 0.1), 1 - prog(t, fim - 0.12, 0.12)); }
+  });
+  if (window.SEM_LEGENDA || k < 0 || OCULTAS.has(k)) { L.innerHTML = ""; blocoAtual = -1; return; }
+  const b = TL.blocos[k];
+  if (k !== blocoAtual) {
+    let dentro = false, html = "";
+    b.texto.split(" ").forEach((tok, j) => {
+      const abre = tok.startsWith("*"), fecha = tok.replace(/[.,:?]$/, "").endsWith("*");
+      if (abre) dentro = true;
+      html += `<span class="w${dentro ? " k" : ""}" data-i="${b.i0 + j}">${tok.replace(/\*/g, "")}</span> `;
+      if (fecha) dentro = false;
+    });
+    L.innerHTML = `<span class="caixa">${html.trim()}</span>`; blocoAtual = k;
+  }
+  L.style.opacity = a;
+  L.querySelectorAll(".w").forEach(s => {
+    const w = W(+s.dataset.i), dito = t >= w.i - 0.03;
+    s.style.opacity = dito ? 1 : 0.38;
+    const p = prog(t, w.i - 0.03, 0.2);
+    s.style.transform = dito && p < 1 ? `translateY(${-6 * Math.sin(Math.PI * p)}px) scale(${1 + 0.06 * Math.sin(Math.PI * p)})` : "none";
+  });
+}
+
+function render(t) {
+  // fotos: entrada rápida + movimento lento
+  C.forEach((c0, k) => {
+    const el = $("s" + k), c1 = fimDe(k);
+    const p = k === 0 ? 1 : eo(prog(t, c0, 0.22)), q = prog(t, c1, 0.22);
+    const op = Math.min(p, 1 - q);
+    el.style.opacity = op; el.style.visibility = op > 0 ? "visible" : "hidden";
+    const kb = KB[k], vida = cl((t - c0) / (c1 - c0 + 0.22));
+    let z = kb.z0 + (kb.z1 - kb.z0) * vida + 0.05 * (1 - p);
+    const box = el.querySelector(".kb");
+    let dx = 0, dy = (kb.dy || 0) * vida;
+    if (k === 0) z += 0.06 * (1 - eo(prog(t, 0, 0.55)));   // abertura: câmera "cai" junto com o pulo
+    if (k === 4) {   // galho: aproxima de uma vez em "dobra", treme no estalo de "trinca"
+      z += 0.26 * eio(prog(t, W(26).i - 0.05, 0.38));
+      dx = tremor(t, W(28).i + 0.04, 0.26, 9); dy += tremor(t, W(28).i + 0.07, 0.26, 5);
+    }
+    box.style.transformOrigin = kb.o;
+    box.style.transform = `translate(${dx}px, ${dy}px) scale(${z})`;
+  });
+  const fimNaTela = C[9];
+  // véus de leitura
+  $("vtop").style.opacity = [ [C[1], C[4]], [W(33).i - 0.2, C[5]], [C[5], C[7]], [C[8], fimNaTela] ]
+    .reduce((m, [a, b]) => Math.max(m, jan(t, a, b, 0.25, 0.25)), 0);
+  $("vbot").style.opacity = 1 - prog(t, fimNaTela, 0.3);
+
+  // Cena 1 · gancho: frase acende junto com a fala
+  { const el = $("h0"); el.style.opacity = 1 - prog(t, C[1] - 0.18, 0.2);
+    $("h0rot").style.opacity = eo(prog(t, 0.0, 0.35));
+    h0w.forEach((s, j) => pop(s, t, W(j).i - 0.06, 0.38, 0.5));
+    $("h0risco").style.transform = `scaleX(${eo(prog(t, W(5).f - 0.05, 0.35))})`;
+    el.style.transform = `translateX(${tremor(t, 0.12, 0.2, 5)}px)`; }
+
+  // Cena 2 · a situação
+  { $("h2").style.opacity = jan(t, C[1], C[3], 0.01); pop($("h2a"), t, W(6).i - 0.05); pop($("h2b"), t, W(9).i - 0.05); pop($("h2c"), t, W(11).i - 0.05);
+    $("h3").style.opacity = jan(t, C[3], C[4], 0.01); pop($("h3a"), t, W(14).i - 0.05); pop($("h3b"), t, W(16).i - 0.05, 0.45, 0.4);
+    $("h3").style.transform = `translateX(${tremor(t, W(17).i, 0.18, 4)}px)`; }
+
+  // Cena 3 · tomada 1: galho verde
+  { $("h4").style.opacity = jan(t, C[4] + 0.05, W(26).i, 0.3, 0.15); pop($("h4a"), t, W(23).i - 0.06);
+    $("h5").style.opacity = jan(t, W(26).i - 0.05, C[5], 0.01); pop($("h5a"), t, W(26).i - 0.05); pop($("h5b"), t, W(29).i - 0.05);
+    $("chipGalho").style.opacity = jan(t, W(34).i - 0.08, C[5], 0.01);
+    pop($("chipGalho").firstElementChild, t, W(34).i - 0.08, 0.45, 0.6); }
+
+  // Cena 3 · tomada 2: placa de crescimento desenhada sobre o joelho
+  { const t0 = W(39).i - 0.1;
+    $("s5img").style.filter = `brightness(${1 - 0.22 * eo(prog(t, t0, 0.5))})`;
+    document.querySelectorAll(".osL").forEach(p => { p.style.strokeDasharray = 1; p.style.strokeDashoffset = 1 - eo(prog(t, t0, 0.6));
+      p.style.fillOpacity = eo(prog(t, t0 + 0.35, 0.4)); });
+    document.querySelectorAll(".fis").forEach(p => { p.style.strokeDasharray = 1; p.style.strokeDashoffset = 1 - eo(prog(t, W(41).i - 0.1, 0.45)); });
+    const pulso = 0.5 + 0.5 * Math.sin((t - W(41).i) * 7);
+    const forte = eo(prog(t, W(49).i, 0.3));
+    document.querySelectorAll(".fisB").forEach(p => p.style.opacity = eo(prog(t, W(41).i, 0.4)) * (0.35 + 0.25 * pulso + 0.4 * forte * pulso));
+    $("h6").style.opacity = jan(t, t0, C[6], 0.01); pop($("h6a"), t, W(39).i - 0.06); pop($("h6b"), t, W(41).i - 0.12);
+    sobe($("h6c"), t, W(49).i - 0.05, 0.45, 20); }
+
+  // Cena 3 · tomada 3: batente com as marcas de altura
+  { $("h7").style.opacity = jan(t, C[6], C[7], 0.01); pop($("h7a"), t, W(58).i - 0.06); pop($("h7b"), t, W(63).i - 0.06, 0.45, 0.45); }
+
+  // Cena 4 · sinais e chamada
+  { $("h8").style.opacity = jan(t, C[7], C[8], 0.01); sobe($("h8rot"), t, C[7] + 0.05, 0.4, 14);
+    [["h8a", 67], ["h8b", 68], ["h8c", 74]].forEach(([id, k]) => { const el = $(id), p = prog(t, W(k).i - 0.06, 0.4);
+      el.style.opacity = eo(p * 2); el.style.transform = `translateX(${(1 - back(p)) * -60}px)`; });
+    $("h9").style.opacity = jan(t, C[8], fimNaTela, 0.01); pop($("h9a"), t, W(76).i - 0.06); pop($("h9b"), t, W(78).i - 0.06, 0.45, 0.45); }
+
+  // tela final
+  { fw.forEach((s, j) => pop(s, t, W(79 + j).i - 0.06, 0.38, 0.5));
+    sobe($("fimLogo"), t, W(81).i, 0.7, 20); sobe($("fimTag"), t, W(82).i + 0.1, 0.6, 14);
+    sobe($("fimSlogan"), t, W(84).i - 0.1, 0.6, 16); sobe($("fimDr"), t, W(84).i + 0.2, 0.6, 12); }
+
+  legenda(t);
+}
+window.render = render;
+</script>
+</body>
+</html>
