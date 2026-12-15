@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Íntegra · Fogos no réveillon</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+:root { --pet:#12403C; --osso:#F3EEE5; --arg:#B8734F; --areia:#DCCDB6; --graf:#1D2321; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.palco { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.cena { position:absolute; inset:0; opacity:0; overflow:hidden; background:var(--pet); }
+.kb { position:absolute; inset:0; will-change:transform; }
+.kb img { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+.f { font-family:"Fraunces", serif; font-optical-sizing:auto; color:var(--osso); letter-spacing:-0.012em; }
+.i { font-family:"Inter", sans-serif; color:var(--osso); }
+.c { position:absolute; left:0; right:0; text-align:center; }
+.ov { position:absolute; opacity:0; }
+.sombra { text-shadow: 0 3px 26px rgba(10,30,28,.6), 0 1px 3px rgba(10,30,28,.45); }
+.rot { text-transform:uppercase; letter-spacing:0.26em; font-weight:600; }
+.pw { display:inline-block; transform-origin:50% 75%; }
+.it { font-style:italic; font-weight:400; }
+.chip { display:inline-block; font-family:"Inter"; font-weight:600; color:var(--osso); background:rgba(18,64,60,.9);
+  border-radius:16px; padding:14px 30px 16px 26px; border-left:8px solid var(--arg); }
+#vtop { position:absolute; left:0; top:0; width:1080px; height:860px; opacity:0;
+  background:linear-gradient(to bottom, rgba(18,64,60,.84) 0%, rgba(18,64,60,.58) 38%, rgba(18,64,60,0) 100%); }
+#vbot { position:absolute; left:0; bottom:0; width:1080px; height:900px;
+  background:linear-gradient(to top, rgba(18,64,60,.86) 0%, rgba(18,64,60,.5) 40%, rgba(18,64,60,0) 100%); }
+/* cartão do alerta (montagem com a notícia, nas cores da Íntegra) */
+#cartao { left:70px; right:70px; top:300px; background:var(--osso); border-radius:30px; padding:52px 56px 46px;
+  box-shadow: 0 30px 80px rgba(5,20,18,.55); }
+#cartao .rotA { font-family:"Inter"; font-weight:700; font-size:28px; letter-spacing:0.28em; color:var(--arg); text-transform:uppercase; }
+#cartao .ponto { display:inline-block; width:18px; height:18px; border-radius:9px; background:var(--arg); margin-right:16px; vertical-align:1px; }
+#cartao .ent { font-family:"Fraunces"; font-weight:500; font-size:66px; line-height:1.06; color:var(--pet); margin-top:26px; letter-spacing:-0.01em; }
+#cartao .linha { height:6px; width:180px; border-radius:3px; background:var(--arg); margin:34px 0 30px; transform-origin:left center; }
+#cartao .tit { font-family:"Inter"; font-weight:700; font-size:58px; line-height:1.14; color:var(--graf); letter-spacing:-0.01em; }
+#cartao .tit .k { color:var(--arg); display:inline-block; }
+#cartao .fonte { font-family:"Inter"; font-weight:500; font-size:25px; line-height:1.4; color:rgba(29,35,33,.62); margin-top:30px; }
+/* legenda palavra por palavra */
+#legenda { position:absolute; left:80px; right:80px; bottom:262px; display:flex; justify-content:center; }
+#legenda .caixa { display:inline-block; max-width:920px; text-align:center; font-family:"Inter"; font-weight:600;
+  font-size:52px; line-height:1.26; color:var(--osso); background:rgba(18,64,60,0.9); padding:16px 30px 18px;
+  border-radius:18px; box-shadow: 0 0 0 2px rgba(243,238,229,0.12); word-spacing:5px; }
+#legenda .w { display:inline-block; transform-origin:50% 80%; }
+#legenda .k { color:#B8734F; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="palco" id="palco">
+
+  <!-- Cena 1 · gancho -->
+  <section class="cena" id="s0"><div class="kb"><img src="img/01-rojao-aceso.jpg"></div></section>
+  <!-- Cena 2 · a situação -->
+  <section class="cena" id="s1"><div class="kb"><img src="img/02-meia-noite.jpg"></div></section>
+  <section class="cena" id="s2"><div class="kb"><img src="img/03-copo-e-rojao.jpg"></div></section>
+  <section class="cena" id="s3"><div class="kb"><img src="img/03b-a-frase-de-sempre.jpg"></div></section>
+  <!-- Cena 3 · como funciona (alerta + 2 tomadas) -->
+  <section class="cena" id="s4"><div class="kb"><img src="img/04-ceu-de-fogos.jpg" style="filter:brightness(.72)"></div></section>
+  <section class="cena" id="s5"><div class="kb"><img src="img/04b-ceu-de-fogos-2.jpg" style="filter:brightness(.72)"></div></section>
+  <section class="cena" id="s6"><div class="kb"><img src="img/05-a-mao.jpg"></div></section>
+  <section class="cena" id="s7"><div class="kb"><img id="s7img" src="img/06-nao-acendeu.jpg"></div></section>
+  <!-- Cena 4 · resultado e chamada -->
+  <section class="cena" id="s8"><div class="kb"><img src="img/07-familia-longe.jpg"></div></section>
+  <section class="cena" id="s9"><div class="kb"><img src="img/08-duas-maos.jpg"></div></section>
+  <section class="cena" id="s10">
+    <div class="kb"><img src="img/08-duas-maos.jpg" style="filter:blur(14px) saturate(.6);opacity:.22;transform:scale(1.1)"></div>
+    <div class="c f" id="fimTxt" style="top:330px;font-size:118px;font-weight:500;line-height:1.04;">
+      <span class="pw fw">Compartilhe</span><br>
+      <span class="pw fw">antes</span> <span class="pw fw">da</span> <span class="pw fw it">virada.</span></div>
+    <img id="fimLogo" src="img/integra-logo-negativo-transparente.png" style="position:absolute;left:220px;top:640px;width:640px;height:auto;">
+    <div class="c i" id="fimTag" style="top:965px;font-size:26px;font-weight:500;letter-spacing:0.26em;color:var(--areia);">RECONSTRUÇÃO E SALVAMENTO DE MEMBRO</div>
+    <div class="c f it" id="fimSlogan" style="top:1070px;font-size:54px;">Antes de desistir, avalie reconstruir.</div>
+    <div class="c i" id="fimDr" style="top:1240px;font-size:30px;font-weight:500;line-height:1.55;color:var(--areia);">
+      Dr. Gustavo Leão · Médico ortopedista<br>CRM-GO 21577 · RQE 15981</div>
+  </section>
+
+  <div id="vtop"></div>
+  <div id="vbot"></div>
+
+  <!-- textos na tela -->
+  <div class="ov c" id="h0" style="top:1250px;">
+    <div class="i rot" id="h0rot" style="font-size:30px;color:var(--areia);margin-bottom:14px;">Réveillon · alerta</div>
+    <div class="f sombra" style="font-size:116px;font-weight:500;line-height:1.02;">
+      <span class="pw h0w">Compartilhe</span><br>
+      <span class="pw h0w">antes</span> <span class="pw h0w">da</span> <span class="pw h0w it">virada.</span></div>
+    <div id="h0risco" style="margin:18px auto 0;width:520px;height:10px;border-radius:5px;background:var(--arg);transform-origin:left center;"></div>
+  </div>
+
+  <div class="ov c" id="h1" style="top:250px;">
+    <div class="i rot" id="h1rot" style="font-size:30px;color:var(--areia);margin-bottom:10px;">31 de dezembro</div>
+    <div class="f sombra" style="font-size:150px;font-weight:500;line-height:1;"><span class="pw" id="h1a">Meia-noite.</span></div></div>
+
+  <div class="ov c f sombra" id="h2" style="top:240px;font-size:104px;font-weight:500;line-height:1.06;">
+    <span class="pw" id="h2a">Copo numa mão.</span><br><span class="pw it" id="h2b">Rojão na outra.</span></div>
+
+  <div class="ov c" id="h3" style="top:230px;">
+    <div class="i rot" id="h3rot" style="font-size:30px;color:var(--areia);margin-bottom:16px;">A frase de sempre</div>
+    <div class="f it sombra" style="font-size:104px;line-height:1.06;"><span class="pw" id="h3a">“Relaxa,</span><br><span class="pw" id="h3b">todo ano eu solto.”</span></div></div>
+
+  <div class="ov" id="cartao">
+    <div class="rotA" id="cA"><span class="ponto"></span>Alerta de fim de ano</div>
+    <div class="ent" id="cB">Sociedade Brasileira<br>de Cirurgia da Mão</div>
+    <div id="cBaixo" style="overflow:hidden;">
+    <div class="linha" id="cL"></div>
+    <div class="tit" id="cT">Fogos podem causar <span class="k" id="cK1">fraturas</span><br>e até <span class="k" id="cK2">amputações.</span></div>
+    <div class="fonte" id="cF">Fonte: alerta da SBCM para as festas de fim de ano, divulgado pela imprensa em dezembro de 2023 e 2024.</div>
+    </div>
+  </div>
+
+  <div class="ov c" id="h6" style="top:206px;">
+    <div class="i rot" id="h6rot" style="font-size:30px;color:var(--osso);margin-bottom:10px;">A explosão e o calor atingem</div></div>
+  <div class="ov" id="cDedos" style="left:560px;top:300px;"><span class="chip" style="font-size:52px;">dedos</span></div>
+  <div class="ov" id="cMao" style="left:70px;top:960px;"><span class="chip" style="font-size:52px;">mão</span></div>
+  <div class="ov" id="cPunho" style="left:600px;top:1360px;"><span class="chip" style="font-size:52px;">punho</span></div>
+
+  <div class="ov c f sombra" id="h7" style="top:250px;font-size:112px;font-weight:500;line-height:1.04;">
+    <span class="pw" id="h7a">Não acendeu?</span></div>
+  <div class="ov c f sombra" id="h7b" style="top:250px;font-size:112px;font-weight:500;line-height:1.04;">
+    <span class="pw" id="h7c">Não chegue</span><br><span class="pw it" id="h7d">perto.</span></div>
+
+  <div class="ov" id="h8" style="left:76px;top:560px;">
+    <div class="i rot" id="h8rot" style="font-size:30px;color:var(--osso);margin-bottom:20px;text-shadow:0 2px 14px rgba(10,30,28,.6);">Duas regras</div>
+    <div class="chip" id="h8a" style="font-size:56px;display:table;margin-bottom:16px;">Na mão, nunca.</div>
+    <div class="chip" id="h8b" style="font-size:56px;display:table;">Criança, sempre longe.</div>
+  </div>
+
+  <div class="ov c f sombra" id="h9" style="top:250px;font-size:108px;font-weight:500;line-height:1.04;">
+    <span class="pw" id="h9a">Comece o ano</span><br><span class="pw it" id="h9b">com as duas mãos.</span></div>
+
+  <div id="legenda"></div>
+</div>
+
+<script>
+const TL = window.TL;
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const eio = x => { x = cl(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const back = x => { x = cl(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const prog = (t, t0, d) => cl((t - t0) / d);
+const W = k => TL.palavras[k];
+const C = TL.cenas;
+const fimDe = k => C[k + 1] ?? TL.duracao + 1;
+const tremor = (t, t0, d = 0.22, a = 8) => (t > t0 && t < t0 + d) ? Math.sin((t - t0) * 95) * a * (1 - (t - t0) / d) : 0;
+// janela de um texto: entra em t0, sai em t1
+const jan = (t, t0, t1, din = 0.3, dout = 0.22) => Math.min(eo(prog(t, t0, din)), 1 - prog(t, t1 - dout, dout));
+const pop = (el, t, t0, d = 0.42, s0 = 0.55) => { const p = prog(t, t0, d); el.style.opacity = eo(p * 2.6); el.style.transform = `scale(${s0 + (1 - s0) * back(p)})`; };
+const sobe = (el, t, t0, d = 0.5, dy = 28) => { const p = eo(prog(t, t0, d)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+
+// Movimento de câmera de cada foto: origem (x%, y%), zoom inicial e final
+const KB = [
+  { o: "50% 30%", z0: 1.12, z1: 1.03 },             // rojão aceso (abre perto das faíscas)
+  { o: "50% 70%", z0: 1.00, z1: 1.05 },             // meia-noite
+  { o: "55% 48%", z0: 1.00, z1: 1.08 },             // copo e rojão
+  { o: "50% 42%", z0: 1.08, z1: 1.01 },             // a frase de sempre
+  { o: "50% 40%", z0: 1.00, z1: 1.06 },             // céu (cartão)
+  { o: "50% 40%", z0: 1.04, z1: 1.10 },             // céu 2 (cartão)
+  { o: "45% 45%", z0: 1.00, z1: 1.07 },             // a mão
+  { o: "50% 80%", z0: 1.00, z1: 1.12 },             // não acendeu (aproxima do rojão)
+  { o: "50% 30%", z0: 1.07, z1: 1.00 },             // família de longe (afasta)
+  { o: "50% 45%", z0: 1.00, z1: 1.06, dy: -14 },    // duas mãos
+  { o: "50% 50%", z0: 1.00, z1: 1.00 },             // final
+];
+
+const h0w = [...document.querySelectorAll(".h0w")];
+const fw = [...document.querySelectorAll(".fw")];
+const OCULTAS = new Set([0, TL.blocos.length - 1]);   // gancho e final: a frase já está grande na tela
+
+let blocoAtual = -1;
+function legenda(t) {
+  const L = $("legenda"); let k = -1, a = 0;
+  TL.blocos.forEach((b, j) => {
+    const prox = TL.blocos[j + 1];
+    const fim = prox ? Math.min(prox.ini - 0.02, b.fim + 0.9) : b.fim + 0.8;
+    if (t >= b.ini - 0.06 && t < fim) { k = j; a = Math.min(prog(t, b.ini - 0.06, 0.1), 1 - prog(t, fim - 0.12, 0.12)); }
+  });
+  if (window.SEM_LEGENDA || k < 0 || OCULTAS.has(k)) { L.innerHTML = ""; blocoAtual = -1; return; }
+  const b = TL.blocos[k];
+  if (k !== blocoAtual) {
+    let dentro = false, html = "";
+    b.texto.split(" ").forEach((tok, j) => {
+      const abre = tok.startsWith("*"), fecha = tok.replace(/[.,:?]$/, "").endsWith("*");
+      if (abre) dentro = true;
+      html += `<span class="w${dentro ? " k" : ""}" data-i="${b.i0 + j}">${tok.replace(/\*/g, "")}</span> `;
+      if (fecha) dentro = false;
+    });
+    L.innerHTML = `<span class="caixa">${html.trim()}</span>`; blocoAtual = k;
+  }
+  L.style.opacity = a;
+  L.querySelectorAll(".w").forEach(s => {
+    const w = W(+s.dataset.i), dito = t >= w.i - 0.03;
+    s.style.opacity = dito ? 1 : 0.38;
+    const p = prog(t, w.i - 0.03, 0.2);
+    s.style.transform = dito && p < 1 ? `translateY(${-6 * Math.sin(Math.PI * p)}px) scale(${1 + 0.06 * Math.sin(Math.PI * p)})` : "none";
+  });
+}
+
+function render(t) {
+  const E2 = TL.estouro2;
+  // fotos: entrada rápida + movimento lento
+  C.forEach((c0, k) => {
+    const el = $("s" + k), c1 = fimDe(k);
+    const p = k === 0 ? 1 : eo(prog(t, c0, k === 5 ? 0.45 : 0.22)), q = prog(t, c1, c1 === C[5] ? 0.45 : 0.22);
+    const op = Math.min(p, 1 - q);
+    el.style.opacity = op; el.style.visibility = op > 0 ? "visible" : "hidden";
+    const kb = KB[k], vida = cl((t - c0) / (c1 - c0 + 0.22));
+    let z = kb.z0 + (kb.z1 - kb.z0) * vida + 0.05 * (1 - p);
+    const box = el.querySelector(".kb");
+    let dx = 0, dy = (kb.dy || 0) * vida;
+    if (k === 0) { z += 0.06 * (1 - eo(prog(t, 0, 0.55))); dx = tremor(t, 0.0, 0.3, 12); dy += tremor(t, 0.02, 0.3, 7); }   // estouro na abertura
+    if (k === 7) { dx = tremor(t, E2, 0.32, 14); dy += tremor(t, E2 + 0.03, 0.32, 8); }                                  // estouro do que não acendeu
+    box.style.transformOrigin = kb.o;
+    box.style.transform = `translate(${dx}px, ${dy}px) scale(${z})`;
+  });
+  // clarão rápido no estouro
+  { const fl = Math.max(0, 1 - prog(t, E2, 0.35)) * (t >= E2 ? 1 : 0);
+    $("s7img").style.filter = `brightness(${1 + 0.45 * fl}) saturate(${1 + 0.2 * fl})`; }
+  const fimNaTela = C[10];
+  // véus de leitura
+  $("vtop").style.opacity = [ [C[1], C[4]], [C[6], fimNaTela] ].reduce((m, [a, b]) => Math.max(m, jan(t, a, b, 0.25, 0.25)), 0);
+  $("vbot").style.opacity = 1 - prog(t, fimNaTela, 0.3);
+
+  // Cena 1 · gancho: frase acende junto com a fala
+  { const el = $("h0"); el.style.opacity = 1 - prog(t, C[1] - 0.18, 0.2);
+    $("h0rot").style.opacity = eo(prog(t, 0.0, 0.3));
+    h0w.forEach((s, j) => pop(s, t, W(j).i - 0.06, 0.38, 0.5));
+    $("h0risco").style.transform = `scaleX(${eo(prog(t, W(3).f - 0.05, 0.35))})`;
+    el.style.transform = `translateX(${tremor(t, 0.04, 0.25, 6)}px)`; }
+
+  // Cena 2 · a situação
+  { $("h1").style.opacity = jan(t, C[1], C[2], 0.01, 0.12); sobe($("h1rot"), t, C[1], 0.3, 10); pop($("h1a"), t, W(4).i - 0.08, 0.4, 0.6);
+    $("h2").style.opacity = jan(t, C[2], C[3], 0.01); pop($("h2a"), t, W(5).i - 0.05); pop($("h2b"), t, W(8).i - 0.05);
+    $("h3").style.opacity = jan(t, C[3], C[4], 0.01); sobe($("h3rot"), t, W(11).i - 0.05, 0.35, 12);
+    pop($("h3a"), t, W(16).i - 0.06, 0.42, 0.6); pop($("h3b"), t, W(17).i - 0.05, 0.42, 0.7); }
+
+  // Cena 3 · tomada 1: o alerta da SBCM (cartão)
+  { const el = $("cartao"); const p = eo(prog(t, C[4] + 0.05, 0.45)), q = prog(t, C[6] - 0.25, 0.25);
+    el.style.opacity = Math.min(p, 1 - q); el.style.transform = `translateY(${(1 - p) * 60}px) scale(${0.96 + 0.04 * p})`;
+    sobe($("cA"), t, C[4] + 0.2, 0.4, 12); sobe($("cB"), t, W(22).i - 0.05, 0.45, 18);
+    $("cL").style.transform = `scaleX(${eo(prog(t, W(27).i, 0.4))})`;
+    const cb = $("cBaixo"); if (!cb.dataset.h) cb.dataset.h = cb.scrollHeight;
+    cb.style.height = (+cb.dataset.h * eio(prog(t, W(28).f - 0.1, 0.4))) + "px";
+    sobe($("cT"), t, W(29).i - 0.05, 0.45, 18);
+    pop($("cK1"), t, W(32).i - 0.06, 0.42, 0.7); pop($("cK2"), t, W(35).i - 0.06, 0.42, 0.7);
+    sobe($("cF"), t, W(30).i, 0.5, 10); }
+
+  // Cena 3 · tomada 2: dedos, mão e punho
+  { $("h6").style.opacity = jan(t, C[6] + 0.05, C[7], 0.3);
+    [["cDedos", 43], ["cMao", 45], ["cPunho", 48]].forEach(([id, k]) => { const el = $(id);
+      el.style.opacity = Math.min(1, 1 - prog(t, C[7] - 0.22, 0.22)); pop(el.firstElementChild, t, W(k).i - 0.06, 0.4, 0.5);
+      if (t < W(k).i - 0.06) el.style.opacity = 0; }); }
+
+  // Cena 3 · tomada 3: o que não acendeu
+  { $("h7").style.opacity = jan(t, C[7], W(57).i - 0.1, 0.01, 0.12); pop($("h7a"), t, W(52).i - 0.08);
+    $("h7").style.transform = `translateX(${tremor(t, E2, 0.3, 10)}px)`;
+    $("h7b").style.opacity = jan(t, W(57).i - 0.1, C[8], 0.01); pop($("h7c"), t, W(57).i - 0.08, 0.42, 0.5); pop($("h7d"), t, W(59).i - 0.08, 0.45, 0.45); }
+
+  // Cena 4 · as duas regras e a chamada
+  { $("h8").style.opacity = jan(t, C[8], C[9], 0.01); sobe($("h8rot"), t, C[8] + 0.05, 0.4, 14);
+    [["h8a", 60], ["h8b", 64]].forEach(([id, k]) => { const el = $(id), p = prog(t, W(k).i - 0.06, 0.4);
+      el.style.opacity = eo(p * 2); el.style.transform = `translateX(${(1 - back(p)) * -60}px)`; });
+    $("h9").style.opacity = jan(t, C[9], fimNaTela, 0.01); pop($("h9a"), t, W(67).i - 0.06); pop($("h9b"), t, W(71).i - 0.06, 0.45, 0.5); }
+
+  // tela final
+  { fw.forEach((s, j) => pop(s, t, W(75 + j).i - 0.06, 0.38, 0.5));
+    sobe($("fimLogo"), t, W(77).i, 0.7, 20); sobe($("fimTag"), t, W(78).i + 0.1, 0.6, 14);
+    sobe($("fimSlogan"), t, W(78).f + 0.05, 0.6, 16); sobe($("fimDr"), t, W(78).f + 0.35, 0.6, 12); }
+
+  legenda(t);
+}
+window.render = render;
+</script>
+</body>
+</html>
