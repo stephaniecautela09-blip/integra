@@ -66,14 +66,12 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--pet)
   <section class="cena" id="s9"><div class="kb"><img src="img/08-duas-maos.jpg"></div></section>
   <section class="cena" id="s10">
     <div class="kb"><img src="img/08-duas-maos.jpg" style="filter:blur(14px) saturate(.6);opacity:.22;transform:scale(1.1)"></div>
-    <div class="c f" id="fimTxt" style="top:330px;font-size:118px;font-weight:500;line-height:1.04;">
+    <div class="c f" id="fimTxt" style="top:420px;font-size:118px;font-weight:500;line-height:1.04;">
       <span class="pw fw">Compartilhe</span><br>
       <span class="pw fw">antes</span> <span class="pw fw">da</span> <span class="pw fw it">virada.</span></div>
-    <img id="fimLogo" src="img/integra-logo-negativo-transparente.png" style="position:absolute;left:220px;top:640px;width:640px;height:auto;">
-    <div class="c i" id="fimTag" style="top:965px;font-size:26px;font-weight:500;letter-spacing:0.26em;color:var(--areia);">RECONSTRUÇÃO E SALVAMENTO DE MEMBRO</div>
-    <div class="c f it" id="fimSlogan" style="top:1070px;font-size:54px;">Antes de desistir, avalie reconstruir.</div>
-    <div class="c i" id="fimDr" style="top:1240px;font-size:30px;font-weight:500;line-height:1.55;color:var(--areia);">
-      Dr. Gustavo Leão · Médico ortopedista<br>CRM-GO 21577 · RQE 15981</div>
+    <img id="fimLogo" src="img/integra-logo-negativo-transparente.png" style="position:absolute;left:220px;top:730px;width:640px;height:auto;">
+    <div class="c i" id="fimTag" style="top:1055px;font-size:26px;font-weight:500;letter-spacing:0.26em;color:var(--areia);">RECONSTRUÇÃO E SALVAMENTO DE MEMBRO</div>
+    <div class="c f it" id="fimSlogan" style="top:1160px;font-size:54px;">Antes de desistir, avalie reconstruir.</div>
   </section>
 
   <div id="vtop"></div>
@@ -266,7 +264,7 @@ function render(t) {
   // tela final
   { fw.forEach((s, j) => pop(s, t, W(75 + j).i - 0.06, 0.38, 0.5));
     sobe($("fimLogo"), t, W(77).i, 0.7, 20); sobe($("fimTag"), t, W(78).i + 0.1, 0.6, 14);
-    sobe($("fimSlogan"), t, W(78).f + 0.05, 0.6, 16); sobe($("fimDr"), t, W(78).f + 0.35, 0.6, 12); }
+    sobe($("fimSlogan"), t, W(78).f + 0.05, 0.6, 16); }
 
   legenda(t);
 }

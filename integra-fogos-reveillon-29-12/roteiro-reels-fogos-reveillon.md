@@ -15,7 +15,7 @@
 | **3 · Como funciona** (tomada 1: a notícia) | 9,2 a 14,9 s | Céu com fogos ao fundo e um cartão claro, nas cores da Íntegra, com o alerta da Sociedade Brasileira de Cirurgia da Mão. A manchete entra junto com a fala. | "A Sociedade Brasileira de Cirurgia da Mão alerta: fogos podem causar fraturas e até amputações." | ALERTA DE FIM DE ANO<br>Sociedade Brasileira de Cirurgia da Mão<br>Fogos podem causar **fraturas** e até **amputações**.<br>Fonte: alerta da SBCM para as festas de fim de ano, divulgado pela imprensa em dezembro de 2023 e 2024. |
 | (tomada 2) | 14,9 a 18,2 s | Mão aberta, saudável, com faíscas e fumaça em volta. Três etiquetas aparecem nos dedos, na mão e no punho. | "A explosão e o calor atingem os dedos, a mão e o punho." | A EXPLOSÃO E O CALOR ATINGEM<br>dedos · mão · punho |
 | (tomada 3) | 18,2 a 21,5 s | Rojão apagado no chão do quintal, com um fio de fumaça, e os pés de alguém (de chinelo) chegando perto. Estouro e clarão logo depois de "depois". | "E o que não acendeu pode explodir depois. Não chegue perto." | Não acendeu?<br>→ Não chegue perto. |
-| **4 · Resultado e chamada** | 21,5 a 29,7 s | 1) Pai, mãe e filho de branco, de mãos dadas, de costas, na calçada, olhando os fogos de longe.<br>2) Duas mãos abertas para o céu cheio de fogos.<br>3) Tela final verde-petróleo com o logo. | "Nunca segure na mão. Criança, sempre longe. Comece o ano novo com as duas mãos. Compartilhe antes da virada." | DUAS REGRAS: Na mão, nunca. / Criança, sempre longe.<br>→ Comece o ano / com as duas mãos.<br>→ **Compartilhe antes da virada.** + logo + "Antes de desistir, avalie reconstruir." + Dr. Gustavo Leão · Médico ortopedista · CRM-GO 21577 · RQE 15981 |
+| **4 · Resultado e chamada** | 21,5 a 29,7 s | 1) Pai, mãe e filho de branco, de mãos dadas, de costas, na calçada, olhando os fogos de longe.<br>2) Duas mãos abertas para o céu cheio de fogos.<br>3) Tela final verde-petróleo com o logo. | "Nunca segure na mão. Criança, sempre longe. Comece o ano novo com as duas mãos. Compartilhe antes da virada." | DUAS REGRAS: Na mão, nunca. / Criança, sempre longe.<br>→ Comece o ano / com as duas mãos.<br>→ **Compartilhe antes da virada.** + logo + "Antes de desistir, avalie reconstruir." |
 
 Sobre os tempos pedidos: o gancho ficou com 2,5 s e a cena 2 vai até 9,2 s. A cena 3 tem as 3 tomadas e vai até 21,5 s. A cena 4 começa em 21,5 s, perto dos 22 s pedidos, e o vídeo fecha em 29,7 s. A imagem muda a cada 2 a 3 s.
 
@@ -50,7 +50,7 @@ Comece o ano novo com as duas mãos. Compartilhe antes da virada.
 
 ## [CONFERIR]
 
-- **RQE 15981:** está na tela final e na legenda, como nos vídeos anteriores. Falta a clínica confirmar o RQE antes de usar a palavra "especialista" (ela não aparece neste vídeo).
+- **RQE 15981:** está na legenda do post, como nos vídeos anteriores. Falta a clínica confirmar o RQE antes de usar a palavra "especialista" (ela não aparece neste vídeo).
 - **Matérias da SBCM:** as páginas das reportagens não abriram daqui. As frases do vídeo vieram dos resumos da busca, sem número e sem citação literal. Vale a Iasmin abrir os links abaixo antes de postar.
 - **Falta o arquivo 04-calendario de dezembro** na pasta do projeto (só tem o de novembro). Usei o doc "Íntegra · Roteiros de dezembro" e a planilha "Planejamento Íntegra · Dezembro 2026".
 
@@ -67,4 +67,4 @@ Comece o ano novo com as duas mãos. Compartilhe antes da virada.
 - Sem promessa de cura ou de resultado.
 - Sem antes e depois, sem preço e sem "o melhor".
 - Sem paciente, ferida, sangue ou exame. A palavra "amputações" aparece só como citação do alerta da SBCM.
-- Nome, "Médico", CRM e RQE aparecem na tela final e na legenda do post.
+- Nome, "Médico", CRM e RQE aparecem na legenda do post (saíram da tela final do vídeo a pedido do João, em 15/12/2026).
