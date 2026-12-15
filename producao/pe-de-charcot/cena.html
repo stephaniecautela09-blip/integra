@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Íntegra · Pé de Charcot</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+:root { --pet:#12403C; --osso:#F3EEE5; --arg:#B8734F; --areia:#DCCDB6; --graf:#1D2321; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.palco { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.cena { position:absolute; inset:0; opacity:0; background:var(--pet); transform-origin:50% 45%; }
+.claro { background:var(--osso); }
+.f { font-family:"Fraunces", serif; font-optical-sizing:auto; color:var(--osso); letter-spacing:-0.01em; }
+.i { font-family:"Inter", sans-serif; color:var(--osso); }
+.c { position:absolute; left:0; right:0; text-align:center; }
+.arg { color:var(--arg); }
+.ar { color:var(--areia); }
+.pt { color:var(--pet); }
+.rot { text-transform:uppercase; letter-spacing:0.22em; font-weight:600; }
+.sombra { text-shadow: 0 3px 28px rgba(10,30,28,.55); }
+svg { overflow:visible; }
+.pw { display:inline-block; transform-origin:50% 70%; }
+/* foto no alto da tela, desfazendo no petróleo */
+.foto { position:absolute; left:0; top:0; width:1080px; height:1380px; overflow:hidden; }
+.foto img.ph { position:absolute; left:0; top:0; width:1080px; height:1380px; }
+.foto .grao { position:absolute; inset:-40px; background:url(img/grao.png); background-size:1080px 1380px; mix-blend-mode:overlay; opacity:.22; }
+.foto .degrade { position:absolute; inset:0; background:
+  linear-gradient(to bottom, rgba(18,64,60,.42) 0%, rgba(18,64,60,0) 14%, rgba(18,64,60,0) 50%, rgba(18,64,60,.78) 78%, #12403C 98%); }
+/* legenda palavra por palavra */
+#legenda { position:absolute; left:80px; right:80px; bottom:262px; display:flex; justify-content:center; }
+#legenda .caixa { display:inline-block; max-width:920px; text-align:center; font-family:"Inter"; font-weight:600;
+  font-size:52px; line-height:1.26; color:var(--osso); background:rgba(18,64,60,0.9); padding:16px 30px 18px;
+  border-radius:18px; box-shadow: 0 0 0 2px rgba(243,238,229,0.12); }
+#legenda .w { display:inline-block; transform-origin:50% 80%; }
+#legenda .k { color:#B8734F; font-weight:700; }
+.chip { display:inline-flex; align-items:center; gap:18px; font-family:"Inter"; font-weight:600; font-size:40px; color:var(--osso);
+  border:3px solid rgba(243,238,229,.55); border-radius:60px; padding:18px 34px; }
+/* chave do alarme */
+#chave { position:absolute; left:640px; top:560px; width:190px; height:100px; border-radius:50px; border:4px solid var(--osso); }
+#botao { position:absolute; top:9px; left:9px; width:74px; height:74px; border-radius:50%; background:var(--osso); }
+.item { position:absolute; left:150px; display:flex; align-items:center; gap:36px; }
+.check { width:96px; height:96px; border-radius:50%; background:var(--arg); display:flex; align-items:center; justify-content:center; }
+</style>
+</head>
+<body>
+<div class="palco" id="palco">
+
+  <!-- 1 · gancho: sapatos + chamada -->
+  <section class="cena" id="s0">
+    <div class="foto" id="f0"><img class="ph" id="f0i" src="img/cena1-sapatos.jpg"><div class="grao"></div><div class="degrade"></div></div>
+    <div class="c f sombra" id="s0txt" style="top:1010px;font-size:104px;font-weight:450;line-height:1.04;transform-origin:50% 60%;">
+      <span class="pw hw">Marque</span> <span class="pw hw">alguém</span><br><span class="pw hw">que</span> <span class="pw hw">cuida</span> <span class="pw hw">de</span> <span class="pw hw">um</span><br>
+      <span class="pw hw arg" style="font-size:134px;font-weight:600;letter-spacing:0.01em;">DIABÉTICO.</span>
+    </div>
+  </section>
+
+  <!-- 2 · sofá: inchado, quente, vermelho... e não dói -->
+  <section class="cena" id="s1">
+    <div class="foto" id="f1"><img class="ph" id="f1i" src="img/cena2-sofa.jpg">
+      <svg id="calor" width="1080" height="1380" style="position:absolute;left:0;top:0"></svg>
+      <div class="grao"></div><div class="degrade"></div></div>
+    <div class="f sombra" id="s1w0" style="position:absolute;left:96px;top:985px;font-size:100px;font-weight:450;">Inchado.</div>
+    <div class="f sombra" id="s1w1" style="position:absolute;left:96px;top:1095px;font-size:100px;font-weight:450;">Quente.</div>
+    <div class="f sombra" id="s1w2" style="position:absolute;left:96px;top:1205px;font-size:100px;font-weight:450;">Vermelho.</div>
+    <div class="f arg sombra" id="s1nd" style="position:absolute;left:96px;top:1330px;font-size:128px;font-weight:500;font-style:italic;transform-origin:left 70%;">E não dói?</div>
+  </section>
+
+  <!-- 3 · a família pensa: torção -> pé de Charcot -->
+  <section class="cena" id="s2">
+    <div class="c i ar rot" id="s2a" style="top:400px;font-size:36px;">A família pensa</div>
+    <div class="c f" id="s2q" style="top:480px;font-size:104px;font-weight:400;font-style:italic;line-height:1.08;">
+      <span class="pw qw">“Deve</span> <span class="pw qw">ser</span> <span class="pw qw">só</span><br><span class="pw qw">uma</span> <span class="pw qw" style="position:relative">torção.”<span id="s2risco" style="position:absolute;left:-10px;right:-10px;top:52%;height:12px;border-radius:6px;background:var(--arg);transform-origin:left center;transform:scaleX(0)"></span></span>
+    </div>
+    <div class="c f" id="s2n" style="top:860px;font-size:156px;font-weight:500;line-height:1.0;transform-origin:50% 50%;">Pé de<br><span class="arg" style="font-weight:600">Charcot.</span></div>
+    <div class="c i ar" id="s2sub" style="top:1215px;font-size:36px;font-weight:500;letter-spacing:0.08em;">neuroartropatia de Charcot</div>
+  </section>
+
+  <!-- 4 · alarme da dor desliga + ossos trincam -->
+  <section class="cena" id="s3">
+    <div class="c f" id="s3hA" style="top:300px;font-size:96px;font-weight:450;line-height:1.06;">O alarme da dor<br><span class="arg" style="font-style:italic">desliga.</span></div>
+    <div class="c f" id="s3hB" style="top:300px;font-size:96px;font-weight:450;line-height:1.06;opacity:0">Os ossos trincam<br><span class="arg" style="font-style:italic">por dentro.</span></div>
+    <div id="s3alarme">
+      <div class="i ar rot" style="position:absolute;left:150px;top:586px;font-size:32px;">Alarme da dor</div>
+      <div id="chave"><div id="botao"></div></div>
+      <div class="i rot" id="estado" style="position:absolute;left:640px;width:190px;text-align:center;top:678px;font-size:26px;letter-spacing:0.14em;">ligado</div>
+    </div>
+    <svg id="s3svg" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg>
+  </section>
+
+  <!-- 5 · corredor: continua pisando -->
+  <section class="cena" id="s4">
+    <div class="foto" id="f4"><img class="ph" id="f4i" src="img/cena5-corredor.jpg"><div class="grao"></div><div class="degrade"></div></div>
+    <div class="c i ar rot sombra" id="s4a" style="top:1030px;font-size:36px;">Como quase não dói</div>
+    <div class="c f sombra" id="s4b" style="top:1100px;font-size:108px;font-weight:450;line-height:1.04;">a pessoa continua<br><span class="arg pw" id="s4pis" style="font-weight:600;font-style:italic">pisando.</span></div>
+  </section>
+
+  <!-- 6 · o pé perde a forma -->
+  <section class="cena" id="s5">
+    <div class="c f" id="s5t" style="top:300px;font-size:104px;font-weight:450;line-height:1.06;">Até o pé<br><span class="arg" style="font-style:italic">perder a forma.</span></div>
+    <svg id="s5svg" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg>
+    <div class="i ar rot" id="s5l0" style="position:absolute;left:411px;width:300px;text-align:center;top:1200px;font-size:26px;">arco do pé</div>
+  </section>
+
+  <!-- 7 · sinal: quente, inchado, sem machucado = avaliação logo -->
+  <section class="cena claro" id="s6">
+    <div class="c i pt rot" id="s6a" style="top:330px;font-size:36px;opacity:.8">Se o pé está</div>
+    <div class="item" id="s6r0" style="top:420px;"><div class="check"><svg width="54" height="54" viewBox="0 0 54 54"><path d="M10 28 L22 40 L44 14" fill="none" stroke="#F3EEE5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="f pt" style="font-size:96px;font-weight:500;">quente</div></div>
+    <div class="item" id="s6r1" style="top:560px;"><div class="check"><svg width="54" height="54" viewBox="0 0 54 54"><path d="M10 28 L22 40 L44 14" fill="none" stroke="#F3EEE5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="f pt" style="font-size:96px;font-weight:500;">inchado</div></div>
+    <div class="item" id="s6r2" style="top:700px;"><div class="check"><svg width="54" height="54" viewBox="0 0 54 54"><path d="M10 28 L22 40 L44 14" fill="none" stroke="#F3EEE5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="f pt" style="font-size:96px;font-weight:500;">sem machucado</div></div>
+    <div id="s6box" style="position:absolute;left:110px;width:860px;top:900px;background:var(--pet);border-radius:28px;padding:44px 40px 50px;text-align:center;">
+            <div class="f" style="font-size:96px;font-weight:450;line-height:1.05;">merece avaliação<br><span class="arg" style="font-style:italic;font-weight:500">logo.</span></div>
+    </div>
+  </section>
+
+  <!-- 8 · final -->
+  <section class="cena" id="s7">
+    <div class="c f" id="s7txt" style="top:300px;font-size:104px;font-weight:450;line-height:1.06;">
+      <span class="pw fw">Marque</span> <span class="pw fw">alguém</span><br><span class="pw fw">que</span> <span class="pw fw">cuida</span> <span class="pw fw">de</span> <span class="pw fw">um</span><br>
+      <span class="pw fw arg" style="font-weight:600">diabético.</span>
+    </div>
+    <img id="s7logo" src="img/integra-logo-negativo-transparente.png" style="position:absolute;left:220px;top:720px;width:640px;height:auto;">
+    <div class="c f ar" id="s7slo" style="top:1040px;font-size:46px;font-weight:400;font-style:italic;">Antes de desistir, avalie reconstruir.</div>
+    <div class="c" id="s7cta" style="top:1160px;"><span class="chip" style="font-size:42px;border-color:rgba(243,238,229,.8)">
+      <span id="s7arr" class="i arg" style="font-size:52px;font-weight:700;line-height:1">@</span>Marque nos comentários</span></div>
+  </section>
+
+  <div id="legenda"></div>
+</div>
+
+<script>
+const TL = window.TL;
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const eio = x => { x = cl(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const back = x => { x = cl(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const prog = (t, t0, d) => cl((t - t0) / d);
+const B = k => TL.blocos[k].ini;
+const W = k => TL.palavras[k];
+const ent = (el, t, t0, d = 0.6, dy = 34) => { const p = eo(prog(t, t0, d)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+const pop = (el, t, t0, d = 0.45, s0 = 0.6) => { const p = prog(t, t0, d); el.style.opacity = eo(p * 2.5); el.style.transform = `scale(${s0 + (1 - s0) * back(p)})`; };
+const tremor = (t, t0, d = 0.22, a = 8) => (t > t0 && t < t0 + d) ? Math.sin((t - t0) * 95) * a * (1 - (t - t0) / d) : 0;
+const lerp = (a, b, p) => a + (b - a) * p;
+
+// ---------------------------------------------------------------- pé visto de lado (ossos simplificados)
+const PELE_A = "M175,0 C172,120 160,230 120,280 C70,320 50,380 62,420 C70,440 95,452 130,452 L240,452 C300,452 330,412 420,410 C500,408 560,446 640,452 L760,456 C790,456 800,444 792,432 C780,414 740,400 700,388 C620,362 520,300 420,242 C370,212 330,190 315,150 C305,110 305,60 305,0";
+const PELE_B = "M175,0 C172,120 160,230 120,282 C70,322 50,382 62,420 C70,440 95,450 130,448 L240,446 C300,458 330,492 420,494 C500,496 560,462 640,452 L760,452 C790,452 800,442 792,430 C780,412 740,400 700,390 C620,368 520,322 420,268 C370,236 330,200 315,154 C305,112 305,60 305,0";
+const nums = s => s.match(/-?\d+(\.\d+)?/g).map(Number);
+const NA = nums(PELE_A), NB = nums(PELE_B);
+const pele = p => { let k = 0; return PELE_A.replace(/-?\d+(\.\d+)?/g, () => { const v = lerp(NA[k], NB[k], p); k++; return v.toFixed(1); }); };
+const OSSOS = {
+  tibia: "M205,0 L275,0 C276,110 282,190 292,236 L196,236 C204,190 206,110 205,0 Z",
+  talus: "M178,262 C188,222 250,206 292,228 C312,240 316,268 300,288 L262,300 C226,306 190,300 178,284 Z",
+  calc: "M70,368 C68,318 104,296 154,298 L246,308 C276,312 290,340 280,366 L256,410 C240,440 206,446 166,444 L104,438 C78,434 70,404 70,368 Z",
+  nav: "M304,268 C322,252 348,254 358,272 C366,292 354,312 332,314 C312,314 296,296 304,268 Z",
+  cun: "M364,270 C384,258 414,262 422,282 C430,302 418,324 396,326 C372,327 358,306 364,270 Z",
+  meta: "M428,282 C462,288 562,342 642,388 C658,396 658,418 640,424 C626,428 612,420 600,412 C530,372 456,332 422,318 C406,310 410,280 428,282 Z",
+  f1: "M652,398 C672,401 706,412 714,422 C720,434 710,442 696,440 L656,430 C640,426 640,400 652,398 Z",
+  f2: "M722,424 C736,426 760,433 763,442 C764,450 752,452 742,450 L724,446 C712,442 712,426 722,424 Z",
+};
+const TRINCAS = ["M330,256 L321,276 L335,289 L326,310", "M394,262 L403,282 L389,297 L398,322", "M450,294 L462,310 L451,326"];
+function montaPe(svg, px, py, esc, id) {
+  const osso = d => `<path d="${d}" fill="#184b46" stroke="#F3EEE5" stroke-width="${4 / esc}" stroke-linejoin="round"/>`;
+  svg.insertAdjacentHTML("beforeend", `
+  <g id="${id}" transform="translate(${px},${py}) scale(${esc})">
+    <path id="${id}chao" d="M-60,452 L860,452" stroke="#DCCDB6" stroke-width="${3 / esc}" stroke-dasharray="${14 / esc} ${12 / esc}" opacity=".55"/>
+    <g id="${id}tudo">
+      <path id="${id}arco" d="" fill="#B8734F" opacity="0"/>
+      <path id="${id}pele" d="${PELE_A}" fill="rgba(243,238,229,.05)" stroke="#F3EEE5" stroke-width="${3 / esc}" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+      <g id="${id}ossos">
+        ${osso(OSSOS.tibia)}${osso(OSSOS.calc)}${osso(OSSOS.talus)}
+        <g id="${id}meio">${osso(OSSOS.nav)}${osso(OSSOS.cun)}</g>
+        <g id="${id}meta">${osso(OSSOS.meta)}</g>
+        ${osso(OSSOS.f1)}${osso(OSSOS.f2)}
+        <g id="${id}tr">${TRINCAS.map(d => `<path d="${d}" pathLength="1" fill="none" stroke="#B8734F" stroke-width="${6 / esc}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/>`).join("")}</g>
+        <g id="${id}raio" opacity="0" stroke="#F3EEE5" stroke-width="${3 / esc}" stroke-linecap="round">
+          <path d="M360,232 L360,212"/><path d="M392,240 L406,224"/><path d="M328,240 L314,224"/><path d="M470,270 L484,256"/>
+        </g>
+      </g>
+    </g>
+  </g>`);
+  const g = s => document.getElementById(id + s);
+  return { raiz: g(""), tudo: g("tudo"), pele: g("pele"), arco: g("arco"), meio: g("meio"), meta: g("meta"), ossos: g("ossos"),
+           tr: [...g("tr").children], raio: g("raio") };
+}
+function poePe(P, { trinca = 0, desloc = 0, forma = 0, raio = 0 }) {
+  P.tr.forEach((p, k) => p.setAttribute("stroke-dashoffset", 1 - cl(trinca * 1.6 - k * 0.3)));
+  P.raio.setAttribute("opacity", raio);
+  P.meio.setAttribute("transform", `translate(${6 * desloc},${58 * desloc}) rotate(${14 * desloc} 360 290)`);
+  P.meta.setAttribute("transform", `rotate(${-10 * desloc} 640 410)`);
+  P.pele.setAttribute("d", pele(forma));
+  P.tudo.setAttribute("transform", `translate(0,${-40 * forma})`);
+}
+
+// monta os desenhos
+const svg3 = $("s3svg");
+svg3.insertAdjacentHTML("beforeend", `
+  <path id="nervo" d="M560,1150 C510,1120 450,1080 440,1010 L445,800 C450,720 600,700 735,668" fill="none" stroke="#B8734F" stroke-width="5" stroke-linecap="round"/>
+  <g id="pulsos">${[0, 1, 2].map(k => `<circle id="pul${k}" r="11" fill="#F3EEE5"/>`).join("")}</g>`);
+const P3 = montaPe(svg3, 140, 760, 1.0, "pe3");
+svg3.appendChild($("nervo")); svg3.appendChild($("pulsos"));   // nervo por cima do desenho
+const P5 = montaPe($("s5svg"), 120, 700, 1.05, "pe5");
+P5.pele.setAttribute("stroke-width", 6); P5.pele.setAttribute("opacity", 1); P5.ossos.setAttribute("opacity", .35);
+P5.tr.forEach(p => p.setAttribute("stroke-dashoffset", 0));
+// arco: área entre a sola e o chão (some quando o pé perde a forma)
+P5.arco.setAttribute("d", "M240,452 C300,452 330,412 420,410 C500,408 560,446 640,452 Z");
+
+// calor no pé (foto do sofá): anéis suaves
+const calor = $("calor");
+calor.innerHTML = [0, 1, 2].map(k => `<circle id="an${k}" cx="800" cy="930" r="80" fill="none" stroke="#C98763" stroke-width="8"/>`).join("") +
+  `<radialGradient id="rg"><stop offset="0" stop-color="#B8734F" stop-opacity=".38"/><stop offset="1" stop-color="#B8734F" stop-opacity="0"/></radialGradient><circle id="brilho" cx="800" cy="930" r="250" fill="url(#rg)"/>`;
+
+const hw = [...document.querySelectorAll(".hw")], qw = [...document.querySelectorAll(".qw")], fw = [...document.querySelectorAll(".fw")];
+
+// legenda palavra por palavra (no gancho e no final, o texto grande já é a legenda)
+const SEM_CAIXA = [0, TL.blocos.length - 1];
+let blocoAtual = -1;
+function legenda(t) {
+  const L = $("legenda"); let k = -1, a = 0;
+  TL.blocos.forEach((b, j) => {
+    const prox = TL.blocos[j + 1];
+    const fim = prox ? Math.min(prox.ini - 0.02, b.fim + 0.9) : b.fim + 0.8;
+    if (t >= b.ini - 0.06 && t < fim) { k = j; a = Math.min(prog(t, b.ini - 0.06, 0.1), 1 - prog(t, fim - 0.12, 0.12)); }
+  });
+  if (window.SEM_LEGENDA || k < 0 || SEM_CAIXA.includes(k)) { L.innerHTML = ""; blocoAtual = -1; return; }
+  const b = TL.blocos[k];
+  if (k !== blocoAtual) {
+    let dentro = false, html = "";
+    b.texto.split(" ").forEach((tok, j) => {
+      const abre = tok.startsWith("*"), fecha = tok.replace(/[.,:]$/, "").endsWith("*");
+      if (abre) dentro = true;
+      const limpo = tok.replace(/\*/g, "");
+      html += `<span class="w${dentro ? " k" : ""}" data-i="${b.i0 + j}">${limpo}</span> `;
+      if (fecha) dentro = false;
+    });
+    L.innerHTML = `<span class="caixa">${html.trim()}</span>`; blocoAtual = k;
+  }
+  L.style.opacity = a;
+  L.querySelectorAll(".w").forEach(s => {
+    const w = W(+s.dataset.i), dito = t >= w.i - 0.03;
+    s.style.opacity = dito ? 1 : 0.38;
+    const p = prog(t, w.i - 0.03, 0.2);
+    s.style.transform = dito && p < 1 ? `translateY(${-6 * Math.sin(Math.PI * p)}px) scale(${1 + 0.1 * Math.sin(Math.PI * p)})` : "none";
+  });
+}
+// palavras do texto grande acendendo com a fala
+function acende(els, i0, t, base) {
+  els.forEach((s, j) => { const w = W(i0 + j), p = prog(t, w.i - 0.05, 0.22);
+    s.style.opacity = base + (1 - base) * eo(p);
+    s.style.transform = `translateY(${-8 * Math.sin(Math.PI * p)}px) scale(${1 + 0.06 * Math.sin(Math.PI * p)})`; });
+}
+function grao(t) { const f = Math.floor(t * 12); document.querySelectorAll(".grao").forEach(g => g.style.backgroundPosition = `${(f * 37) % 40}px ${(f * 23) % 40}px`); }
+
+function render(t) {
+  const C = TL.cenas, E = TL.eventos;
+  C.forEach((c0, k) => {
+    const c1 = C[k + 1] ?? 1e9, el = $("s" + k);
+    const p = k === 0 ? 1 : eo(prog(t, c0, 0.42)), q = eio(prog(t, c1, 0.3));
+    const op = Math.min(p, 1 - q);
+    el.style.opacity = op; el.style.visibility = op > 0 ? "visible" : "hidden";
+    el.style.transform = `translateY(${(1 - p) * 70}px) scale(${1 - 0.04 * q})`;
+  });
+  grao(t);
+
+  // 1 · gancho: foto entra com soco, texto bate na tela
+  { const z = 1.16 - 0.10 * eo(prog(t, 0, 0.45)) + 0.035 * prog(t, 0.45, 2.4);
+    $("f0i").style.transform = `scale(${z}) translateY(${-10 * prog(t, 0, 2.6)}px)`; $("f0i").style.transformOrigin = "52% 55%";
+    const s = 1 + 0.14 * (1 - eo(prog(t, 0.02, 0.3)));
+    $("s0txt").style.transform = `translate(${tremor(t, 0.05, 0.25, 9)}px, ${tremor(t, 0.07, 0.25, 4)}px) scale(${s})`;
+    acende(hw, 0, t, 0.78); }
+
+  // 2 · sofá
+  { const i1 = TL.blocos[1].i0, i2 = TL.blocos[2].i0, i3 = TL.blocos[3].i0;
+    $("f1i").style.transform = `scale(${1.02 + 0.05 * prog(t, C[1], 4.2)})`; $("f1i").style.transformOrigin = "68% 64%";
+    pop($("s1w0"), t, W(i1 + 2).i - 0.05, 0.4, 0.7);          // inchou
+    pop($("s1w1"), t, W(i2 + 1).i - 0.05, 0.4, 0.7);          // quente
+    pop($("s1w2"), t, W(i2 + 3).i - 0.05, 0.4, 0.7);          // vermelho
+    ["s1w0", "s1w1", "s1w2"].forEach(id => { $(id).style.transformOrigin = "left 70%"; });
+    const tnd = W(i3 + 1).i - 0.05;                            // não dói
+    const dim = 1 - 0.5 * eo(prog(t, tnd, 0.3));
+    ["s1w0", "s1w1", "s1w2"].forEach(id => { if (t > tnd) $(id).style.opacity = dim; });
+    pop($("s1nd"), t, tnd, 0.5, 0.75);
+    const tq = W(i2 + 1).i, br = eo(prog(t, tq - 0.1, 0.6));
+    $("brilho").setAttribute("opacity", br * (0.75 + 0.25 * Math.sin(t * 5)));
+    [0, 1, 2].forEach(k => { const f = ((t - tq) * 0.8 + k / 3) % 1, on = t > tq ? 1 : 0;
+      $("an" + k).setAttribute("r", 70 + 170 * f); $("an" + k).setAttribute("opacity", on * 0.95 * (1 - f) * br); }); }
+
+  // 3 · a família pensa -> pé de Charcot
+  { ent($("s2a"), t, B(4) - 0.05, 0.5, 20);
+    const i5 = TL.blocos[5].i0, i6 = TL.blocos[6].i0;
+    qw.forEach((s, j) => { const p = eo(prog(t, W(i5 + j).i - 0.06, 0.3)); s.style.opacity = p; s.style.transform = `translateY(${(1 - p) * 18}px)`; });
+    const tr = B(6) - 0.05;
+    $("s2risco").style.transform = `scaleX(${eo(prog(t, tr, 0.3))})`;
+    $("s2q").style.opacity = 1 - 0.55 * eo(prog(t, tr + 0.2, 0.4));
+    const tn = W(i6 + 2).i - 0.08;                              // "pé"
+    pop($("s2n"), t, tn, 0.5, 0.55);
+    $("s2n").style.transform += ` translateX(${tremor(t, E.charcot, 0.22, 7)}px)`;
+    ent($("s2sub"), t, E.charcot + 0.45, 0.6, 14); }
+
+  // 4 · alarme desliga, ossos trincam e saem do lugar
+  { const ton = E.desligar + 0.12, sw = eio(prog(t, ton, 0.28));
+    const trocaB = B(9) - 0.12;
+    ent($("s3hA"), t, C[3], 0.55); if (t > trocaB) { const q = prog(t, trocaB, 0.3); $("s3hA").style.opacity = 1 - q; }
+    { const p = eo(prog(t, trocaB + 0.15, 0.4)); $("s3hB").style.opacity = p; $("s3hB").style.transform = `translateY(${(1 - p) * 24}px)`; }
+    ent($("s3alarme"), t, C[3] + 0.15, 0.55, 20);
+    $("s3alarme").style.opacity = Math.min(+$("s3alarme").style.opacity, 1 - 0.65 * prog(t, trocaB, 0.4));
+    $("chave").style.background = sw < 0.5 ? "#B8734F" : "rgba(243,238,229,.10)";
+    $("chave").style.borderColor = sw < 0.5 ? "#F3EEE5" : "rgba(243,238,229,.45)";
+    $("botao").style.left = (9 + 90 * (1 - sw)) + "px";
+    $("botao").style.background = sw < 0.5 ? "#F3EEE5" : "#DCCDB6";
+    $("chave").style.transform = `translateX(${tremor(t, ton + 0.25, 0.22, 7)}px)`;
+    $("estado").textContent = sw < 0.5 ? "ligado" : "desligado"; $("estado").style.opacity = sw < 0.5 ? 0.75 : 0.5;
+    const nervo = $("nervo"), L = nervo.getTotalLength(), desenho = eo(prog(t, C[3] + 0.2, 0.7));
+    nervo.style.strokeDasharray = sw < 0.5 ? `${L}` : "10 16";
+    nervo.style.strokeDashoffset = sw < 0.5 ? L * (1 - desenho) : 0;
+    nervo.setAttribute("stroke", sw < 0.5 ? "#B8734F" : "#DCCDB6");
+    nervo.setAttribute("opacity", (sw < 0.5 ? 0.95 : 0.32) * (1 - 0.5 * prog(t, trocaB, 0.4)));
+    [0, 1, 2].forEach(k => { const f = ((t - C[3]) * 0.9 + k / 3) % 1, pt = nervo.getPointAtLength(L * f), c = $("pul" + k);
+      c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y);
+      c.setAttribute("opacity", desenho * (1 - prog(t, ton - 0.05, 0.15)) * Math.sin(Math.PI * f)); });
+    $("pe3").setAttribute("opacity", eo(prog(t, C[3] + 0.1, 0.6)));
+    const d = back(prog(t, E.saem, 0.5));
+    poePe(P3, { trinca: eo(prog(t, E.trincam + 0.04, 0.35)), desloc: d, forma: 0,
+                raio: eo(prog(t, E.trincam + 0.04, 0.08)) * (1 - prog(t, E.trincam + 0.3, 0.4)) });
+    const z = 1 + 0.08 * eo(prog(t, trocaB, 0.6));
+    $("pe3").setAttribute("transform", `translate(${140 + tremor(t, E.trincam + 0.05, 0.25, 10) + tremor(t, E.saem, 0.2, 6)},${760 - 40 * eo(prog(t, trocaB, 0.6))}) scale(${z})`); }
+
+  // 5 · corredor: passo a passo
+  { const k = t - C[4];
+    $("f4i").style.transform = `scale(${1.03 + 0.06 * prog(t, C[4], 3.6)}) translateY(${4 * Math.sin(k * 2 * Math.PI * 0.9)}px) rotate(${0.25 * Math.sin(k * Math.PI * 0.9)}deg)`;
+    $("f4i").style.transformOrigin = "50% 40%";
+    ent($("s4a"), t, B(11) - 0.05, 0.5, 18);
+    ent($("s4b"), t, B(12) - 0.1, 0.5, 26);
+    pop($("s4pis"), t, W(TL.blocos[12].i0 + 3).i - 0.06, 0.45, 0.7); }
+
+  // 6 · o pé perde a forma
+  { ent($("s5t"), t, C[5], 0.5);
+    const i13 = TL.blocos[13].i0, f0 = W(i13 + 3).i - 0.1, f1 = W(i13 + 5).f + 0.15;   // "perder" ... "forma"
+    const forma = eio(prog(t, f0, f1 - f0));
+    poePe(P5, { trinca: 1, desloc: 1, forma, raio: 0 });
+    P5.arco.setAttribute("opacity", 0.55 * (1 - forma));
+    $("pe5").setAttribute("opacity", eo(prog(t, C[5] + 0.05, 0.5)));
+    $("s5l0").style.opacity = eo(prog(t, C[5] + 0.2, 0.4)) * (1 - prog(t, f0 + 0.2, 0.3)) * 0.9; }
+
+  // 7 · checklist e avaliação
+  { const i14 = TL.blocos[14].i0, i15 = TL.blocos[15].i0;
+    ent($("s6a"), t, C[6] + 0.05, 0.5, 16);
+    [[0, W(i14 + 1).i], [1, W(i14 + 3).i], [2, W(i15).i]].forEach(([r, t0]) => {
+      const el = $("s6r" + r), p = prog(t, t0 - 0.08, 0.45);
+      el.style.opacity = eo(p * 2); el.style.transform = `translateX(${(1 - back(p)) * 50}px)`; });
+    pop($("s6box"), t, B(16) - 0.1, 0.55, 0.8); }
+
+  // 8 · final
+  { acende(fw, TL.blocos[17].i0, t, 0.3);
+    ent($("s7txt"), t, C[7], 0.4, 20);
+    ent($("s7logo"), t, C[7] + 0.5, 0.8, 20);
+    ent($("s7slo"), t, C[7] + 0.9, 0.7, 14);
+    pop($("s7cta"), t, TL.blocos[17].fim - 0.2, 0.55, 0.7);
+    $("s7arr").style.transform = `scale(${1 + 0.12 * Math.max(0, Math.sin(t * 5))})`; $("s7arr").style.display = "inline-block"; }
+
+  legenda(t);
+}
+window.render = render;
+</script>
+</body>
+</html>

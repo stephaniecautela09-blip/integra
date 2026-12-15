@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Íntegra · Capa pé de Charcot</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+:root { --pet:#12403C; --osso:#F3EEE5; --arg:#B8734F; --areia:#DCCDB6; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:var(--pet); }
+.foto { position:absolute; left:0; top:0; width:1080px; height:1380px; overflow:hidden; }
+.foto img { width:1080px; height:1380px; transform:scale(1.06) translateY(-30px); transform-origin:52% 50%; }
+.grao { position:absolute; inset:0; background:url(img/grao.png); background-size:1080px 1380px; mix-blend-mode:overlay; opacity:.22; }
+.degrade { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(18,64,60,.30) 0%, rgba(18,64,60,0) 16%, rgba(18,64,60,0) 46%, rgba(18,64,60,.8) 74%, #12403C 96%); }
+.c { position:absolute; left:0; right:0; text-align:center; }
+.f { font-family:"Fraunces", serif; font-optical-sizing:auto; color:var(--osso); letter-spacing:-0.01em; text-shadow:0 3px 28px rgba(10,30,28,.55); }
+.i { font-family:"Inter", sans-serif; color:var(--areia); text-transform:uppercase; letter-spacing:0.3em; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="foto"><img src="img/cena1-sapatos.jpg"><div class="grao"></div><div class="degrade"></div></div>
+<div class="c i" style="top:960px;font-size:32px;">Pé de Charcot</div>
+<div class="c f" style="top:1020px;font-size:116px;font-weight:450;line-height:1.04;">O pé mudou<br>de forma e</div>
+<div class="c f" style="top:1262px;font-size:190px;font-weight:600;line-height:1;color:#B8734F;letter-spacing:0.005em;">NÃO DÓI?</div>
+<img src="img/integra-icone-osso.png" style="position:absolute;left:485px;top:1560px;width:110px;height:110px;opacity:.9">
+</body>
+</html>
